@@ -132,8 +132,13 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
     hint.textContent = t('ui_idle_hint');
     progress.hidden = !(s.status === 'running' && !s.text);
     error.hidden = s.status !== 'error';
+    // "Click the icon" is a step to take, not a failure: a calm notice, without the browser's
+    // own message ("Missing host permission for the tab").
+    const needsClick = s.status === 'error' && s.code === 'needs_click';
+    error.classList.toggle('info', needsClick);
+    error.setAttribute('role', needsClick ? 'status' : 'alert');
     errorText.textContent = s.status === 'error' ? t(`error_${s.code}`) : '';
-    errorDetail.textContent = s.status === 'error' ? (s.detail ?? '') : '';
+    errorDetail.textContent = s.status === 'error' && !needsClick ? (s.detail ?? '') : '';
     errorDetail.hidden = !errorDetail.textContent;
     if (hasContent) renderMarkdown(s.text, summary);
     else summary.replaceChildren();

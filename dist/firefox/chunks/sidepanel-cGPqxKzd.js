@@ -1,0 +1,1 @@
+import"./boot-QB8vjr4X.js";import{s as i}from"./summary-app-Im7nn2sJ.js";import"./catalog-deps-DYawzfnx.js";import"./export-menu-IowiV_71.js";try{}catch(t){console.error("[wxt] Failed to initialize plugins",t)}i(document.getElementById("app"),{startOnOpen:!1,followActiveTab:!0});

@@ -7,6 +7,7 @@
   --accent: #2563eb;
   --accent-fg: #ffffff;
   --error-bg: #fff1f0;
+  --info-bg: #eef3fb;
   --error-fg: #a40e26;
   --notice-bg: #fff8c5;
   --code-bg: #eff2f5;
@@ -19,6 +20,7 @@
     --border: #3a3f46;
     --accent: #5b8def;
     --error-bg: #3a1d20;
+    --info-bg: #1d2633;
     --error-fg: #ffb4b8;
     --notice-bg: #3a3420;
     --code-bg: #2a2e34;
@@ -63,6 +65,7 @@ main { flex: 1; padding: 12px; overflow-wrap: anywhere; }
 .error p { margin: 0; }
 .error .detail { margin-top: 4px; font-size: 12px; opacity: 0.85; white-space: pre-wrap; }
 .error .allow-site { margin-top: 8px; }
+.error.info { background: var(--info-bg); color: inherit; }
 .source {
   display: inline-block; margin: 0 0 6px; padding: 1px 8px; border-radius: 999px;
   font-size: 12px; color: var(--accent); border: 1px solid var(--accent);

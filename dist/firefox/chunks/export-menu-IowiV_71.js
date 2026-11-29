@@ -1,4 +1,4 @@
-import{t as d}from"./boot-CjNwKXJh.js";function k(e){return e&&/^(https?|file):/i.test(e)?e:null}function m(e){return e.replace(/\s+/g," ").trim()}function E(e){const s=[],t=m(e.title),o=k(e.url);t&&s.push(`# ${t}`),o&&s.push(`<${o.replace(/[<>\s]/g,encodeURIComponent)}>`),s.push(e.text.trim());for(const n of e.qa??[])n.status!=="done"||!n.answer.trim()||s.push(`### ${m(n.question)}`,n.answer.trim());return`${s.filter(Boolean).join(`
+import{t as d}from"./boot-QB8vjr4X.js";function k(e){return e&&/^(https?|file):/i.test(e)?e:null}function m(e){return e.replace(/\s+/g," ").trim()}function E(e){const s=[],t=m(e.title),o=k(e.url);t&&s.push(`# ${t}`),o&&s.push(`<${o.replace(/[<>\s]/g,encodeURIComponent)}>`),s.push(e.text.trim());for(const n of e.qa??[])n.status!=="done"||!n.answer.trim()||s.push(`### ${m(n.question)}`,n.answer.trim());return`${s.filter(Boolean).join(`
 
 `)}
 `}function b(e){const s=[["title",m(e.title)]],t=k(e.url);return t&&s.push(["source",t]),s.push(["created",new Date(e.createdAt).toISOString()]),e.model&&s.push(["model",e.model]),`---

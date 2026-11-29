@@ -124,6 +124,20 @@ describe('summary view states', () => {
     expect(button('regenerate').hidden).toBe(true);
   });
 
+  it('shows needs_click as a calm notice, without the browser message', () => {
+    const view = mount();
+    view.setState({ status: 'error', code: 'needs_click', title: '', text: '', truncated: false, detail: 'Missing host permission for the tab' });
+    const box = root.querySelector<HTMLElement>('.error')!;
+    expect(box.classList.contains('info')).toBe(true);
+    expect(box.getAttribute('role')).toBe('status');
+    expect(root.querySelector<HTMLElement>('[data-role="detail"]')!.hidden).toBe(true);
+    // A real error goes back to the alert style.
+    view.setState({ status: 'error', code: 'usage_limit', title: '', text: '', truncated: false, detail: 'x' });
+    expect(box.classList.contains('info')).toBe(false);
+    expect(box.getAttribute('role')).toBe('alert');
+    expect(root.querySelector<HTMLElement>('[data-role="detail"]')!.hidden).toBe(false);
+  });
+
   it('offers to allow the site, and calls onAllowSite inside the click', () => {
     handlers.onAllowSite = vi.fn();
     const view = mount();
