@@ -55,7 +55,10 @@ function reddit(doc: Document): Thread | null {
   const post = doc.querySelector('shreddit-post');
   if (post) {
     const comments = [...doc.querySelectorAll('shreddit-comment')].flatMap((c) => {
-      const text = bodyText(c.querySelector(':scope > [slot="comment"]'));
+      // The text may be nested (Reddit now wraps it in <details>), so take the first one that
+      // belongs to this comment and not to one of its replies.
+      const body = [...c.querySelectorAll('[slot="comment"]')].find((el) => el.closest('shreddit-comment') === c);
+      const text = bodyText(body);
       if (!text) return [];
       const score = c.getAttribute('score');
       return [{ author: c.getAttribute('author') ?? '', score: score ? `${score} points` : undefined, depth: Number(c.getAttribute('depth') ?? 0), text }];

@@ -50,6 +50,20 @@ describe('extractThread', () => {
     );
   });
 
+  it('reads Reddit comments whose text sits inside a details element, replies included', () => {
+    // The layout Reddit serves since late 2026: the comment, its text and its replies in <details>.
+    const comment = (depth: number, author: string, text: string, inner = '') =>
+      `<shreddit-comment author="${author}" depth="${depth}"><details open><summary>${author}</summary>` +
+      `<div slot="comment" id="t1_${author}-comment-rtjson-content"><p>${text}</p></div>${inner}</details><faceplate-perfmark></faceplate-perfmark></shreddit-comment>`;
+    const doc = page(
+      `<shreddit-post post-title="Is it still relevant?" author="op"><div slot="text-body"><p>Confused.</p></div></shreddit-post>` +
+        `<shreddit-comment-tree>${comment(0, 'alice', 'Yes, it is.', comment(1, 'bob', 'Not for me.'))}${comment(0, 'carol', 'Depends.')}</shreddit-comment-tree>`,
+    );
+    const a = extractThread(doc, 'https://www.reddit.com/r/openclaw/comments/1y65xsh/x/')!;
+    expect(a.text).toContain('Comments (3, indented by reply depth):');
+    expect(a.text).toContain('- alice: Yes, it is.\n  - bob: Not for me.\n- carol: Depends.');
+  });
+
   it('reads an old Reddit thread', () => {
     const doc = page(
       `<div class="thing link" data-author="op"><a class="title">Old title</a><div class="expando"><div class="md"><p>Body</p></div></div></div>` +
