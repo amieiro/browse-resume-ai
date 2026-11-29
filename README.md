@@ -485,9 +485,10 @@ pdokiakaaeffjlabmofdppjakdhaimpi
 | `scripting` | Run the article extractor (Mozilla Readability) in that page. |
 | `storage` | Save your settings, the history of summaries and the per-tab summary for the session. |
 | `sidePanel` | Show summaries in the side panel (Chrome; Firefox uses its sidebar, which needs no permission). |
-| `nativeMessaging` | Talk to the local component. |
+| `nativeMessaging` | Talk to the local component. Firefox shows it at install as exchanging messages with programs other than Firefox. |
 | `offscreen` | Read PDFs with pdf.js in a hidden extension page, as a service worker cannot run pdf.js (Chrome; Firefox reads them in its background page). |
 | `contextMenus` | Add **Summarize the selection** and **Summarize the page** to the right-click menu. |
+| Firefox data collection: website content | Firefox asks every add-on to declare what it sends out. This one sends the text of the page you summarize to the local component, and from there to the provider you pick (Claude, Codex or Ollama); nothing goes to the developer or anyone else. Firefox shows it at install as required website content. |
 | Optional: `https://*/*`, `http://*/*` | Not asked at install. Only when you click **Allow reading &lt;site&gt;** under a summary (after the tab went to another page of the site), the browser asks you to let the extension read that one site, so **Summarize again** works on its other pages. Remove it in the extension's details in `chrome://extensions` or in `about:addons` (Permissions) in Firefox. |
 
 ## For AI agents
