@@ -576,6 +576,27 @@ describe('Summarizer', () => {
       expect(failing.history.add).not.toHaveBeenCalled();
     });
 
+    it('keeps nothing from a private tab, neither the summary nor its answers', async () => {
+      const history = { add: vi.fn(async () => 'h1'), updateQuestions: vi.fn(async () => {}) };
+      const isPrivate = vi.fn(async (tabId: number) => tabId === 2);
+      const t = setup(provider(() => chunks('Summary')), { history, isPrivate });
+      await t.s.startSelection(2, { url: 'https://e.com/a', title: 'Page', selectionText: 'Some text' });
+      await t.s.start(2, { force: true });
+      await t.s.ask(2, 'Q?');
+      expect(history.add).not.toHaveBeenCalled();
+      expect(history.updateQuestions).not.toHaveBeenCalled();
+      // A normal tab is still kept.
+      await t.s.start(1, { force: false });
+      expect(history.add).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps nothing when it cannot tell whether the tab is private', async () => {
+      const history = { add: vi.fn(async () => 'h1'), updateQuestions: vi.fn(async () => {}) };
+      const t = setup(provider(() => chunks('Summary')), { history, isPrivate: async () => Promise.reject(new Error('No tab')) });
+      await t.s.start(1, { force: false });
+      expect(history.add).not.toHaveBeenCalled();
+    });
+
     it('records what each answer took, with its approximate cost', async () => {
       let n = 0;
       let clock = 0;

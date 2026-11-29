@@ -323,7 +323,7 @@ Every summary goes to the **History** (the 🕘 button under the summary, or in 
 with all of them, newest first, a search that ignores case and accents, and buttons to copy or
 delete each one or clear them all. It keeps the last 500 summaries in the extension's storage on
 this computer and is never sent anywhere; turn it off in the settings with **Keep a history of
-summaries**.
+summaries**. Summaries made in a private window (incognito in Chrome) are never added to it.
 
 Under a finished summary, a grey line shows what it used: the tokens the model read (the prompt
 with the page text) and wrote, and the seconds it took, as Claude Code, Codex or Ollama report
@@ -476,6 +476,11 @@ pdokiakaaeffjlabmofdppjakdhaimpi
   or your pages is sent.
 - The history keeps your summaries (with their page titles, URLs and questions) in the extension's
   storage on this computer only. Turn it off or clear it at any time.
+- In a private window (incognito in Chrome) nothing is written to disk: its summaries and answers
+  stay out of the history, and the tab's last summary lives only in memory until the tab or the
+  browser closes. The extension runs there only if you allow it: **Allow in Incognito** in the extension's
+  details in Chrome, or **Run in Private Windows** in `about:addons` (also offered when installing)
+  in Firefox.
 
 ## Permissions
 

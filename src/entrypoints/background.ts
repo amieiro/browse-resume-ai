@@ -23,6 +23,8 @@ export default defineBackground(() => {
     getProvider,
     // The cached prices only: a summary never waits for the download, which runs on its own below.
     prices: getPrices,
+    // Summaries of private (incognito) windows are not kept in the history on disk.
+    isPrivate: async (tabId) => (await browser.tabs.get(tabId)).incognito,
     history: { add: (entry) => addToHistory(entry), updateQuestions: updateHistoryQuestions },
   });
 

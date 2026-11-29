@@ -67,6 +67,11 @@ export interface SummarizerDeps {
   /** The OpenAI API prices last downloaded, for the approximate cost of a Codex summary. */
   prices?(): Promise<PriceTable | null>;
   getProvider(id: ProviderId): Provider;
+  /**
+   * Whether the tab is in a private (incognito) window: its summaries never go to the history,
+   * which is kept on disk. When it cannot be told, the summary is not kept either.
+   */
+  isPrivate?(tabId: number): Promise<boolean>;
   /** Where finished summaries are kept, when the history is on. */
   history?: {
     add(entry: Omit<HistoryEntry, 'id' | 'createdAt'>): Promise<string>;
@@ -377,6 +382,10 @@ export class Summarizer {
   private async keep(tabId: number, article: Article, settings: Settings, text: string, kind: Kind, usage: SummaryUsage): Promise<string | undefined> {
     this.historyIds.delete(tabId);
     if (!this.deps.history || settings.keepHistory === false) return undefined;
+    if (this.deps.isPrivate) {
+      const privateTab = await this.deps.isPrivate(tabId).catch(() => true);
+      if (privateTab) return undefined;
+    }
     try {
       const id = await this.deps.history.add({
         url: article.url,
