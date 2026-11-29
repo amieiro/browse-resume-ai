@@ -228,9 +228,10 @@ curl -fsSLO https://github.com/amieiro/browse-resume-ai/releases/latest/download
 ```
 
 **To update**, run the same commands again in the same folder (they replace the files) and run the
-installer again. In Chrome, reload the extension with the ↻ button in `chrome://extensions`. In
-Firefox, install the new `.xpi` the same way: it replaces the old version and keeps your settings
-and history. The signed add-on does not update itself.
+installer again. In Chrome, reload the extension with the ↻ button in `chrome://extensions`.
+Firefox updates the add-on by itself (from 0.21.0 on): it checks for a new release about once a
+day, or at once with **Check for Updates** under the gear in `about:addons`. Versions before 0.21.0
+do not know where to look, so install 0.21.0 or later once by hand, the same way.
 
 ### Install from the repository
 
@@ -377,7 +378,8 @@ The questions and answers stay with the summary until the tab closes or a new su
 ### Firefox
 
 The add-on is signed by Mozilla as unlisted: it is not in the add-ons store, but Firefox installs it
-for good from the release file.
+for good from the release file, and then updates it by itself from the releases (it reads
+[`updates.json`](updates.json) in this repository about once a day).
 
 1. Run the installer of step 1 (it registers the local component for Firefox too).
 2. Download [`browse-resume-ai-firefox.xpi`](https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-firefox.xpi).
@@ -584,7 +586,7 @@ configure.
    - The **Install** section above has screenshots of each step; point the user to it.
 
 5. To update later, repeat step 2 in the same folder and ask the user to reload the extension (↻
-   in `chrome://extensions`; in Firefox, install the new `.xpi` the same way).
+   in `chrome://extensions`; Firefox updates the signed add-on by itself).
 
 ### Rules
 
@@ -648,7 +650,10 @@ WEB_EXT_API_SECRET=0123456789abcdef…
 `npm run sign:firefox` sends the build to Mozilla as unlisted, with the sources zip (only `src`,
 `public` and the build files, see `zip.includeSources` in `wxt.config.ts`), and leaves the signed
 `.xpi` in `.output`; `npm run release-assets` then attaches it as `browse-resume-ai-firefox.xpi`.
-Mozilla signs each version only once, so bump the version first.
+Mozilla signs each version only once, so bump the version first. With the signed `.xpi` in
+`.output`, `release-assets` also writes `updates.json`, which installed copies of the add-on read
+to update themselves: commit and push it only after the release is published, so it never points
+at a file that is not there yet.
 
 Layout:
 

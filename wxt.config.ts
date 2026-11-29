@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'wxt';
+// @ts-expect-error plain JavaScript module without types
+import { UPDATES_URL } from './scripts/lib/firefox-updates.mjs';
 
 // Public key that pins the Chrome extension ID to pdokiakaaeffjlabmofdppjakdhaimpi.
 // The private key lives outside the repository.
@@ -23,7 +25,7 @@ export default defineConfig({
   // The sources zip goes to Mozilla with each signed Firefox build: only what rebuilds the
   // extension, never local notes (docs/), builds, screenshots or hidden files like .env.
   zip: {
-    includeSources: ['src/**', 'public/**', 'package.json', 'package-lock.json', 'tsconfig.json', 'wxt.config.ts', 'LICENSE', 'README.md'],
+    includeSources: ['src/**', 'public/**', 'package.json', 'package-lock.json', 'tsconfig.json', 'wxt.config.ts', 'scripts/lib/firefox-updates.mjs', 'LICENSE', 'README.md'],
   },
   // Firefox too (WXT builds Firefox as MV2 by default).
   manifestVersion: 3,
@@ -63,6 +65,8 @@ export default defineConfig({
                 strict_min_version: '140.0',
                 // The page text goes to the local host and from there to the provider the user picks.
                 data_collection_permissions: { required: ['websiteContent'] },
+                // The signed add-on updates itself from the releases (scripts/lib/firefox-updates.mjs).
+                update_url: UPDATES_URL,
               },
             },
           }
