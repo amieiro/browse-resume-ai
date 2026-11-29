@@ -465,6 +465,8 @@ pdokiakaaeffjlabmofdppjakdhaimpi
 
 ## Privacy
 
+The full policy is in [PRIVACY.md](PRIVACY.md). In short:
+
 - The extension reads a page only when you click its icon (`activeTab`), or when you ask for a
   summary of a site you allowed with **Allow reading &lt;site&gt;**. It never reads pages in the
   background.
@@ -628,6 +630,7 @@ npm run dist      # build and copy them to dist/chrome and dist/firefox, kept in
 npm run zip       # zips for Chrome and Firefox (and the sources zip Mozilla asks for) in .output
 npm run sign:firefox    # sign the Firefox build on addons.mozilla.org (unlisted), see below
 npm run release-assets  # the files of a GitHub release, in .output/release
+npm run store-assets    # the Chrome Web Store package and images, in .output/store (see store/listing.md)
 npm run screenshots  # regenerate media/install/*.png (needs the native host installed)
 npm run gallery      # regenerate media/gallery/*.png: real summaries of real pages (same need)
 npm run readme-toc   # regenerate the table of contents at the top of this README
