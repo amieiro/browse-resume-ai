@@ -1,0 +1,13 @@
+{
+  "addons": {
+    "browse-resume-ai@amieiro.github.io": {
+      "updates": [
+        {
+          "version": "0.21.0",
+          "update_link": "https://github.com/amieiro/browse-resume-ai/releases/download/v0.21.0/browse-resume-ai-firefox.xpi",
+          "update_hash": "sha256:f223b0c0f5791a395427b9985116e057ec8aa8b5b1e4d6a768daea5eb416f4c9"
+        }
+      ]
+    }
+  }
+}
