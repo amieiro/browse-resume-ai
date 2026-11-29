@@ -6,3 +6,6 @@ node_modules/
 .wxt/
 spike/
 *.pem
+
+# Local secrets (AMO API keys for signing)
+.env

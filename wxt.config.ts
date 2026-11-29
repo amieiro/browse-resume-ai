@@ -20,6 +20,11 @@ export default defineConfig({
   ...(E2E ? { outDirTemplate: '{{browser}}-mv{{manifestVersion}}-e2e', vite: () => ({ define: { 'import.meta.env.BRA_E2E': 'true' } }) } : {}),
   srcDir: 'src',
   publicDir: 'public',
+  // The sources zip goes to Mozilla with each signed Firefox build: only what rebuilds the
+  // extension, never local notes (docs/), builds, screenshots or hidden files like .env.
+  zip: {
+    includeSources: ['src/**', 'public/**', 'package.json', 'package-lock.json', 'tsconfig.json', 'wxt.config.ts', 'LICENSE', 'README.md'],
+  },
   // Firefox too (WXT builds Firefox as MV2 by default).
   manifestVersion: 3,
   hooks: {

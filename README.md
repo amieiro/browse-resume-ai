@@ -30,8 +30,8 @@ a model running on your own computer through Ollama. No API keys, no pay-per-use
 Status: personal project. Works on macOS, Linux and Windows with Google Chrome (and Chromium on
 Linux and Windows) and Firefox 140 or later. Chrome on macOS and Linux and Firefox on macOS are
 tested end to end; Windows is tested only through its installer scripts, not on a Windows machine
-yet. The Firefox build is not signed by Mozilla yet, so Firefox loads it until it restarts (see
-[Firefox](#firefox)).
+yet. The Firefox add-on is signed by Mozilla (unlisted: installed from the release file, not from the
+add-ons store), so it stays installed like any other (see [Firefox](#firefox)).
 
 <!-- toc -->
 
@@ -162,7 +162,7 @@ _A GrapheneOS thread on Mastodon: long summary in Arabic, right to left, in the 
 There are two ways to get it, and neither needs a build; you only need Node.js for the local
 component:
 
-- **From a release** (no git): three zip files, described in
+- **From a release** (no git): the files described in
   [Install from a release](#install-from-a-release).
 - **From the repository**: it includes the latest builds in [`dist/chrome`](dist/chrome) and
   [`dist/firefox`](dist/firefox). The numbered steps below are for Chrome this way; for Firefox, do
@@ -170,19 +170,20 @@ component:
 
 ### Install from a release
 
-Each [release](https://github.com/amieiro/browse-resume-ai/releases/latest) has three files. Their
+Each [release](https://github.com/amieiro/browse-resume-ai/releases/latest) has these files. Their
 names do not change between versions, so these links always get the latest one:
 
 | File | What it is |
 |---|---|
 | [`browse-resume-ai-native-host.zip`](https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-native-host.zip) | The local component, needed by both browsers. |
 | [`browse-resume-ai-chrome.zip`](https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-chrome.zip) | The extension for Chrome and Chromium. |
-| [`browse-resume-ai-firefox.zip`](https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-firefox.zip) | The add-on for Firefox 140 or later. |
+| [`browse-resume-ai-firefox.xpi`](https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-firefox.xpi) | The add-on for Firefox 140 or later, signed by Mozilla: it stays installed. |
+| [`browse-resume-ai-firefox.zip`](https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-firefox.zip) | The same add-on unsigned, to load as a temporary add-on while developing. |
 
 Keep everything in one folder that you will not move, for example `~/browse-resume-ai`: the local
 component is registered with its full path.
 
-Only `browse-resume-ai-chrome.zip` and `browse-resume-ai-firefox.zip` are loaded in the browser.
+Only the Chrome zip and the Firefox files are loaded in the browser.
 `browse-resume-ai-native-host.zip` is never loaded there: it is installed from the terminal, with
 the commands below. Loading it in Firefox fails with "does not contain a valid manifest".
 
@@ -217,19 +218,19 @@ unzip -oq browse-resume-ai-chrome.zip -d chrome   # then load the folder ~/brows
 On Windows: `Invoke-WebRequest https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-chrome.zip -OutFile browse-resume-ai-chrome.zip`,
 then `Expand-Archive -Force browse-resume-ai-chrome.zip chrome`.
 
-**Firefox.** Download the Firefox file and load the zip itself, without unzipping it: open
-`about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose
-`browse-resume-ai-firefox.zip` (not the native host zip). Read [Firefox](#firefox) for what a
-temporary add-on means.
+**Firefox.** Download the signed file, then open `about:addons`, click the gear and choose
+**Install Add-on From File…**, and pick `browse-resume-ai-firefox.xpi` (dragging the file onto a
+Firefox window works too). Firefox asks to confirm, and the add-on stays installed.
 
 ```sh
 cd ~/browse-resume-ai
-curl -fsSLO https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-firefox.zip   # then load ~/browse-resume-ai/browse-resume-ai-firefox.zip
+curl -fsSLO https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-firefox.xpi   # then install ~/browse-resume-ai/browse-resume-ai-firefox.xpi
 ```
 
-**To update**, run the same commands again in the same folder (they replace the files), run the
-installer again, and reload the extension: the ↻ button in `chrome://extensions`, or **Reload** in
-`about:debugging` for Firefox.
+**To update**, run the same commands again in the same folder (they replace the files) and run the
+installer again. In Chrome, reload the extension with the ↻ button in `chrome://extensions`. In
+Firefox, install the new `.xpi` the same way: it replaces the old version and keeps your settings
+and history. The signed add-on does not update itself.
 
 ### Install from the repository
 
@@ -375,15 +376,18 @@ The questions and answers stay with the summary until the tab closes or a new su
 
 ### Firefox
 
-Firefox only installs add-ons signed by Mozilla for good, and this one is not signed yet. Until it
-is, load it as a temporary add-on, which Firefox keeps until it restarts:
+The add-on is signed by Mozilla as unlisted: it is not in the add-ons store, but Firefox installs it
+for good from the release file.
 
 1. Run the installer of step 1 (it registers the local component for Firefox too).
-2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on…**.
-3. Choose `browse-resume-ai-firefox.zip` from the release, or the file `dist/firefox/manifest.json`
-   in a clone of the repository.
+2. Download [`browse-resume-ai-firefox.xpi`](https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-firefox.xpi).
+3. Open `about:addons`, click the gear, choose **Install Add-on From File…** and pick the file.
 4. Firefox asks to allow the add-on to send website content: that is the page text going to the
    local component and from there to the provider you pick.
+
+To try a build from a clone instead, load it as a temporary add-on, which Firefox keeps until it
+restarts: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose
+`dist/firefox/manifest.json` (or the unsigned `browse-resume-ai-firefox.zip` of a release).
 
 Firefox puts the icon in the **Extensions** menu (the puzzle piece in the toolbar); open it and pin
 **Browse Resume AI** to the toolbar. Then click the icon (or press
@@ -403,8 +407,6 @@ asks you to click the icon first. Everything else works as in Chrome, with these
   **Allow access to file URLs**.
 - Keyboard shortcuts are changed in `about:addons`, under the gear, **Manage Extension Shortcuts**.
 
-Firefox Developer Edition, Nightly and ESR can keep it installed: set `xpinstall.signatures.required`
-to `false` in `about:config`, then install `dist/firefox` zipped as an `.xpi` from `about:addons`.
 
 ### Update
 
@@ -524,8 +526,8 @@ configure.
 
    ```sh
    mkdir -p ~/browse-resume-ai && cd ~/browse-resume-ai
-   for f in native-host chrome firefox; do
-     curl -fsSLO https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-$f.zip
+   for f in native-host.zip chrome.zip firefox.xpi; do
+     curl -fsSLO https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-$f
    done
    unzip -oq browse-resume-ai-native-host.zip            # native-host/, package.json, LICENSE
    unzip -oq browse-resume-ai-chrome.zip -d chrome       # the Chrome extension folder
@@ -536,15 +538,15 @@ configure.
 
    ```powershell
    $dir = "$HOME\browse-resume-ai"; New-Item -ItemType Directory -Force $dir | Out-Null; Set-Location $dir
-   foreach ($f in 'native-host', 'chrome', 'firefox') {
-     Invoke-WebRequest "https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-$f.zip" -OutFile "browse-resume-ai-$f.zip"
+   foreach ($f in 'native-host.zip', 'chrome.zip', 'firefox.xpi') {
+     Invoke-WebRequest "https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-$f" -OutFile "browse-resume-ai-$f"
    }
    Expand-Archive -Force browse-resume-ai-native-host.zip .
    Expand-Archive -Force browse-resume-ai-chrome.zip chrome
    powershell -ExecutionPolicy Bypass -File native-host\install.ps1
    ```
 
-   The Firefox zip stays zipped: Firefox loads it as it is. To work from a clone instead, run
+   The Firefox `.xpi` is installed as it is, never unzipped. To work from a clone instead, run
    `git clone https://github.com/amieiro/browse-resume-ai.git`, then `./native-host/install.sh`
    in it; the builds are in `dist/chrome` and `dist/firefox`.
 
@@ -569,13 +571,14 @@ configure.
      choose the `chrome` folder (for example `~/browse-resume-ai/chrome`, or `dist/chrome` in a
      clone). Check that the ID is `pdokiakaaeffjlabmofdppjakdhaimpi`, pin the extension and click
      its icon on an article.
-   - Firefox: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and
-     choose `~/browse-resume-ai/browse-resume-ai-firefox.zip` (or `dist/firefox/manifest.json` in a
-     clone). It stays until Firefox restarts; the add-on is not signed by Mozilla yet.
+   - Firefox: open `about:addons`, click the gear, choose **Install Add-on From File…** and pick
+     `~/browse-resume-ai/browse-resume-ai-firefox.xpi`. It is signed by Mozilla and stays
+     installed. (In a clone, `dist/firefox/manifest.json` loads only as a temporary add-on, from
+     `about:debugging#/runtime/this-firefox`, until Firefox restarts.)
    - The **Install** section above has screenshots of each step; point the user to it.
 
 5. To update later, repeat step 2 in the same folder and ask the user to reload the extension (↻
-   in `chrome://extensions`, **Reload** in `about:debugging`).
+   in `chrome://extensions`; in Firefox, install the new `.xpi` the same way).
 
 ### Rules
 
@@ -615,7 +618,8 @@ npm run dev       # Chrome with the extension loaded and live reload
 npm run build     # production builds in .output/chrome-mv3 and .output/firefox-mv3
 npm run dist      # build and copy them to dist/chrome and dist/firefox, kept in the repository
 npm run zip       # zips for Chrome and Firefox (and the sources zip Mozilla asks for) in .output
-npm run release-assets  # the three files of a GitHub release, in .output/release
+npm run sign:firefox    # sign the Firefox build on addons.mozilla.org (unlisted), see below
+npm run release-assets  # the files of a GitHub release, in .output/release
 npm run screenshots  # regenerate media/install/*.png (needs the native host installed)
 npm run gallery      # regenerate media/gallery/*.png: real summaries of real pages (same need)
 npm run readme-toc   # regenerate the table of contents at the top of this README
@@ -625,6 +629,20 @@ npm run test:linux            # Docker: unit tests, installer and Chromium end t
 npm run test:windows-scripts  # Docker: the Windows installer scripts, with PowerShell on Linux
 npm run test:firefox          # Firefox end to end on this computer (needs Firefox and the native host)
 ```
+
+Signing the Firefox add-on: create API keys at
+[addons.mozilla.org](https://addons.mozilla.org/developers/addon/api/key/) and put them in a `.env`
+file at the root of the repository (git ignores it; keep it with `chmod 600 .env`):
+
+```sh
+WEB_EXT_API_KEY=user:12345678:123
+WEB_EXT_API_SECRET=0123456789abcdef…
+```
+
+`npm run sign:firefox` sends the build to Mozilla as unlisted, with the sources zip (only `src`,
+`public` and the build files, see `zip.includeSources` in `wxt.config.ts`), and leaves the signed
+`.xpi` in `.output`; `npm run release-assets` then attaches it as `browse-resume-ai-firefox.xpi`.
+Mozilla signs each version only once, so bump the version first.
 
 Layout:
 
