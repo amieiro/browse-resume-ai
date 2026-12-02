@@ -279,7 +279,8 @@ address or location bar (<kbd>Ctrl</kbd>+<kbd>L</kbd> on Linux).
 ### 4. Check the extension ID
 
 The card must show the ID `pdokiakaaeffjlabmofdppjakdhaimpi`. The local component only answers
-this ID, so if it differs you loaded a different folder.
+this ID and the Chrome Web Store one (`bpdfmocgenfimgomfeepjaofnnailnbc`), so if it differs you
+loaded a different folder.
 
 <img src="media/install/3-installed.png" alt="The extension card with its ID and the reload button" width="800">
 
@@ -462,6 +463,10 @@ same ID:
 ```
 pdokiakaaeffjlabmofdppjakdhaimpi
 ```
+
+The Chrome Web Store does not take that key and gives its copy another ID,
+`bpdfmocgenfimgomfeepjaofnnailnbc`. The installers allow both, so the local component answers the
+store version too.
 
 ## Privacy
 

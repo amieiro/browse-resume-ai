@@ -12,7 +12,9 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $HostName = 'com.browse_resume_ai.host'
-$ExtensionId = 'pdokiakaaeffjlabmofdppjakdhaimpi'
+# Chrome extension IDs allowed to talk to the host: the build from the repository and the releases
+# (pinned by the manifest's key), then the Chrome Web Store one.
+$ExtensionIds = @('pdokiakaaeffjlabmofdppjakdhaimpi', 'bpdfmocgenfimgomfeepjaofnnailnbc')
 $FirefoxId = 'browse-resume-ai@amieiro.github.io'
 $RegistryKeys = @(
   "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$HostName",
@@ -79,7 +81,7 @@ $ManifestJson = [ordered]@{
   description     = 'Browse Resume AI local host'
   path            = $Launcher
   type            = 'stdio'
-  allowed_origins = @("chrome-extension://$ExtensionId/")
+  allowed_origins = @($ExtensionIds | ForEach-Object { "chrome-extension://$_/" })
 } | ConvertTo-Json
 [System.IO.File]::WriteAllText($Manifest, $ManifestJson, $Utf8NoBom)
 

@@ -5,7 +5,9 @@
 set -eu
 
 HOST_NAME="com.browse_resume_ai.host"
-EXTENSION_ID="pdokiakaaeffjlabmofdppjakdhaimpi"
+# Chrome extension IDs allowed to talk to the host: the build from the repository and the releases
+# (pinned by the manifest's key), then the Chrome Web Store one. Separated by spaces.
+EXTENSION_IDS="pdokiakaaeffjlabmofdppjakdhaimpi bpdfmocgenfimgomfeepjaofnnailnbc"
 FIREFOX_ID="browse-resume-ai@amieiro.github.io"
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
@@ -81,11 +83,12 @@ MANIFESTS=""
 # write_manifest <file> chrome|firefox
 write_manifest() {
   "$NODE_BIN" -e '
-    const [file, browser, name, path, chromeId, firefoxId] = process.argv.slice(1);
-    const allowed = browser === "firefox" ? { allowed_extensions: [firefoxId] } : { allowed_origins: [`chrome-extension://${chromeId}/`] };
+    const [file, browser, name, path, chromeIds, firefoxId] = process.argv.slice(1);
+    const origins = chromeIds.split(" ").filter(Boolean).map((id) => `chrome-extension://${id}/`);
+    const allowed = browser === "firefox" ? { allowed_extensions: [firefoxId] } : { allowed_origins: origins };
     const manifest = { name, description: "Browse Resume AI local host", path, type: "stdio", ...allowed };
     require("fs").writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
-  ' "$1" "$2" "$HOST_NAME" "$LAUNCHER" "$EXTENSION_ID" "$FIREFOX_ID"
+  ' "$1" "$2" "$HOST_NAME" "$LAUNCHER" "$EXTENSION_IDS" "$FIREFOX_ID"
   MANIFESTS="$MANIFESTS
   manifest: $1"
 }
