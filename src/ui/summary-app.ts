@@ -4,8 +4,8 @@ import { catalogDeps } from '@/lib/catalog-deps';
 import { CATALOG_KEY, ensureFreshCatalog } from '@/lib/model-catalog';
 import { priceDeps } from '@/lib/price-deps';
 import { ensureFreshPrices } from '@/lib/prices';
-import { API_PROVIDERS, loadSettings, saveSettings, type ProviderId } from '@/lib/settings';
-import { getApiAccess } from '@/lib/api-access';
+import { loadSettings, saveSettings, type ProviderId } from '@/lib/settings';
+import { getApiAccess, usableApiProviders } from '@/lib/api-access';
 import { requestApiAccess, type ApiSetupResult } from '@/lib/api-setup';
 import { pingHost } from '@/providers/native';
 import { chromeState } from '@/providers/chrome';
@@ -42,7 +42,7 @@ async function setupInfo(): Promise<{ ready: ProviderId[]; chrome?: 'downloadabl
   if (pong?.codexFound === true) ready.push('codex');
   if (pong?.ollamaFound === true && !(Array.isArray(pong.ollamaModels) && pong.ollamaModels.length === 0)) ready.push('ollama');
   if (chrome === 'available') ready.push('chrome');
-  for (const id of API_PROVIDERS) if (id in access) ready.push(id);
+  ready.push(...(await usableApiProviders(access, (pattern) => browser.permissions.contains({ origins: [pattern] }))));
   return { ready, ...(chrome === 'downloadable' || chrome === 'downloading' ? { chrome } : {}) };
 }
 

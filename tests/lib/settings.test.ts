@@ -221,4 +221,12 @@ describe("Chrome's built-in model", () => {
     await keepPreviousDefault('0.20.0');
     expect((await loadStoredSettings()).provider).toBe('claude');
   });
+
+  it('stores no provider until one is chosen, so the update can still keep Claude', async () => {
+    await fakeBrowser.storage.local.set({ settings: { length: 'short' } });
+    await saveSettings({ language: 'es-ES' });
+    expect((await fakeBrowser.storage.local.get('settings')).settings).not.toHaveProperty('provider');
+    await keepPreviousDefault('0.22.0');
+    expect((await loadStoredSettings()).provider).toBe('claude');
+  });
 });

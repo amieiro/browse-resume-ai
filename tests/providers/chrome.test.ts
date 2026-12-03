@@ -67,9 +67,9 @@ describe('Chrome provider summaries', () => {
     expect(sessions[0]!.destroyed).toBe(true);
   });
 
-  it('yields only the new text when Chrome streams the whole answer so far', async () => {
-    const { lm } = fakeLanguageModel({ answers: [['Hel', 'Hello', 'Hello world']] });
-    expect(await drain(createChromeProvider({ lm, language: () => 'en-US' }).summarize('p', 'gemini-nano', new AbortController().signal))).toEqual(['Hel', 'lo', ' world']);
+  it('passes every streamed piece as it is, even one that repeats the text so far', async () => {
+    const { lm } = fakeLanguageModel({ answers: [['No', 'No', ' more']] });
+    expect(await drain(createChromeProvider({ lm, language: () => 'en-US' }).summarize('p', 'gemini-nano', new AbortController().signal))).toEqual(['No', 'No', ' more']);
   });
 });
 
@@ -201,5 +201,21 @@ describe('Chrome provider, long pages', () => {
     const job = { kind: 'question' as const, article: article(paragraphs(30)), prompt, language: 'en-US' };
     await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal));
     expect(Math.ceil(prompts[0]!.length / 2)).toBeLessThanOrEqual(750);
+  });
+
+  it('estimates the size of a huge page from a sample, not the whole text', async () => {
+    const text = paragraphs(200);
+    const measured: number[] = [];
+    const { lm } = fakeLanguageModel({
+      quota: 1000,
+      measure: (t) => {
+        measured.push(t.length);
+        return Math.ceil(t.length / 4);
+      },
+      answer: (p) => (p.includes('concise notes') ? ['- n'] : ['Final']),
+    });
+    const job = { kind: 'summary' as const, article: article(text), prompt, language: 'en-US' };
+    await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal));
+    expect(Math.max(...measured.filter((n) => n !== prompt(job.article).length))).toBeLessThan(text.length);
   });
 });

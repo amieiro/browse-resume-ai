@@ -78,3 +78,15 @@ export function originPattern(baseUrl: string): string {
 export function keyTail(key: string): string {
   return key.length >= 8 ? key.slice(-4) : '';
 }
+
+/** The providers with a saved key whose API address is still allowed (it can be taken back). */
+export async function usableApiProviders(access: ApiAccess, contains: (pattern: string) => Promise<boolean>): Promise<ApiProviderId[]> {
+  const ids = Object.keys(access) as ApiProviderId[];
+  const usable = await Promise.all(
+    ids.map(async (id) => {
+      const base = baseUrlOf(id, access[id]);
+      return base ? contains(originPattern(base)).catch(() => false) : false;
+    }),
+  );
+  return (['anthropic', 'openai', 'compatible'] as ApiProviderId[]).filter((id) => usable[ids.indexOf(id)] === true);
+}

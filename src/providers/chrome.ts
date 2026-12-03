@@ -75,18 +75,12 @@ async function* pieces(stream: ReadableStream<string> | AsyncIterable<string>, s
   }
 }
 
-/**
- * Streams one prompt in a session, yielding new text only: older Chrome versions streamed the whole
- * answer so far each time, newer ones stream the new part.
- */
+/** Streams one prompt in a session. Chrome streams the new text each time (from Chrome 138 on). */
 export async function* streamPrompt(session: SessionLike, text: string, signal: AbortSignal): AsyncGenerator<string> {
-  let sofar = '';
   try {
     for await (const piece of pieces(session.promptStreaming(text, { signal }), signal)) {
       if (signal.aborted) return;
-      const fresh = sofar && piece.startsWith(sofar) ? piece.slice(sofar.length) : piece;
-      sofar += fresh;
-      if (fresh) yield fresh;
+      if (piece) yield piece;
     }
   } catch (error) {
     if (signal.aborted) return;
@@ -185,7 +179,10 @@ export function createChromeProvider(deps: ChromeDeps = {}): Provider {
 
     const notesOf = async (text: string): Promise<string[] | null> => {
       const overhead = await budget.measure(buildNotesPrompt('', 1, 1, language as LanguageCode));
-      const perChar = text.length / Math.max(1, await budget.measure(text));
+      // Characters per token from a sample: measuring a whole huge page would take long.
+      const sample = text.slice(0, 4000);
+      const perChar = sample.length / Math.max(1, await budget.measure(sample));
+      if (signal.aborted) return null;
       const maxChars = Math.max(200, Math.floor((budget.limit - overhead) * perChar * 0.9));
       // A part denser than the text on average may still not fit: halve it until it does.
       const fitting = async (part: string, depth = 0): Promise<string[]> => {

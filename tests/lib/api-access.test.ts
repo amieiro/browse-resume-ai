@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import { baseUrlOf, getApiAccess, keyTail, normalizeBaseUrl, originPattern, removeApiEntry, setApiEntry } from '@/lib/api-access';
+import { baseUrlOf, getApiAccess, keyTail, normalizeBaseUrl, originPattern, removeApiEntry, setApiEntry, usableApiProviders } from '@/lib/api-access';
 
 describe('normalizeBaseUrl', () => {
   it('drops the trailing slash', () => {
@@ -67,5 +67,13 @@ describe('storage', () => {
 
   it('is empty when nothing is stored', async () => {
     expect(await getApiAccess()).toEqual({});
+  });
+});
+
+describe('usableApiProviders', () => {
+  it('lists the saved keys whose address is still allowed', async () => {
+    const access = { anthropic: { key: 'k1' }, compatible: { key: '', baseUrl: 'http://localhost:1234/v1' }, openai: { key: 'k2' } };
+    const contains = async (pattern: string) => pattern !== 'https://api.openai.com/*';
+    expect(await usableApiProviders(access, contains)).toEqual(['anthropic', 'compatible']);
   });
 });

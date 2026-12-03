@@ -158,8 +158,12 @@ export function saveSettings(patch: Partial<Settings>): Promise<Settings> {
 }
 
 async function writeSettings(patch: Partial<Settings>): Promise<Settings> {
+  const raw = (await browser.storage.local.get(STORAGE_KEY))[STORAGE_KEY] as Partial<Settings> | undefined;
   const next = merge(await loadStoredSettings(), patch);
-  await browser.storage.local.set({ [STORAGE_KEY]: next });
+  // The provider is stored only once chosen: until then the default applies, and an update from
+  // before 0.23.0 can still tell that this user never chose one (see keepPreviousDefault).
+  const { provider: _, ...rest } = next;
+  await browser.storage.local.set({ [STORAGE_KEY]: raw?.provider || patch.provider ? next : rest });
   return next;
 }
 
