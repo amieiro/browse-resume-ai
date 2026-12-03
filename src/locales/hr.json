@@ -118,5 +118,6 @@
   "setup_chrome_help": "Downloads once (a few GB), then summarizes without sending anything out of this computer.",
   "setup_chrome_download": "Download and summarize",
   "setup_chrome_downloading": "Downloading… {percent}",
-  "setup_chrome_failed": "The download didn't finish. Try again."
+  "setup_chrome_failed": "The download didn't finish. Try again.",
+  "options_chrome_download": "Download model"
 }

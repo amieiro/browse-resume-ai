@@ -9,7 +9,7 @@ import { priceDeps } from '@/lib/price-deps';
 import { ensureFreshPrices, getPrices } from '@/lib/prices';
 import { isApiSetupRequest, parsePortName, type BackgroundToUi, type SummaryStartedBroadcast, type UiToBackground } from '@/lib/messages';
 import { setupInBackground } from '@/lib/api-setup';
-import { loadSettings, type DisplayMode } from '@/lib/settings';
+import { keepPreviousDefault, loadSettings, type DisplayMode } from '@/lib/settings';
 import { Summarizer } from '@/lib/summarizer';
 import { getProvider } from '@/providers';
 
@@ -49,8 +49,10 @@ export default defineBackground(() => {
   };
   // The model lists are read again when the extension is installed or updated, and checked when
   // Chrome starts and whenever a view opens (once a day, or when Claude Code or Codex changed).
-  browser.runtime.onInstalled.addListener(() => {
-    void syncSettings();
+  browser.runtime.onInstalled.addListener((details) => {
+    // Users from before 0.23.0 keep their provider (Chrome's model became the default then).
+    const kept = details.reason === 'update' ? keepPreviousDefault(details.previousVersion).catch(() => {}) : Promise.resolve();
+    void kept.then(() => syncSettings());
   // End-to-end test build only (see wxt.config.ts): open a page the test can drive.
   if (import.meta.env.BRA_E2E) void browser.tabs.create({ url: browser.runtime.getURL('/options.html') });
     void refreshCatalog(catalogDeps());

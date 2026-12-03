@@ -5,6 +5,9 @@ import { ensureFreshCatalog, getCatalog, refreshCatalog } from '@/lib/model-cata
 import { baseModels, loadStoredSettings, saveSettings } from '@/lib/settings';
 import { getApiAccess } from '@/lib/api-access';
 import { completeApiSetup, removeApiKey, requestApiAccess } from '@/lib/api-setup';
+import { isFirefoxBuild } from '@/lib/browser-kind';
+import { downloadChromeModel } from '@/lib/chrome-model';
+import { chromeState } from '@/providers/chrome';
 import { getProvider } from '@/providers';
 import { bootPage } from '@/ui/boot';
 import { mountOptionsView } from '@/ui/options-view';
@@ -20,6 +23,7 @@ async function main() {
     return;
   }
   const [stored, apiAccess] = await Promise.all([loadStoredSettings(), getApiAccess()]);
+  const chrome = isFirefoxBuild() ? undefined : await chromeState(stored.language).catch(() => 'unavailable' as const);
   mountOptionsView(document.getElementById('app')!, settings, {
     onSave: (patch) => void saveSettings(patch),
     checkAvailability: (id) => getProvider(id).checkAvailability({ language: stored.language }),
@@ -28,6 +32,7 @@ async function main() {
     modelsCheckedAt: catalog?.checkedAt ?? null,
     onOpenHistory: () => void browser.tabs.create({ url: browser.runtime.getURL('/summary-history.html') }),
     apiAccess,
+    ...(chrome ? { chromeState: chrome, onDownloadChrome: (onProgress: (f: number) => void) => downloadChromeModel(stored.language, onProgress) } : {}),
     onSaveKey: (id, input) => {
       // First thing in the click: the browser shows its permission prompt only inside a gesture.
       const asked = requestApiAccess(id, input);

@@ -415,3 +415,10 @@ describe('setup card in the summary view', () => {
     expect(root.textContent).toContain('[error_host_missing]');
   });
 });
+
+describe("Chrome's model in the toolbar", () => {
+  it('names its model', () => {
+    mountSummaryView(root, { ...defaultSettings('en'), provider: 'chrome' }, handlers as unknown as SummaryViewHandlers);
+    expect(select('model').options[0]!.textContent).toBe('Gemini Nano');
+  });
+});

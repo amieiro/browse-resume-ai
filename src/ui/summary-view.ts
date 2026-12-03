@@ -143,7 +143,8 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
   function renderSelectors() {
     fillSelect(provider, providerIds().map((id) => ({ value: id, label: providerLabel(id) })), settings.provider);
     const list = settings.modelLists[settings.provider];
-    const labels = settings.modelLabels?.[settings.provider] ?? {};
+    // Chrome's one model has a fixed name; the others come from the catalog.
+    const labels: Record<string, string> = { ...(settings.provider === 'chrome' ? { 'gemini-nano': 'Gemini Nano' } : {}), ...settings.modelLabels?.[settings.provider] };
     fillSelect(model, list.map((m) => ({ value: m, label: labels[m] ?? m })), settings.models[settings.provider]);
     fillSelect(length, LENGTHS.map((l) => ({ value: l, label: t(`length_${l}`) })), settings.length);
     fillSelect(language, LANGUAGES.map((l) => ({ value: l.code, label: l.nativeName })), settings.language);

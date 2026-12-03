@@ -25,12 +25,20 @@ export interface OptionsViewDeps {
    */
   onSaveKey?(id: ApiProviderId, input: { key: string; baseUrl?: string; model?: string }): Promise<{ ok: true } | { ok: false; code: string }>;
   onRemoveKey?(id: ApiProviderId): Promise<void>;
+  /** Chrome's built-in model for the summary language; absent where the browser has none (Firefox). */
+  chromeState?: 'available' | 'downloadable' | 'downloading' | 'unavailable' | 'language';
+  /** Downloads Chrome's model; called inside the click. */
+  onDownloadChrome?(onProgress: (fraction: number) => void): Promise<boolean>;
 }
+
+/** Fixed names of models that are not read from anywhere. */
+const MODEL_NAMES: Partial<Record<ProviderId, Record<string, string>>> = { chrome: { 'gemini-nano': 'Gemini Nano' } };
 
 const PROVIDERS: { id: ProviderId; label: () => string }[] = [
   { id: 'claude', label: () => 'Claude (Claude Code)' },
   { id: 'codex', label: () => 'Codex (ChatGPT)' },
   { id: 'ollama', label: () => 'Ollama (local models)' },
+  { id: 'chrome', label: () => t('options_provider_chrome') },
   { id: 'anthropic', label: () => t('options_provider_anthropic') },
   { id: 'openai', label: () => t('options_provider_openai') },
   { id: 'compatible', label: () => t('options_provider_compatible') },
@@ -59,6 +67,7 @@ function row(label: string, control: HTMLElement) {
 
 export function mountOptionsView(root: HTMLElement, initial: Settings, deps: OptionsViewDeps) {
   let settings = initial;
+  const providers = PROVIDERS.filter((p) => p.id !== 'chrome' || deps.chromeState !== undefined);
 
   const displayMode = select(
     'displayMode',
@@ -68,7 +77,7 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
     ],
     settings.displayMode,
   );
-  const provider = select('provider', PROVIDERS.map((p) => ({ value: p.id, label: p.label() })), settings.provider);
+  const provider = select('provider', providers.map((p) => ({ value: p.id, label: p.label() })), settings.provider);
   const length = select(
     'length',
     (['short', 'medium', 'long'] as SummaryLength[]).map((l) => ({ value: l, label: t(`length_${l}`) })),
@@ -155,13 +164,13 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
   }
 
   const statusChecks: Promise<void>[] = [];
-  const providerSections = PROVIDERS.map(({ id, label }) => {
+  const providerSections = providers.map(({ id, label }) => {
     const modelSelect = el('select', { name: `model-${id}`, id: `model-${id}` });
 
     const base = () => deps.baseModels?.(id) ?? settings.modelLists[id];
     const fillModels = () => {
       const list = [...new Set([...base(), ...settings.extraModels[id]])];
-      const labels = settings.modelLabels?.[id] ?? {};
+      const labels = { ...MODEL_NAMES[id], ...settings.modelLabels?.[id] };
       modelSelect.replaceChildren(...list.map((m) => el('option', { value: m, textContent: labels[m] ?? m })));
       modelSelect.value = list.includes(settings.models[id]) ? settings.models[id] : (list[0] ?? '');
     };
@@ -203,10 +212,37 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
       el('legend', { textContent: label() }),
       status,
       ...(isApiProvider(id) ? keyControls(id) : []),
+      ...(id === 'chrome' ? chromeControls() : []),
       row(t('ui_model'), modelSelect),
-      row(t('options_more_models'), extra),
+      // Chrome has one model, Gemini Nano: nothing to add.
+      ...(id === 'chrome' ? [] : [row(t('options_more_models'), extra)]),
     );
   });
+
+  /** The download of Chrome's model, while it is not on this computer. It does not change the provider. */
+  function chromeControls(): HTMLElement[] {
+    if (deps.chromeState !== 'downloadable' && deps.chromeState !== 'downloading') return [];
+    const button = el('button', { type: 'button', name: 'download-chrome', textContent: t('options_chrome_download') });
+    const bar = el('progress', { max: 1, value: 0 });
+    bar.hidden = true;
+    const note = el('p', { className: 'help' });
+    button.addEventListener('click', () => {
+      if (!deps.onDownloadChrome) return;
+      button.disabled = true;
+      // Called at once: Chrome starts the download only inside the click.
+      void deps
+        .onDownloadChrome((fraction) => {
+          bar.hidden = false;
+          bar.value = fraction;
+          note.textContent = t('setup_chrome_downloading').replace('{percent}', `${Math.round(fraction * 100)} %`);
+        })
+        .then((done) => {
+          note.textContent = done ? t('options_ready') : t('setup_chrome_failed');
+        }, () => (note.textContent = t('setup_chrome_failed')))
+        .finally(() => (button.disabled = false));
+    });
+    return [el('div', { className: 'row' }, el('span', {}), button), bar, note];
+  }
 
   root.replaceChildren(
     el('h1', { textContent: t('options_title') }),

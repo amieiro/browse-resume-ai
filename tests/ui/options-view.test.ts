@@ -25,6 +25,8 @@ async function mount(
     apiAccess?: ApiAccess;
     onSaveKey?: OptionsViewDeps['onSaveKey'];
     onRemoveKey?: OptionsViewDeps['onRemoveKey'];
+    chromeState?: OptionsViewDeps['chromeState'];
+    onDownloadChrome?: OptionsViewDeps['onDownloadChrome'];
   } = {},
 ) {
   const view = mountOptionsView(root, settings, {
@@ -32,6 +34,8 @@ async function mount(
     apiAccess: extra.apiAccess,
     onSaveKey: extra.onSaveKey,
     onRemoveKey: extra.onRemoveKey,
+    chromeState: extra.chromeState,
+    onDownloadChrome: extra.onDownloadChrome,
     checkAvailability: async (id) => availability[id]!,
     baseModels: (id) => extra.base?.[id] ?? settings.modelLists[id],
     modelsCheckedAt: extra.checkedAt ?? null,
@@ -47,7 +51,7 @@ beforeEach(() => {
   setMessages(new Proxy({}, { get: (_t, key) => `[${String(key)}]` }));
   root = document.createElement('div');
   onSave = vi.fn<(patch: Partial<Settings>) => void>();
-  availability = { claude: { ok: true }, codex: { ok: true }, ollama: { ok: true }, anthropic: { ok: true }, openai: { ok: true }, compatible: { ok: true } };
+  availability = { claude: { ok: true }, codex: { ok: true }, ollama: { ok: true }, chrome: { ok: true }, anthropic: { ok: true }, openai: { ok: true }, compatible: { ok: true } };
 });
 
 describe('version', () => {
@@ -265,5 +269,37 @@ describe('API keys', () => {
     await mount(defaultSettings('en'), { apiAccess: { openai: { key: 'sk-openai-1234' } }, onRemoveKey });
     click('remove-key-openai');
     expect(onRemoveKey).toHaveBeenCalledWith('openai');
+  });
+});
+
+describe("Chrome's built-in model in the settings", () => {
+  it('is left out when the browser has no such model (Firefox)', async () => {
+    await mount();
+    expect([...field<HTMLSelectElement>('provider').options].map((o) => o.value)).not.toContain('chrome');
+    expect(root.querySelector('[data-status="chrome"]')).toBeNull();
+  });
+
+  it('has its section, with its one model and nothing to add', async () => {
+    await mount(defaultSettings('en'), { chromeState: 'available' });
+    expect([...field<HTMLSelectElement>('provider').options].map((o) => o.value)).toEqual(['claude', 'codex', 'ollama', 'chrome', 'anthropic', 'openai', 'compatible']);
+    expect(field<HTMLSelectElement>('provider').value).toBe('chrome');
+    expect(field<HTMLSelectElement>('model-chrome').options[0]!.textContent).toBe('Gemini Nano');
+    expect(root.querySelector('[name="extra-chrome"]')).toBeNull();
+    expect(root.querySelector('[name="download-chrome"]')).toBeNull();
+  });
+
+  it('downloads the model from inside the click, showing progress, without changing the provider', async () => {
+    let report: (f: number) => void = () => {};
+    const onDownloadChrome = vi.fn((onProgress: (f: number) => void) => {
+      report = onProgress;
+      return Promise.resolve(true);
+    });
+    await mount({ ...defaultSettings('en'), provider: 'claude' }, { chromeState: 'downloadable', onDownloadChrome });
+    field<HTMLButtonElement>('download-chrome').click();
+    expect(onDownloadChrome).toHaveBeenCalledTimes(1);
+    report(0.3);
+    expect(root.querySelector<HTMLProgressElement>('progress')!.value).toBeCloseTo(0.3);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(onSave).not.toHaveBeenCalledWith(expect.objectContaining({ provider: 'chrome' }));
   });
 });
