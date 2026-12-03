@@ -36,11 +36,12 @@ What it does
 • Export to Markdown, a .md file or Obsidian.
 • Side panel or popup, light and dark themes.
 
-Requires a small local component
-The extension talks to your Claude Code or Codex installation through a native messaging host, a small program installed on your computer with one command (macOS, Linux and Windows). It is needed because Claude and ChatGPT subscriptions can only be used through their own command-line tools. Setup: https://github.com/amieiro/browse-resume-ai#install
+Two ways to summarize
+• With your subscription: the extension talks to your Claude Code or Codex installation (or Ollama) through a small local component installed on your computer with one command (macOS, Linux and Windows). It is needed because Claude and ChatGPT subscriptions can only be used through their own command-line tools. Setup: https://github.com/amieiro/browse-resume-ai#install
+• With an API key: paste a key from Anthropic or OpenAI, or the address of any OpenAI-compatible API (OpenRouter, Gemini, Mistral, Groq, LM Studio), and summarize right away, paying the provider per use. Nothing else to install.
 
 Privacy
-The page text goes only to the local component and from there to the provider you choose, under your own account. No server, no analytics, no tracking. The history stays on your computer, and private windows are never recorded.
+The page text goes only to the provider you choose (through the local component, or straight to the API with your key), under your own account. API keys stay on your computer and go only to their provider. No server, no analytics, no tracking. The history stays on your computer, and private windows are never recorded.
 
 Open source (GPL-2.0-or-later): https://github.com/amieiro/browse-resume-ai
 ```
@@ -71,11 +72,12 @@ Summarize the page, PDF or video in the current tab, and answer questions about 
 | nativeMessaging | Send the page text to the local component installed by the user, which runs Claude Code, Codex or Ollama on their computer with their own subscription. |
 | offscreen | Read PDF files with pdf.js in an offscreen document, since a service worker cannot run pdf.js. |
 | contextMenus | Add "Summarize the selection" and "Summarize the page" to the right-click menu. |
-| Host permissions (optional) | Never asked at install. Only when the user clicks "Allow reading <site>" after following a link, so "Summarize again" can read the other pages of that one site. |
+| Host permissions (optional) | Never asked at install. Asked when the user clicks "Allow reading <site>" after following a link, so "Summarize again" can read the other pages of that one site; and when the user saves an API key, for that API's address only (api.anthropic.com, api.openai.com or the compatible address the user entered), so the extension can call it. |
 
 **Remote code:** No, I am not using remote code. All scripts are in the package.
 
-**Data usage:** tick **Website content** only. Then certify the three statements: the data is not
+**Data usage:** tick **Website content** and **Authentication information** (the API key the user
+saves, sent only to its provider). Then certify the three statements: the data is not
 sold to third parties, not used or transferred for purposes unrelated to the single purpose, and
 not used to determine creditworthiness or for lending.
 

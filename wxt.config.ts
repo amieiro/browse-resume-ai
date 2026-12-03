@@ -63,8 +63,9 @@ export default defineConfig({
               gecko: {
                 id: FIREFOX_ID,
                 strict_min_version: '140.0',
-                // The page text goes to the local host and from there to the provider the user picks.
-                data_collection_permissions: { required: ['websiteContent'] },
+                // The page text goes to the provider the user picks (through the local host, or straight
+                // to the API), and an API key the user saves goes to its provider.
+                data_collection_permissions: { required: ['websiteContent', 'authenticationInfo'] },
                 // The signed add-on updates itself from the releases (scripts/lib/firefox-updates.mjs).
                 update_url: UPDATES_URL,
               },

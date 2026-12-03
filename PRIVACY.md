@@ -4,7 +4,7 @@ Browse Resume AI is a browser extension for Chrome and Firefox that summarizes t
 YouTube video in the current tab with an AI model the user chooses. This policy covers the
 extension and its local component (the native messaging host installed on the user's computer).
 
-Last updated: 29 November 2026.
+Last updated: 3 December 2026.
 
 ## What is read
 
@@ -19,17 +19,23 @@ Last updated: 29 November 2026.
 - That text goes to the local component on the user's computer, and from there to the AI provider
   the user picked, under the user's own account: Anthropic (through Claude Code), OpenAI (through
   Codex) or Ollama (a model running on the user's computer, where nothing leaves the computer).
-  Each provider handles it under its own privacy policy.
+- With an API key, the text goes straight from the browser to the API the user picked, with that
+  key: Anthropic, OpenAI, or the OpenAI-compatible address the user entered (such as OpenRouter or
+  a server on the user's computer).
+- Each provider handles it under its own privacy policy.
 - Nothing is sent to the developer of the extension or to anyone else. The extension has no
   server, no analytics, no advertising and no tracking.
-- Once a day, the local component downloads LiteLLM's public list of API prices from GitHub, to
-  estimate the cost of a summary. Nothing about the user or their pages is sent with it.
+- Once a day, the extension downloads LiteLLM's public list of API prices from GitHub, to estimate
+  the cost of a summary. Nothing about the user or their pages is sent with it.
 
 ## What is stored
 
 - The settings and the history of summaries (with the page titles, addresses, questions and
   answers) are kept in the extension's storage on the user's computer only. The history can be
   turned off or cleared at any time in the settings.
+- API keys the user saves are kept in the extension's storage on the user's computer only, not
+  encrypted, and are sent only to the provider they belong to. The user can remove them in the
+  settings at any time.
 - The last summary of each tab is kept in memory for the browser session and cleared when the tab
   closes.
 - Summaries made in a private (incognito) window are never added to the history.

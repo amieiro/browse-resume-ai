@@ -4,6 +4,10 @@ A Chrome and Firefox extension that summarizes the article, PDF or YouTube video
 subscription you already pay for: Claude (through Claude Code) or ChatGPT (through Codex), or with
 a model running on your own computer through Ollama. No API keys, no pay-per-use billing.
 
+Or, without installing anything else, with an API key: Anthropic, OpenAI, or any service that speaks
+OpenAI's API (OpenRouter, Gemini, Mistral, Groq, LM Studio…), paying the provider per use (see
+[Use an API key](#use-an-api-key)).
+
 - One click on the toolbar icon, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, summarizes the page
   with your saved settings.
 - Select some text and right-click **Summarize the selection** to summarize only that part, for
@@ -51,6 +55,7 @@ add-ons store), so it stays installed like any other (see [Firefox](#firefox)).
     - [6. Summarize a page](#6-summarize-a-page)
     - [Firefox](#firefox)
     - [Update](#update)
+    - [Use an API key](#use-an-api-key)
     - [Why a local component?](#why-a-local-component)
   - [Extension ID](#extension-id)
   - [Privacy](#privacy)
@@ -147,8 +152,10 @@ _A GrapheneOS thread on Mastodon: long summary in Arabic, right to left, in the 
 
 - macOS, Linux or Windows, with Google Chrome (or Chromium on Linux and Windows), or Firefox 140
   or later.
-- Node.js 18 or later.
+- Node.js 18 or later, for the local component (not needed with an API key only).
 - At least one of:
+  - An API key from Anthropic or OpenAI, or the address of an OpenAI-compatible API. Nothing else
+    is needed: no Node.js and no local component (see [Use an API key](#use-an-api-key)).
   - [Claude Code](https://docs.claude.com/en/docs/claude-code), logged in with your Claude
     subscription (run `claude` once).
   - [Codex CLI](https://developers.openai.com/codex), logged in with your ChatGPT plan
@@ -425,6 +432,27 @@ Then, in `chrome://extensions`, click the reload arrow on the extension card (ma
 screenshot of step 4), or **Update** at the top of the page. Chrome does not pick up the new files
 until you do.
 
+### Use an API key
+
+With an API key the extension calls the provider straight from the browser, and the local
+component is not needed. The first time you summarize without anything set up, the panel shows
+**How do you want to summarize?** with both ways; paste a key there and click **Save and
+summarize**. Keys can also be added, and removed, in the settings, one section per provider:
+
+| Provider | What to enter |
+|---|---|
+| **Anthropic API** | An API key from the [Claude Console](https://console.anthropic.com/). |
+| **OpenAI API** | An API key from the [OpenAI platform](https://platform.openai.com/api-keys). |
+| **OpenAI-compatible API** | The API address (for example `https://openrouter.ai/api/v1`), its key if it needs one, and a model when the server does not list its models. `http://` only for a server on this computer, such as LM Studio (`http://localhost:1234/v1`). |
+
+When you save a key, the browser asks once to let the extension reach that address (for example
+`api.anthropic.com`); nothing is asked at install. The key is checked with the provider, which also
+gives the list of models. You pay the provider for what each summary uses; the tokens and, for
+Anthropic and OpenAI, the estimated cost show under each summary.
+
+The key is kept in the extension's storage on this computer, not encrypted, like the history; it is
+sent only to its provider. The settings show only its last four characters.
+
 ### Why a local component?
 
 Claude subscriptions can only be used through Claude Code, and Sign in with ChatGPT only accepts
@@ -476,12 +504,14 @@ The full policy is in [PRIVACY.md](PRIVACY.md). In short:
   summary of a site you allowed with **Allow reading &lt;site&gt;**. It never reads pages in the
   background.
 - The article text (at most 100,000 characters), its title and URL go to the local component and
-  from there to the provider you selected (Anthropic or OpenAI, or Ollama on your computer), under your own account. Nothing is
-  sent anywhere else.
+  from there to the provider you selected (Anthropic or OpenAI, or Ollama on your computer), under your own account. With an API
+  key they go straight from the browser to that provider, with the key. Nothing is sent anywhere
+  else.
+- API keys stay in the extension's storage on this computer, sent only to their provider.
 - The last summary of each tab is kept for the browser session, so clicking the icon again on the
   same page does not spend your quota. It is cleared when the tab closes.
-- Once a day, the local component downloads LiteLLM's public list of API prices from GitHub, for
-  the estimated cost of Codex summaries. It is a plain download of a public file: nothing about you
+- Once a day, the extension downloads LiteLLM's public list of API prices from GitHub, for the
+  estimated cost of Codex and API summaries. It is a plain download of a public file: nothing about you
   or your pages is sent.
 - The history keeps your summaries (with their page titles, URLs and questions) in the extension's
   storage on this computer only. Turn it off or clear it at any time.
@@ -502,8 +532,9 @@ The full policy is in [PRIVACY.md](PRIVACY.md). In short:
 | `nativeMessaging` | Talk to the local component. Firefox shows it at install as exchanging messages with programs other than Firefox. |
 | `offscreen` | Read PDFs with pdf.js in a hidden extension page, as a service worker cannot run pdf.js (Chrome; Firefox reads them in its background page). |
 | `contextMenus` | Add **Summarize the selection** and **Summarize the page** to the right-click menu. |
-| Firefox data collection: website content | Firefox asks every add-on to declare what it sends out. This one sends the text of the page you summarize to the local component, and from there to the provider you pick (Claude, Codex or Ollama); nothing goes to the developer or anyone else. Firefox shows it at install as required website content. |
-| Optional: `https://*/*`, `http://*/*` | Not asked at install. Only when you click **Allow reading &lt;site&gt;** under a summary (after the tab went to another page of the site), the browser asks you to let the extension read that one site, so **Summarize again** works on its other pages. Remove it in the extension's details in `chrome://extensions` or in `about:addons` (Permissions) in Firefox. |
+| Firefox data collection: website content, authentication information | Firefox asks every add-on to declare what it sends out. This one sends the text of the page you summarize to the provider you pick (through the local component, or straight to the API with your key), and an API key, when you save one, only to its provider; nothing goes to the developer or anyone else. Firefox shows both at install as required. |
+| Optional: `https://*/*`, `http://*/*` | Not asked at install. Only when you click **Allow reading &lt;site&gt;** under a summary (after the tab went to another page of the site), the browser asks you to let the extension read that one site, so **Summarize again** works on its other pages. Also asked when you save an API key, for that
+API's address only. Remove it in the extension's details in `chrome://extensions` or in `about:addons` (Permissions) in Firefox. |
 
 ## For AI agents
 
@@ -516,8 +547,9 @@ A Manifest V3 extension for Chrome and Firefox (WXT + TypeScript) plus a local n
 (`native-host/`, plain Node, no dependencies). The extension extracts the article from the active
 tab and sends the prompt to the host; the host runs `claude --print` or `codex exec`, or calls the
 Ollama HTTP API on the loopback, and streams the text back. The user's Claude or ChatGPT
-subscription pays for the summaries, or Ollama runs them locally; there are no API keys to
-configure.
+subscription pays for the summaries, or Ollama runs them locally. Users with an API key (Anthropic,
+OpenAI or an OpenAI-compatible service) need no host at all: they paste the key in the extension,
+which calls the API itself. Never ask the user for their key or type it for them: they paste it.
 
 ### Install
 
