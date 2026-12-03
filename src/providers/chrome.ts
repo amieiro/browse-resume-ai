@@ -156,20 +156,28 @@ export function createChromeProvider(deps: ChromeDeps = {}): Provider {
   async function* summarizeLong(job: LongJob, signal: AbortSignal): AsyncGenerator<string> {
     if (signal.aborted) return;
     const language = job.language;
+    // This session only measures, and must stay open while it does: Chrome refuses a destroyed one.
     const measuring = await openSession(language);
-    let budget: Awaited<ReturnType<typeof budgetOf>>;
     try {
-      budget = await budgetOf(measuring);
+      yield* withBudget(job, signal, await budgetOf(measuring));
+    } catch (error) {
+      // Measuring is an estimate: never show Chrome's own "too long" error.
+      if (isQuotaError(error)) throw new SummaryError('provider_failed', TOO_LONG);
+      throw error;
     } finally {
       measuring.destroy();
     }
+  }
+
+  async function* withBudget(job: LongJob, signal: AbortSignal, budget: Awaited<ReturnType<typeof budgetOf>>): AsyncGenerator<string> {
+    const language = job.language;
     if (signal.aborted) return;
 
     const cut = async (article: Article): Promise<Article> => {
       let current = article;
-      for (let i = 0; i < 4 && !(await budget.fits(job.prompt(current))); i++) {
+      for (let i = 0; i < 12 && current.text && !(await budget.fits(job.prompt(current))); i++) {
         const used = await budget.measure(job.prompt(current));
-        const keep = Math.floor(current.text.length * (budget.limit / used) * 0.9);
+        const keep = Math.min(current.text.length - 1, Math.floor(current.text.length * (budget.limit / used) * 0.9));
         current = { ...current, text: current.text.slice(0, Math.max(0, keep)), truncated: true };
       }
       return current;
@@ -179,7 +187,19 @@ export function createChromeProvider(deps: ChromeDeps = {}): Provider {
       const overhead = await budget.measure(buildNotesPrompt('', 1, 1, language as LanguageCode));
       const perChar = text.length / Math.max(1, await budget.measure(text));
       const maxChars = Math.max(200, Math.floor((budget.limit - overhead) * perChar * 0.9));
-      const parts = splitParts(text, maxChars);
+      // A part denser than the text on average may still not fit: halve it until it does.
+      const fitting = async (part: string, depth = 0): Promise<string[]> => {
+        if (depth >= 6 || part.length < 2 || (await budget.fits(buildNotesPrompt(part, 1, 1, language as LanguageCode)))) return [part];
+        const halves = splitParts(part, Math.ceil(part.length / 2));
+        const out: string[] = [];
+        for (const half of halves) out.push(...(await fitting(half, depth + 1)));
+        return out;
+      };
+      const parts: string[] = [];
+      for (const part of splitParts(text, maxChars)) {
+        if (signal.aborted) return null;
+        parts.push(...(await fitting(part)));
+      }
       const notes: string[] = [];
       for (const [i, part] of parts.entries()) {
         if (signal.aborted) return null;
@@ -227,6 +247,8 @@ export const chromeProvider = createChromeProvider();
 
 /** Of the context, what the prompt may take; the rest is left for the answer. */
 const PROMPT_SHARE = 0.75;
+/** Shown instead of Chrome's QuotaExceededError when a prompt still does not fit. */
+const TOO_LONG = "The text is too long for Chrome's built-in model.";
 /** When a session does not say its size. */
 const DEFAULT_QUOTA = 6000;
 

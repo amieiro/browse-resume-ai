@@ -162,4 +162,44 @@ describe('Chrome provider, long pages', () => {
     expect(Math.ceil(prompts[0]!.length / 4)).toBeLessThanOrEqual(750);
     expect(prompts[0]).toContain('000 www');
   });
+
+  it('splits again a part that is denser than the page on average', async () => {
+    // Paragraphs of "x" cost 1 token per character; the rest 1 per 8.
+    const measure = (t: string) => Math.ceil((t.match(/x/g)?.length ?? 0) + t.replace(/x/g, '').length / 8);
+    const text = [paragraphs(20, 400), 'x '.repeat(700).trim(), paragraphs(20, 400)].join('\n\n');
+    const { lm, prompts } = fakeLanguageModel({
+      quota: 1000,
+      measure,
+      answer: (p) => (p.includes('concise notes') ? ['- note'] : ['Final']),
+    });
+    const job = { kind: 'summary' as const, article: article(text), prompt, language: 'en-US' };
+    expect(await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal))).toEqual(['Final']);
+    const sent = prompts.filter((p) => p.includes('concise notes')).map(measure);
+    expect(Math.max(...sent)).toBeLessThanOrEqual(750);
+  });
+
+  it('never shows Chrome\'s raw "too long" error', async () => {
+    const quotaError = Object.assign(new Error('QuotaExceededError: input too large'), { name: 'QuotaExceededError' });
+    const { lm } = fakeLanguageModel({ quota: 1000, measure: () => 10 });
+    const realCreate = lm.create.getMockImplementation()!;
+    lm.create.mockImplementation(async (o) => {
+      const session = await realCreate(o);
+      session.promptStreaming.mockImplementation(() => {
+        throw quotaError;
+      });
+      return session;
+    });
+    const job = { kind: 'question' as const, article: article('Text.'), prompt, language: 'en-US' };
+    const run = drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal));
+    await expect(run).rejects.toMatchObject({ code: 'provider_failed' });
+    await expect(run).rejects.not.toMatchObject({ message: expect.stringContaining('QuotaExceeded') });
+  });
+
+  it('cuts the page as far as needed for it to fit', async () => {
+    // Measuring is unreliable: twice the characters count.
+    const { lm, prompts } = fakeLanguageModel({ quota: 1000, measure: (t) => Math.ceil(t.length / 2), answer: () => ['Answer'] });
+    const job = { kind: 'question' as const, article: article(paragraphs(30)), prompt, language: 'en-US' };
+    await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal));
+    expect(Math.ceil(prompts[0]!.length / 2)).toBeLessThanOrEqual(750);
+  });
 });

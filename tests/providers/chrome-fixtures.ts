@@ -13,8 +13,13 @@ export function fakeLanguageModel(
       const session = {
         destroyed: false,
         inputQuota: opts.quota ?? 100_000,
-        measureInputUsage: vi.fn(async (text: string) => (opts.measure ?? ((t: string) => Math.ceil(t.length / 4)))(text)),
+        // Like Chrome: a destroyed session refuses everything.
+        measureInputUsage: vi.fn(async (text: string) => {
+          if (session.destroyed) throw new DOMException('The session was destroyed.', 'InvalidStateError');
+          return (opts.measure ?? ((t: string) => Math.ceil(t.length / 4)))(text);
+        }),
         promptStreaming: vi.fn((text: string, { signal }: { signal?: AbortSignal } = {}): ReadableStream<string> => {
+          if (session.destroyed) throw new DOMException('The session was destroyed.', 'InvalidStateError');
           prompts.push(text);
           const parts = opts.answer ? opts.answer(text) : (answers.shift() ?? ['notes']);
           return new ReadableStream<string>({
