@@ -39,8 +39,8 @@ Or, without installing anything else:
 Status: personal project. Works on macOS, Linux and Windows with Google Chrome (and Chromium on
 Linux and Windows) and Firefox 140 or later. Chrome on macOS and Linux and Firefox on macOS are
 tested end to end; Windows is tested only through its installer scripts, not on a Windows machine
-yet. The Firefox add-on is signed by Mozilla (unlisted: installed from the release file, not from the
-add-ons store), so it stays installed like any other (see [Firefox](#firefox)).
+yet. The Firefox add-on is published on addons.mozilla.org, which also updates it when it is
+installed from the release file (see [Firefox](#firefox)).
 
 <!-- toc -->
 
@@ -244,9 +244,10 @@ curl -fsSLO https://github.com/amieiro/browse-resume-ai/releases/latest/download
 
 **To update**, run the same commands again in the same folder (they replace the files) and run the
 installer again. In Chrome, reload the extension with the ↻ button in `chrome://extensions`.
-Firefox updates the add-on by itself (from 0.21.0 on): it checks for a new release about once a
-day, or at once with **Check for Updates** under the gear in `about:addons`. Versions before 0.21.0
-do not know where to look, so install 0.21.0 or later once by hand, the same way.
+Firefox updates the add-on by itself from addons.mozilla.org, about once a day, or at once with
+**Check for Updates** under the gear in `about:addons`. Copies from 0.21.0 to 0.23.x installed from
+a release get there through one last update from this repository; versions before 0.21.0 do not
+know where to look, so install the latest release once by hand.
 
 ### Install from the repository
 
@@ -393,9 +394,11 @@ The questions and answers stay with the summary until the tab closes or a new su
 
 ### Firefox
 
-The add-on is signed by Mozilla as unlisted: it is not in the add-ons store, but Firefox installs it
-for good from the release file, and then updates it by itself from the releases (it reads
-[`updates.json`](updates.json) in this repository about once a day).
+The add-on is listed on addons.mozilla.org (from 0.24.0 on). Install it from there, or from the
+release file, which is the same file signed by Mozilla: either way Firefox updates it from
+addons.mozilla.org. Copies from 0.21.0 to 0.23.x, which were installed from the releases, read
+[`updates.json`](updates.json) in this repository once more and move to addons.mozilla.org with
+that update.
 
 1. Run the installer of step 1 (it registers the local component for Firefox too).
 2. Download [`browse-resume-ai-firefox.xpi`](https://github.com/amieiro/browse-resume-ai/releases/latest/download/browse-resume-ai-firefox.xpi).
@@ -690,7 +693,7 @@ npm run dev       # Chrome with the extension loaded and live reload
 npm run build     # production builds in .output/chrome-mv3 and .output/firefox-mv3
 npm run dist      # build and copy them to dist/chrome and dist/firefox, kept in the repository
 npm run zip       # zips for Chrome and Firefox (and the sources zip Mozilla asks for) in .output
-npm run sign:firefox    # sign the Firefox build on addons.mozilla.org (unlisted), see below
+npm run sign:firefox    # submit the Firefox build to addons.mozilla.org and get it signed, see below
 npm run release-assets  # the files of a GitHub release, in .output/release
 npm run store-assets    # the Chrome Web Store package and images, in .output/store (see store/listing.md)
 npm run screenshots  # regenerate media/install/*.png (needs the native host installed)
@@ -712,13 +715,18 @@ WEB_EXT_API_KEY=user:12345678:123
 WEB_EXT_API_SECRET=0123456789abcdef…
 ```
 
-`npm run sign:firefox` sends the build to Mozilla as unlisted, with the sources zip (only `src`,
-`public` and the build files, see `zip.includeSources` in `wxt.config.ts`), and leaves the signed
-`.xpi` in `.output`; `npm run release-assets` then attaches it as `browse-resume-ai-firefox.xpi`.
-Mozilla signs each version only once, so bump the version first. With the signed `.xpi` in
-`.output`, `release-assets` also writes `updates.json`, which installed copies of the add-on read
-to update themselves: commit and push it only after the release is published, so it never points
-at a file that is not there yet.
+`npm run sign:firefox` submits the build to addons.mozilla.org as a listed version, with the
+sources zip (only `src`, `public` and the build files, see `zip.includeSources` in
+`wxt.config.ts`) and the listing data in [`store/amo-metadata.json`](store/amo-metadata.json), waits
+up to 30 minutes for Mozilla to sign it, and leaves the signed `.xpi` in `.output`; `npm run
+release-assets` then attaches it as `browse-resume-ai-firefox.xpi`. If Mozilla holds the version
+for a manual review, the script stops: download the signed file from the AMO developer hub when it
+is approved. Mozilla signs each version only once, so bump the version first. What the API does
+not set on the listing page (screenshots, privacy policy) is in
+[`store/amo-listing.md`](store/amo-listing.md). With the signed `.xpi` in `.output`,
+`release-assets` also writes `updates.json`, which copies installed from releases up to 0.23.x
+read once more to reach addons.mozilla.org: commit and push it only after the release is
+published, so it never points at a file that is not there yet.
 
 Layout:
 

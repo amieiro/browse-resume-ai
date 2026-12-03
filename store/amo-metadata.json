@@ -1,0 +1,20 @@
+{
+  "name": { "en-US": "Browse Resume AI" },
+  "summary": {
+    "en-US": "Summarize the page, PDF or YouTube video in the current tab with your Claude or ChatGPT subscription, an API key, or a local model with Ollama."
+  },
+  "description": {
+    "en-US": "Summarize the article, PDF or YouTube video in the current tab with one click, and ask questions about it.\n\n**Ways to summarize**\n- With your Claude (Claude Code) or ChatGPT (Codex) subscription, or a local model with Ollama, through a small local component installed with one command: https://github.com/amieiro/browse-resume-ai#install\n- With an API key from Anthropic or OpenAI, or any OpenAI-compatible API (OpenRouter, Gemini, Mistral, Groq, LM Studio), paying the provider per use. Nothing else to install.\n\n**What it does**\n- Summaries in three lengths, in 201 languages, in styles such as simple, formal, critical or your own.\n- Questions about the page under the summary.\n- PDFs, YouTube transcripts and discussion threads (Hacker News, Reddit, Lobsters, Discourse).\n- A searchable history kept only on your computer, with the tokens and estimated cost of each summary.\n- Export to Markdown, a .md file or Obsidian.\n\n**Privacy**: the page text goes only to the provider you choose, under your own account. No server, no analytics, no tracking. API keys stay on your computer. Policy: https://github.com/amieiro/browse-resume-ai/blob/main/PRIVACY.md\n\nOpen source (GPL-2.0-or-later): https://github.com/amieiro/browse-resume-ai"
+  },
+  "homepage": { "en-US": "https://github.com/amieiro/browse-resume-ai" },
+  "support_url": { "en-US": "https://github.com/amieiro/browse-resume-ai/issues" },
+  "categories": { "firefox": ["other"] },
+  "version": {
+    "custom_license": {
+      "name": { "en-US": "GNU General Public License v2.0 or later" },
+      "text": {
+        "en-US": "Browse Resume AI is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n\nFull text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html\nSource code: https://github.com/amieiro/browse-resume-ai"
+      }
+    }
+  }
+}
