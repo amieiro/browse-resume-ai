@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import { ensureFreshPrices, getPrices, openAiCost, PRICES_KEY, resetPriceState } from '@/lib/prices';
+import { apiCost, ensureFreshPrices, getPrices, openAiCost, parseLiteLlm, PRICES_KEY, resetPriceState } from '@/lib/prices';
 
 const SOL = { input: 2, output: 10, cachedInput: 0.1 };
 const HOUR = 60 * 60 * 1000;
@@ -12,10 +12,10 @@ beforeEach(() => {
 
 describe('ensureFreshPrices', () => {
   it('downloads the prices once and keeps them for a day', async () => {
-    const fetchPrices = vi.fn(async () => ({ 'gpt-6.2-sol': SOL }));
+    const fetchPrices = vi.fn(async () => ({ openai: { 'gpt-6.2-sol': SOL }, anthropic: {} }));
     let now = 1_000_000;
     await ensureFreshPrices({ fetchPrices, now: () => now });
-    expect(await getPrices()).toEqual({ checkedAt: 1_000_000, openai: { 'gpt-6.2-sol': SOL } });
+    expect(await getPrices()).toEqual({ checkedAt: 1_000_000, openai: { 'gpt-6.2-sol': SOL }, anthropic: {} });
     now += 23 * HOUR;
     await ensureFreshPrices({ fetchPrices, now: () => now });
     expect(fetchPrices).toHaveBeenCalledTimes(1);
@@ -38,7 +38,7 @@ describe('ensureFreshPrices', () => {
   });
 
   it('downloads again when forced (the extension was installed or updated)', async () => {
-    const fetchPrices = vi.fn(async () => ({ 'gpt-6.2-sol': SOL }));
+    const fetchPrices = vi.fn(async () => ({ openai: { 'gpt-6.2-sol': SOL }, anthropic: {} }));
     await ensureFreshPrices({ fetchPrices, now: () => 5 });
     await ensureFreshPrices({ fetchPrices, now: () => 6 }, true);
     expect(fetchPrices).toHaveBeenCalledTimes(2);
@@ -60,5 +60,33 @@ describe('openAiCost', () => {
   it('is null for a model without a price, or without prices', () => {
     expect(openAiCost({ inputTokens: 1, outputTokens: 1 }, 'gpt-unknown', table)).toBeNull();
     expect(openAiCost({ inputTokens: 1, outputTokens: 1 }, 'gpt-6.2-sol', null)).toBeNull();
+  });
+});
+
+describe('parseLiteLlm', () => {
+  it('splits the plain OpenAI and Anthropic names, per million tokens', () => {
+    const list = {
+      'gpt-6.2-sol': { litellm_provider: 'openai', input_cost_per_token: 2e-6, output_cost_per_token: 1e-5, cache_read_input_token_cost: 1e-7 },
+      'azure/gpt-6.2-sol': { litellm_provider: 'azure', input_cost_per_token: 2e-6, output_cost_per_token: 1e-5 },
+      'claude-sonnet-5-5': { litellm_provider: 'anthropic', input_cost_per_token: 3e-6, output_cost_per_token: 1.5e-5, cache_read_input_token_cost: 3e-7 },
+      'anthropic/claude-x': { litellm_provider: 'anthropic', input_cost_per_token: 1e-6, output_cost_per_token: 1e-6 },
+      sample_spec: { litellm_provider: 'openai' },
+    };
+    expect(parseLiteLlm(list)).toEqual({
+      openai: { 'gpt-6.2-sol': { input: 2, output: 10, cachedInput: 0.1 } },
+      anthropic: { 'claude-sonnet-5-5': { input: 3, output: 15, cachedInput: 0.3 } },
+    });
+  });
+  it('gives empty tables for anything else', () => {
+    expect(parseLiteLlm(null)).toEqual({ openai: {}, anthropic: {} });
+  });
+});
+
+describe('apiCost', () => {
+  it('prices the tokens with a table', () => {
+    expect(apiCost({ inputTokens: 1_000_000, outputTokens: 100_000 }, { m: { input: 3, output: 15 } }, 'm')).toBeCloseTo(4.5, 10);
+  });
+  it('is null without a price', () => {
+    expect(apiCost({ inputTokens: 1, outputTokens: 1 }, undefined, 'm')).toBeNull();
   });
 });

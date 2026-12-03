@@ -2,7 +2,7 @@ import { cacheKey, clearCached, getCached, getLastCached, setCached } from './ca
 import { buildPrompt, MAX_ARTICLE_CHARS, type Article } from './prompt';
 import type { HistoryEntry } from './history';
 import { buildQuestionPrompt } from './question-prompt';
-import { openAiCost, type PriceTable } from './prices';
+import { apiCost, type PriceTable } from './prices';
 import { STANDARD_STYLE, styleInstruction } from './styles';
 import type { ProviderId, Settings } from './settings';
 import { SummaryError, type Provider, type SummaryErrorCode, type TokenUsage } from '@/providers/types';
@@ -64,7 +64,7 @@ export interface SummarizerDeps {
   loadSettings(): Promise<Settings>;
   /** The clock, for tests. */
   now?(): number;
-  /** The OpenAI API prices last downloaded, for the approximate cost of a Codex summary. */
+  /** The API prices last downloaded, for the approximate cost of a Codex or API summary. */
   prices?(): Promise<PriceTable | null>;
   getProvider(id: ProviderId): Provider;
   /**
@@ -369,10 +369,14 @@ export class Summarizer {
   /** The time and tokens of a summary, with its approximate cost at API prices when it can be known. */
   private async usageOf(settings: Settings, ms: number, tokens: TokenUsage | null): Promise<SummaryUsage> {
     const usage: SummaryUsage = { ms, ...(tokens ?? {}) };
-    if (settings.provider === 'ollama') usage.local = true;
-    else if (settings.provider === 'codex' && tokens && usage.costUsd === undefined) {
+    const { provider } = settings;
+    if (provider === 'ollama') usage.local = true;
+    // Codex and the Anthropic and OpenAI APIs report no cost: it is worked out from the API prices.
+    // A compatible server's prices are unknown, so it shows tokens only.
+    else if ((provider === 'codex' || provider === 'openai' || provider === 'anthropic') && tokens && usage.costUsd === undefined) {
       const prices = await this.deps.prices?.().catch(() => null);
-      const cost = openAiCost(tokens, settings.models.codex, prices ?? null);
+      const table = provider === 'anthropic' ? prices?.anthropic : prices?.openai;
+      const cost = apiCost(tokens, table, settings.models[provider]);
       if (cost !== null) usage.costUsd = cost;
     }
     return usage;

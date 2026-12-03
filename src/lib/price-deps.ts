@@ -1,7 +1,6 @@
-import { fetchPrices } from '@/providers/native';
-import type { PriceDeps } from './prices';
+import { downloadPrices, type PriceDeps } from './prices';
 
-/** The price list's dependencies in the extension: the local host and the clock. */
+/** The price list's dependencies in the extension: the download (no local component needed) and the clock. */
 export function priceDeps(): PriceDeps {
-  return { fetchPrices, now: () => Date.now() };
+  return { fetchPrices: () => downloadPrices(), now: () => Date.now() };
 }

@@ -144,6 +144,31 @@ describe('Summarizer', () => {
     expect(state.status === 'done' && state.usage?.costUsd).toBeCloseTo(0.0254, 10);
   });
 
+  it('works out the cost of an API summary, and leaves the compatible one without', async () => {
+    const reporting = (id: Provider['id']): Provider => ({
+      id,
+      label: id,
+      checkAvailability: async () => ({ ok: true }),
+      async *summarize(_prompt, _model, _signal, onUsage) {
+        yield 'Hi';
+        onUsage?.({ inputTokens: 1_000_000, outputTokens: 100_000 });
+      },
+    });
+    const prices = async () => ({ checkedAt: 0, openai: { 'gpt-6.2-sol': { input: 2, output: 10 } }, anthropic: { 'claude-sonnet-5-5': { input: 3, output: 15 } } });
+    const anthropic = setup(reporting('anthropic'), { prices }, { provider: 'anthropic' });
+    await anthropic.s.start(1, { force: false });
+    const a = anthropic.s.getState(1);
+    expect(a.status === 'done' && a.usage?.costUsd).toBeCloseTo(4.5, 10);
+    const openai = setup(reporting('openai'), { prices }, { provider: 'openai' });
+    await openai.s.start(1, { force: false });
+    const o = openai.s.getState(1);
+    expect(o.status === 'done' && o.usage?.costUsd).toBeCloseTo(3, 10);
+    const compatible = setup(reporting('compatible'), { prices }, { provider: 'compatible', models: { ...defaultSettings('en').models, compatible: 'gpt-6.2-sol' } });
+    await compatible.s.start(1, { force: false });
+    const c = compatible.s.getState(1);
+    expect(c.status === 'done' && c.usage).toEqual({ ms: expect.any(Number), inputTokens: 1_000_000, outputTokens: 100_000 });
+  });
+
   it('keeps the cost Claude Code reports, and marks Ollama as local', async () => {
     const reporting = (id: Provider['id'], usage: Record<string, number>): Provider => ({
       id,
