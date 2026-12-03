@@ -167,10 +167,18 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
       setup!.setReady([]);
       if (isApiProvider(settings.provider)) setup!.setService(settings.provider);
       const check = ++setupCheck;
-      void handlers.setupInfo!().then(
-        (info) => check === setupCheck && setup!.setReady(info.ready.filter((id) => id !== settings.provider), info.chrome),
-        () => {},
-      );
+      // While Chrome downloads its model (started in another window), look again every 5 seconds,
+      // so the card offers it as soon as it is ready.
+      const refresh = () =>
+        void handlers.setupInfo!().then(
+          (info) => {
+            if (check !== setupCheck) return;
+            setup!.setReady(info.ready.filter((id) => id !== settings.provider), info.chrome);
+            if (info.chrome === 'downloading') setTimeout(() => check === setupCheck && refresh(), 5000);
+          },
+          () => {},
+        );
+      refresh();
     }
     if (!showSetup) setupCheck++;
     setupElement.hidden = !showSetup;

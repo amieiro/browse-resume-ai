@@ -411,6 +411,25 @@ describe('setup card in the summary view', () => {
     expect(root.querySelector<HTMLSelectElement>('[name="setup-service"]')!.value).toBe('openai');
   });
 
+  it('notices when a download running elsewhere finishes', async () => {
+    vi.useFakeTimers();
+    try {
+      const view = withSetup();
+      handlers.setupInfo = vi.fn().mockResolvedValueOnce({ ready: [], chrome: 'downloading' }).mockResolvedValue({ ready: ['chrome'] });
+      handlers.onDownloadChrome = vi.fn(async () => true);
+      view.setState({ status: 'error', code: 'host_missing', title: '', text: '', truncated: false });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(root.querySelector('[name="use-chrome"]')).toBeNull();
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(root.querySelector('[name="use-chrome"]')).not.toBeNull();
+      const calls = vi.mocked(handlers.setupInfo).mock.calls.length;
+      await vi.advanceTimersByTimeAsync(20000);
+      expect(vi.mocked(handlers.setupInfo).mock.calls.length).toBe(calls);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('hides again once a summary runs', () => {
     const view = withSetup();
     view.setState({ status: 'error', code: 'host_missing', title: '', text: '', truncated: false });
