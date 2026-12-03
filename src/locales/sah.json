@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Хачайданар… {percent}",
   "setup_chrome_failed": "Хачайдааһын бүппэтэ. Хаттаан холон.",
   "options_chrome_download": "Модели хачайдаа",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} киирэргэ көҥүллээ"
 }

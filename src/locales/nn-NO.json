@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Lastar ned… {percent}",
   "setup_chrome_failed": "Nedlastinga vart ikkje fullført. Prøv igjen.",
   "options_chrome_download": "Last ned modell",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Tillat tilgang til {host}"
 }

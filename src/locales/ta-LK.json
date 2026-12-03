@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "பதிவிறக்குகிறது… {percent}",
   "setup_chrome_failed": "பதிவிறக்கம் முடியவில்லை. மீண்டும் முயலவும்.",
   "options_chrome_download": "மாதிரியைப் பதிவிறக்கு",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} ஐ அணுக அனுமதி"
 }

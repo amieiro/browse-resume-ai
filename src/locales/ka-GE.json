@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "მიმდინარეობს ჩამოტვირთვა… {percent}",
   "setup_chrome_failed": "ჩამოტვირთვა არ დასრულდა. სცადეთ ხელახლა.",
   "options_chrome_download": "მოდელის ჩამოტვირთვა",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host}-ზე წვდომის დაშვება"
 }

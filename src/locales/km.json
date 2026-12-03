@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "កំពុងទាញយក… {percent}",
   "setup_chrome_failed": "ការទាញយកមិនបានបញ្ចប់ទេ។ សូមព្យាយាមម្ដងទៀត។",
   "options_chrome_download": "ទាញយកម៉ូដែល",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "អនុញ្ញាតឱ្យចូលប្រើ {host}"
 }

@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Ewanulibwa… {percent}",
   "setup_chrome_failed": "Okuwanula tekwaggwa. Gezaako nate.",
   "options_chrome_download": "Wanula model",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Kkiriza okuyingira ku {host}"
 }

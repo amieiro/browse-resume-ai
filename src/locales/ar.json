@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "جارٍ التنزيل… {percent}",
   "setup_chrome_failed": "لم يكتمل التنزيل. حاول مرة أخرى.",
   "options_chrome_download": "تنزيل النموذج",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "السماح بالوصول إلى {host}"
 }

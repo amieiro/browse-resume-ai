@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Téléchergemint… {percent}",
   "setup_chrome_failed": "Ech téléchergemint i n’a point fini. Asséyez acore.",
   "options_chrome_download": "Télécherger ech modèle",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Permette l’accès à {host}"
 }

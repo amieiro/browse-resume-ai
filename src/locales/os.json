@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Ралгъæд кæны… {percent}",
   "setup_chrome_failed": "Ралгъæд нæ фæци. Ногæй бафæлвар.",
   "options_chrome_download": "Модель ралгъæд кæнын",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host}-мæ бацæуыны бар радтын"
 }

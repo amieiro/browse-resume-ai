@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Owth iskarga… {percent}",
   "setup_chrome_failed": "Ny worfennas an iskargans. Assayewgh arta.",
   "options_chrome_download": "Iskarga model",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Gasa hedhas dhe {host}"
 }

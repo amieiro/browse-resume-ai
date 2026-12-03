@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Спампоўванне… {percent}",
   "setup_chrome_failed": "Спампоўванне не завяршылася. Паспрабуйце зноў.",
   "options_chrome_download": "Спампаваць мадэль",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Дазволіць доступ да {host}"
 }

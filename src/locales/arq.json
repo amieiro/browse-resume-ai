@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "راهو يتحمّل… {percent}",
   "setup_chrome_failed": "التحميل ما كملش. عاود جرّب.",
   "options_chrome_download": "حمّل الموديل",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "خلّي يوصل لـ {host}"
 }

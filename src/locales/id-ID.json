@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Mengunduh… {percent}",
   "setup_chrome_failed": "Unduhan tidak selesai. Coba lagi.",
   "options_chrome_download": "Unduh model",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Izinkan akses ke {host}"
 }

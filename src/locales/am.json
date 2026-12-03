@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "በማውረድ ላይ… {percent}",
   "setup_chrome_failed": "ማውረዱ አልተጠናቀቀም። እንደገና ይሞክሩ።",
   "options_chrome_download": "ሞዴሉን አውርድ",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "የ{host} መዳረሻ ፍቀድ"
 }

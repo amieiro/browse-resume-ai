@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Ina telesarsee… {percent}",
   "setup_chrome_failed": "Telesarsogol ngol timmaani. Eto kadi.",
   "options_chrome_download": "Telesarse modeel",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Yamir naatgol e {host}"
 }

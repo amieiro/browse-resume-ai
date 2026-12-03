@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Á íoslódáil… {percent}",
   "setup_chrome_failed": "Níor críochnaíodh an íoslódáil. Bain triail eile as.",
   "options_chrome_download": "Íoslódáil an tsamhail",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Ceadaigh rochtain ar {host}"
 }

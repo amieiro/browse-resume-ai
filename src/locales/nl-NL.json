@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Downloaden… {percent}",
   "setup_chrome_failed": "De download is niet voltooid. Probeer het opnieuw.",
   "options_chrome_download": "Model downloaden",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Toegang tot {host} toestaan"
 }

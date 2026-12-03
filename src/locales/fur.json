@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Daûr a discjamâ… {percent}",
   "setup_chrome_failed": "Il discjariament nol è finît. Torne prove.",
   "options_chrome_download": "Discjame il model",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Permet l'acès a {host}"
 }

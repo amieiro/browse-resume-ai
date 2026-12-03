@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Ladataan… {percent}",
   "setup_chrome_failed": "Lataus ei valmistunut. Yritä uudelleen.",
   "options_chrome_download": "Lataa malli",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Salli pääsy osoitteeseen {host}"
 }

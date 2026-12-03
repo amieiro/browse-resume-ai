@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "در حال دانلود… {percent}",
   "setup_chrome_failed": "دانلود کامل نشد. دوباره امتحان کنید.",
   "options_chrome_download": "دانلود مدل",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "اجازهٔ دسترسی به {host}"
 }

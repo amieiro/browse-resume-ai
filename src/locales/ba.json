@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Йөкләнә… {percent}",
   "setup_chrome_failed": "Йөкләү тамамланманы. Ҡабатлап ҡарағыҙ.",
   "options_chrome_download": "Моделде йөкләү",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} адресына инеүгә рөхсәт итергә"
 }

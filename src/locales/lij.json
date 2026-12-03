@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Descaregamento… {percent}",
   "setup_chrome_failed": "O descaregamento o no l'é finio. Preuva torna.",
   "options_chrome_download": "Descarega o modello",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Permetti l'accesso a {host}"
 }

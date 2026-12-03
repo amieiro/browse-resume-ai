@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "डाउनलोड भऽ रहल अछि… {percent}",
   "setup_chrome_failed": "डाउनलोड पूरा नहि भेल। फेर प्रयास करू।",
   "options_chrome_download": "मॉडल डाउनलोड करू",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} पर पहुँचक अनुमति दिअ"
 }

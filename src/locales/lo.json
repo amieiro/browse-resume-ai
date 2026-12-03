@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "ກຳລັງດາວໂຫຼດ… {percent}",
   "setup_chrome_failed": "ການດາວໂຫຼດບໍ່ສຳເລັດ. ລອງໃໝ່ອີກຄັ້ງ.",
   "options_chrome_download": "ດາວໂຫຼດໂມເດວ",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "ອະນຸຍາດໃຫ້ເຂົ້າເຖິງ {host}"
 }

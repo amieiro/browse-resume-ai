@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Λήψη… {percent}",
   "setup_chrome_failed": "Η λήψη δεν ολοκληρώθηκε. Δοκιμάστε ξανά.",
   "options_chrome_download": "Λήψη μοντέλου",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Να επιτρέπεται η πρόσβαση στο {host}"
 }

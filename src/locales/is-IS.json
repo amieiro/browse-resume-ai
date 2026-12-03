@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Sækir… {percent}",
   "setup_chrome_failed": "Niðurhalinu lauk ekki. Reyndu aftur.",
   "options_chrome_download": "Sækja líkan",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Leyfa aðgang að {host}"
 }

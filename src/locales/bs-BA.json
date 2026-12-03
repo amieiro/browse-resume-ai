@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Preuzimanje… {percent}",
   "setup_chrome_failed": "Preuzimanje nije završeno. Pokušajte ponovo.",
   "options_chrome_download": "Preuzmi model",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Dozvoli pristup adresi {host}"
 }

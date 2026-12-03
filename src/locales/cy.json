@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Yn llwytho i lawr… {percent}",
   "setup_chrome_failed": "Dyw'r llwytho i lawr ddim wedi gorffen. Rhowch gynnig arall arni.",
   "options_chrome_download": "Llwytho'r model i lawr",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Caniatáu mynediad i {host}"
 }

@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Pobieranie… {percent}",
   "setup_chrome_failed": "Pobieranie nie zostało ukończone. Spróbuj ponownie.",
   "options_chrome_download": "Pobierz model",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Zezwól na dostęp do {host}"
 }

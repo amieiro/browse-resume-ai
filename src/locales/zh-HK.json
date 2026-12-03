@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "正在下載… {percent}",
   "setup_chrome_failed": "下載未完成。請再試一次。",
   "options_chrome_download": "下載模型",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "允許存取 {host}"
 }

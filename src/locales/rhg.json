@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Daunlod óir… {percent}",
   "setup_chrome_failed": "Daunlod no fúrar. Abar sesta gor.",
   "options_chrome_download": "Model daunlod gor",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} ot dahil oibar ijazot de"
 }

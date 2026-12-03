@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Ներբեռնվում է… {percent}",
   "setup_chrome_failed": "Ներբեռնումը չավարտվեց։ Փորձեք կրկին։",
   "options_chrome_download": "Ներբեռնել մոդելը",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Թույլատրել մուտքը {host}"
 }

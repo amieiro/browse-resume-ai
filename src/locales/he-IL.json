@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "בהורדה… {percent}",
   "setup_chrome_failed": "ההורדה לא הסתיימה. יש לנסות שוב.",
   "options_chrome_download": "הורדת המודל",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "לאפשר גישה אל {host}"
 }

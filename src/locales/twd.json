@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Binnenhaaln… {percent}",
   "setup_chrome_failed": "t Binnenhaaln is nich klaar ekommen. Perbeer t opniej.",
   "options_chrome_download": "Model binnenhaaln",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Toegang tot {host} toestoan"
 }

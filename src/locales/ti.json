@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "ይወርድ ኣሎ… {percent}",
   "setup_chrome_failed": "እቲ ምውራድ ኣይተወድአን። እንደገና ፈትን።",
   "options_chrome_download": "ሞዴል ኣውርድ",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "ናብ {host} ምእታው ፍቐድ"
 }

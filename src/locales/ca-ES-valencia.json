@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "S'està baixant… {percent}",
   "setup_chrome_failed": "La baixada no s'ha completat. Torneu-ho a provar.",
   "options_chrome_download": "Baixa el model",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Permet l'accés a {host}"
 }

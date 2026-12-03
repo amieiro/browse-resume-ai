@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Ana saukewa… {percent}",
   "setup_chrome_failed": "Saukewar ba ta kammala ba. Sake gwadawa.",
   "options_chrome_download": "Sauke samfurin",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Ba da izinin shiga {host}"
 }

@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "ဒေါင်းလုဒ်လုပ်နေသည်… {percent}",
   "setup_chrome_failed": "ဒေါင်းလုဒ် မပြီးဆုံးပါ။ ထပ်စမ်းကြည့်ပါ။",
   "options_chrome_download": "မော်ဒယ် ဒေါင်းလုဒ်လုပ်ရန်",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} သို့ ဝင်ရောက်ခွင့်ပြုရန်"
 }

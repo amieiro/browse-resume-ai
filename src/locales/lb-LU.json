@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Gëtt erofgelueden… {percent}",
   "setup_chrome_failed": "Den Download ass net fäerdeg ginn. Probéiert nach eng Kéier.",
   "options_chrome_download": "Modell eroflueden",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Zougrëff op {host} erlaben"
 }

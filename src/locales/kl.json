@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Aaneqarpoq… {percent}",
   "setup_chrome_failed": "Aaneqarnera naammassinngilaq. Misileqqiguk.",
   "options_chrome_download": "Model aaguk",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} atorneqarsinnaatinneqarli"
 }

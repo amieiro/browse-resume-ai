@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Pe telesarze… {percent}",
   "setup_chrome_failed": "Telesarzman-la pa finn fini. Esey ankor.",
   "options_chrome_download": "Telesarz model-la",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Permet akse a {host}"
 }

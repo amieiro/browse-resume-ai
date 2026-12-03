@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Laddar ned… {percent}",
   "setup_chrome_failed": "Nedladdningen slutfördes inte. Försök igen.",
   "options_chrome_download": "Ladda ned modellen",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Tillåt åtkomst till {host}"
 }

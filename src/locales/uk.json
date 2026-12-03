@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Завантаження… {percent}",
   "setup_chrome_failed": "Завантаження не завершилося. Спробуйте ще раз.",
   "options_chrome_download": "Завантажити модель",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Дозволити доступ до {host}"
 }

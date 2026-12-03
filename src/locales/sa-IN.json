@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "अवारोप्यते… {percent}",
   "setup_chrome_failed": "अवारोपणं न समाप्तम्। पुनः प्रयतस्व।",
   "options_chrome_download": "प्रतिरूपम् अवारोपय",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} प्रति प्रवेशम् अनुमन्यस्व"
 }

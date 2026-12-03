@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "ڈاؤن لوڈ ہو رہا ہے… {percent}",
   "setup_chrome_failed": "ڈاؤن لوڈ مکمل نہیں ہوا۔ دوبارہ کوشش کریں۔",
   "options_chrome_download": "ماڈل ڈاؤن لوڈ کریں",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} تک رسائی کی اجازت دیں"
 }

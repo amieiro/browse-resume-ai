@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Inapakua… {percent}",
   "setup_chrome_failed": "Upakuaji haukukamilika. Jaribu tena.",
   "options_chrome_download": "Pakua modeli",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Ruhusu ufikiaji wa {host}"
 }

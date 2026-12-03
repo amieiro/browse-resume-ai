@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Sćahuje so… {percent}",
   "setup_chrome_failed": "Sćehnjenje njeje so dokónčiło. Spytajće hišće raz.",
   "options_chrome_download": "Model sćahnyć",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Přistup k {host} dowolić"
 }

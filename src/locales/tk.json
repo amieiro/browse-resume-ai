@@ -120,5 +120,5 @@
   "setup_chrome_downloading": "Ýüklenýär… {percent}",
   "setup_chrome_failed": "Ýüklemek tamamlanmady. Gaýtadan synanyşyň.",
   "options_chrome_download": "Modeli ýükläp al",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "{host} adresine girmäge rugsat beriň"
 }
