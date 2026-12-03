@@ -92,5 +92,6 @@
   "error_api_permission": "The extension needs access to the provider's address to use this key. Save the key again in the settings.",
   "error_api_model_missing": "The provider doesn't offer this model. Choose another one.",
   "error_api_rate_limited": "The provider is limiting requests or your credit ran out. Try again later or check your account.",
-  "error_api_unreachable": "The provider can't be reached. Check the connection and the address."
+  "error_api_unreachable": "The provider can't be reached. Check the connection and the address.",
+  "error_api_base_url": "This address can't be used. Enter the API's https address, such as https://openrouter.ai/api/v1 (http only for a server on this computer)."
 }
