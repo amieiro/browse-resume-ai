@@ -17,3 +17,14 @@ export function providerLabel(id: ProviderId, compatibleHost?: string): string {
   if (id === 'compatible' && compatibleHost) return compatibleHost;
   return SHORT[id] ?? id;
 }
+
+const LONG: Partial<Record<ProviderId, string>> = {
+  claude: 'Claude (Claude Code)',
+  codex: 'Codex (ChatGPT)',
+  ollama: 'Ollama (local models)',
+};
+
+/** The name of a provider that runs through the local component, with what it runs. */
+export function localProviderLabel(id: ProviderId): string {
+  return LONG[id] ?? providerLabel(id);
+}

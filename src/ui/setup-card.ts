@@ -1,0 +1,109 @@
+import { t } from '@/lib/i18n';
+import { isApiProvider, type ApiProviderId, type ProviderId } from '@/lib/settings';
+import { localProviderLabel, providerLabel } from '@/providers/labels';
+
+export interface SetupCardDeps {
+  /** Switch to a provider that already works, and summarize. */
+  onUse(id: ProviderId): void;
+  /** Called inside the Save click, so it can ask the browser for the API's address at once. */
+  onSaveKey(id: ApiProviderId, input: { key: string; baseUrl?: string; model?: string }): Promise<{ ok: true } | { ok: false; code: string }>;
+  onOpenGuide(): void;
+}
+
+const SERVICES: ApiProviderId[] = ['anthropic', 'openai', 'compatible'];
+
+function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...children: (Node | string)[]): HTMLElementTagNameMap[K] {
+  const node = Object.assign(document.createElement(tag), props) as HTMLElementTagNameMap[K];
+  node.append(...children);
+  return node;
+}
+
+/**
+ * "How do you want to summarize?": shown when the chosen way is not set up at all. What already
+ * works comes first (a saved key, Claude Code found by the local component), then the two ways:
+ * install the local component, or paste an API key and summarize.
+ */
+export function createSetupCard(deps: SetupCardDeps) {
+  const ready = el('div', { className: 'setup-ready' });
+
+  const guide = el('button', { type: 'button', name: 'setup-guide', textContent: t('setup_guide') });
+  guide.addEventListener('click', () => deps.onOpenGuide());
+
+  const service = el('select', { name: 'setup-service' });
+  service.append(...SERVICES.map((id) => el('option', { value: id, textContent: t(`options_provider_${id}`) })));
+  service.setAttribute('aria-label', t('setup_api'));
+  const baseUrl = el('input', { type: 'url', name: 'setup-baseurl', placeholder: 'https://openrouter.ai/api/v1', spellcheck: false });
+  baseUrl.setAttribute('aria-label', t('options_api_base_url'));
+  const key = el('input', { type: 'password', name: 'setup-key', placeholder: t('options_api_key'), autocomplete: 'off', spellcheck: false });
+  key.setAttribute('aria-label', t('options_api_key'));
+  const model = el('input', { type: 'text', name: 'setup-model', placeholder: t('ui_model'), spellcheck: false });
+  model.setAttribute('aria-label', t('ui_model'));
+  const save = el('button', { type: 'button', name: 'setup-save', className: 'primary', textContent: t('setup_save') });
+  const error = el('p', { className: 'setup-error' });
+  error.setAttribute('role', 'alert');
+  error.hidden = true;
+
+  const showFields = () => {
+    const compatible = service.value === 'compatible';
+    baseUrl.hidden = !compatible;
+    model.hidden = !compatible;
+  };
+  service.addEventListener('change', showFields);
+  showFields();
+
+  save.addEventListener('click', () => {
+    const id = service.value as ApiProviderId;
+    const input: { key: string; baseUrl?: string; model?: string } = { key: key.value.trim() };
+    if (id === 'compatible') {
+      input.baseUrl = baseUrl.value.trim();
+      input.model = model.value.trim();
+    }
+    save.disabled = true;
+    error.hidden = true;
+    // Called at once: the handler asks the browser for the API's address inside this click.
+    void deps
+      .onSaveKey(id, input)
+      .then((result) => {
+        if (!result.ok) {
+          error.textContent = t(`error_${result.code}`);
+          error.hidden = false;
+        }
+      }, () => {
+        error.textContent = t('error_provider_failed');
+        error.hidden = false;
+      })
+      .finally(() => (save.disabled = false));
+  });
+
+  const element = el(
+    'section',
+    { className: 'setup' },
+    el('h2', { textContent: t('setup_title') }),
+    ready,
+    el('div', { className: 'setup-way' }, el('h3', { textContent: t('setup_subscription') }), el('p', { textContent: t('setup_subscription_help') }), guide),
+    el(
+      'div',
+      { className: 'setup-way' },
+      el('h3', { textContent: t('setup_api') }),
+      el('div', { className: 'setup-fields' }, service, baseUrl, key, model, save),
+      error,
+      el('p', { className: 'setup-note', textContent: t('setup_api_note') }),
+    ),
+  );
+
+  return {
+    element,
+    /** The providers that already work (the current one left out by the caller). */
+    setReady(ids: ProviderId[]) {
+      ready.replaceChildren(
+        ...ids.map((id) => {
+          const text = isApiProvider(id) ? t('setup_use_key').replace('{provider}', providerLabel(id)) : t('setup_use').replace('{provider}', localProviderLabel(id));
+          const use = el('button', { type: 'button', name: `use-${id}`, className: 'primary', textContent: text });
+          use.addEventListener('click', () => deps.onUse(id));
+          return use;
+        }),
+      );
+      ready.hidden = ids.length === 0;
+    },
+  };
+}

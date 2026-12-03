@@ -114,3 +114,14 @@ form.ask input {
 .export-menu button:hover, .export-menu button:focus-visible { background: var(--code-bg); }
 [dir="rtl"] .export-menu { right: auto; left: 0; }
 [hidden] { display: none !important; }
+.setup { background: var(--info-bg); padding: 12px; border-radius: 8px; margin: 0 0 10px; }
+.setup h2 { font-size: 15px; margin: 0 0 10px; }
+.setup h3 { font-size: 13px; margin: 0 0 6px; }
+.setup p { margin: 0 0 8px; font-size: 13px; }
+.setup-ready { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; }
+.setup-way { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+.setup-fields { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; }
+.setup-fields input { padding: 6px 8px; font: inherit; color: inherit; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); min-width: 0; }
+.setup-fields input[hidden] { display: none; }
+.setup-error { background: var(--error-bg); color: var(--error-fg); padding: 6px 10px; border-radius: 6px; }
+.setup-note { color: var(--muted); }

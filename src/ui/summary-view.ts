@@ -8,6 +8,7 @@ import { PROVIDER_IDS, type ProviderId, type Settings, type SummaryLength } from
 import { providerLabel } from '@/providers/labels';
 import { MAX_QUESTION_CHARS, type QaItem, type SummaryState } from '@/lib/summarizer';
 import { exportMenu } from './export-menu';
+import { createSetupCard, type SetupCardDeps } from './setup-card';
 
 export interface SummaryViewHandlers {
   onRegenerate(): void;
@@ -22,7 +23,18 @@ export interface SummaryViewHandlers {
   onAllowSite?(): void;
   /** Copy, download and open; the browser ones unless given (tests). */
   exportActions?: ExportActions;
+  /**
+   * With these, an error saying the chosen way is not set up at all (host_missing,
+   * api_key_missing) shows the setup card instead: what already works, then the ways to set up.
+   */
+  setupInfo?(): Promise<{ ready: ProviderId[] }>;
+  onUseProvider?(id: ProviderId): void;
+  onSaveKey?: SetupCardDeps['onSaveKey'];
+  onOpenGuide?(): void;
 }
+
+/** Errors that mean nothing is set up for the chosen provider. */
+const NOT_SET_UP = new Set(['host_missing', 'api_key_missing']);
 
 const LENGTHS: SummaryLength[] = ['short', 'medium', 'long'];
 
@@ -78,6 +90,13 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
   allowSite.hidden = true;
   allowSite.addEventListener('click', () => handlers.onAllowSite?.());
   error.append(errorText, errorDetail, allowSite);
+  const setupEnabled = Boolean(handlers.setupInfo && handlers.onUseProvider && handlers.onSaveKey && handlers.onOpenGuide);
+  const setup = setupEnabled
+    ? createSetupCard({ onUse: (id) => handlers.onUseProvider!(id), onSaveKey: (id, input) => handlers.onSaveKey!(id, input), onOpenGuide: () => handlers.onOpenGuide!() })
+    : null;
+  const setupElement = setup?.element ?? el('section', { className: 'setup' });
+  setupElement.hidden = true;
+  let setupCheck = 0;
   const summary = el('div', { className: 'summary' });
   summary.dataset.role = 'summary';
   summary.setAttribute('aria-live', 'polite');
@@ -107,7 +126,7 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
       el('div', { className: 'toolbar-row' }, provider, model, options),
       el('div', { className: 'toolbar-row' }, length, language, style),
     ),
-    el('main', {}, source, title, progress, hint, error, summary, notice, usage, qaList),
+    el('main', {}, source, title, progress, hint, error, setupElement, summary, notice, usage, qaList),
     // The question field stays in the sticky footer, reachable however long the answers get.
     el('footer', { className: 'actions' }, askForm, el('div', { className: 'buttons' }, history, el('span', { className: 'spacer' }), exporter.element, copy, regenerate)),
   );
@@ -131,7 +150,18 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
     hint.hidden = s.status !== 'idle';
     hint.textContent = t('ui_idle_hint');
     progress.hidden = !(s.status === 'running' && !s.text);
-    error.hidden = s.status !== 'error';
+    const showSetup = Boolean(setup) && s.status === 'error' && NOT_SET_UP.has(s.code);
+    error.hidden = s.status !== 'error' || showSetup;
+    if (showSetup && setupElement.hidden) {
+      setup!.setReady([]);
+      const check = ++setupCheck;
+      void handlers.setupInfo!().then(
+        (info) => check === setupCheck && setup!.setReady(info.ready.filter((id) => id !== settings.provider)),
+        () => {},
+      );
+    }
+    if (!showSetup) setupCheck++;
+    setupElement.hidden = !showSetup;
     // "Click the icon" is a step to take, not a failure: a calm notice, without the browser's
     // own message ("Missing host permission for the tab").
     const needsClick = s.status === 'error' && s.code === 'needs_click';

@@ -4,7 +4,10 @@ import { catalogDeps } from '@/lib/catalog-deps';
 import { CATALOG_KEY, ensureFreshCatalog } from '@/lib/model-catalog';
 import { priceDeps } from '@/lib/price-deps';
 import { ensureFreshPrices } from '@/lib/prices';
-import { loadSettings, saveSettings } from '@/lib/settings';
+import { API_PROVIDERS, loadSettings, saveSettings, type ProviderId } from '@/lib/settings';
+import { getApiAccess } from '@/lib/api-access';
+import { completeApiSetup, requestApiAccess } from '@/lib/api-setup';
+import { pingHost } from '@/providers/native';
 import { siteHost, sitePattern } from '@/lib/site-access';
 import type { SummaryState } from '@/lib/summarizer';
 import { bootPage } from './boot';
@@ -16,6 +19,19 @@ interface Options {
   startOnOpen: boolean;
   /** Side panel: follow the active tab of its window. */
   followActiveTab: boolean;
+}
+
+const INSTALL_GUIDE = 'https://github.com/amieiro/browse-resume-ai#install';
+
+/** The providers that work now: the API ones with a saved key, and those the local component found. */
+async function readyProviders(): Promise<ProviderId[]> {
+  const [access, pong] = await Promise.all([getApiAccess().catch(() => ({})), pingHost({ ollama: true })]);
+  const ready: ProviderId[] = [];
+  if (pong?.claudeFound === true) ready.push('claude');
+  if (pong?.codexFound === true) ready.push('codex');
+  if (pong?.ollamaFound === true && !(Array.isArray(pong.ollamaModels) && pong.ollamaModels.length === 0)) ready.push('ollama');
+  for (const id of API_PROVIDERS) if (id in access) ready.push(id);
+  return ready;
 }
 
 async function activeTabId(): Promise<number | undefined> {
@@ -48,6 +64,21 @@ export async function startSummaryApp(root: HTMLElement, options: Options): Prom
     onOpenOptions: () => void browser.runtime.openOptionsPage(),
     onAsk: (question) => client.send({ type: 'ask', question }),
     onOpenHistory: () => void browser.tabs.create({ url: browser.runtime.getURL('/summary-history.html') }),
+    setupInfo: async () => ({ ready: await readyProviders() }),
+    onUseProvider: (id) => {
+      void saveSettings({ provider: id }).then(() => client.send({ type: 'start', force: true }));
+    },
+    onSaveKey: (id, input) => {
+      // First thing in the click: the browser shows its permission prompt only inside a gesture.
+      const asked = requestApiAccess(id, input);
+      return asked.granted
+        .then((access) => completeApiSetup(id, input, access))
+        .then((result) => {
+          if (result.ok) client.send({ type: 'start', force: true });
+          return result;
+        });
+    },
+    onOpenGuide: () => void browser.tabs.create({ url: INSTALL_GUIDE }),
     onAllowSite: () => {
       const pattern = sitePattern(lastUrl);
       if (!pattern) return;

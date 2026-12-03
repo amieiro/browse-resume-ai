@@ -352,3 +352,46 @@ describe('summary view usage', () => {
     expect(lines[0]!.title).toBe('[ui_usage_cost_note]');
   });
 });
+
+describe('setup card in the summary view', () => {
+  const withSetup = (ready: string[] = []) => {
+    handlers.setupInfo = vi.fn(async () => ({ ready }));
+    handlers.onUseProvider = vi.fn();
+    handlers.onSaveKey = vi.fn(async () => ({ ok: true }));
+    handlers.onOpenGuide = vi.fn();
+    return mount();
+  };
+  const card = () => root.querySelector<HTMLElement>('.setup')!;
+  const flush = () => new Promise((r) => setTimeout(r, 0));
+
+  it.each(['host_missing', 'api_key_missing'] as const)('replaces the %s error', async (code) => {
+    withSetup().setState({ status: 'error', code, title: '', text: '', truncated: false });
+    expect(card().hidden).toBe(false);
+    expect(root.querySelector<HTMLElement>('.error')!.hidden).toBe(true);
+  });
+
+  it.each(['claude_auth', 'api_key_invalid', 'needs_click', 'codex_missing'] as const)('leaves the precise %s error', (code) => {
+    withSetup().setState({ status: 'error', code, title: '', text: '', truncated: false });
+    expect(card().hidden).toBe(true);
+    expect(root.textContent).toContain(`[error_${code}]`);
+  });
+
+  it('hides again once a summary runs', () => {
+    const view = withSetup();
+    view.setState({ status: 'error', code: 'host_missing', title: '', text: '', truncated: false });
+    view.setState({ status: 'running', title: '', text: '', truncated: false });
+    expect(card().hidden).toBe(true);
+  });
+
+  it('offers a saved key when the toolbar is on a provider that is not set up', async () => {
+    withSetup(['anthropic']).setState({ status: 'error', code: 'host_missing', title: '', text: '', truncated: false });
+    await flush();
+    root.querySelector<HTMLButtonElement>('[name="use-anthropic"]')!.click();
+    expect(handlers.onUseProvider).toHaveBeenCalledWith('anthropic');
+  });
+
+  it('shows the plain error when the view cannot set things up', () => {
+    mount().setState({ status: 'error', code: 'host_missing', title: '', text: '', truncated: false });
+    expect(root.textContent).toContain('[error_host_missing]');
+  });
+});
