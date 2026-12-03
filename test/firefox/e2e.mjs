@@ -48,7 +48,7 @@ try {
   await page.waitForFunction(
     () => {
       const rows = [...document.querySelectorAll('[data-status]')];
-      return rows.length === 3 && rows.every((s) => s.textContent !== '…');
+      return rows.length === 6 && rows.every((s) => s.textContent !== '…');
     },
     { timeout: 20_000 },
   );
