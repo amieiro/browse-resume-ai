@@ -107,9 +107,19 @@ describe("setup card, Chrome's model", () => {
     expect(document.querySelector('.setup-chrome')!.compareDocumentPosition(document.querySelector('.setup-way:not(.setup-chrome)')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('shows the same button while Chrome is already downloading', () => {
+  it('shows that Chrome is already downloading, with the same button to wait for it', () => {
+    setMessages({ setup_chrome_downloading: 'Downloading… {percent}' });
     make().setReady([], 'downloading');
     expect(q('setup-chrome-download')).not.toBeNull();
+    const status = document.querySelector<HTMLElement>('.setup-chrome-status')!;
+    expect(status.hidden).toBe(false);
+    expect(status.textContent).toBe('Downloading…');
+    expect(document.querySelector<HTMLProgressElement>('.setup-chrome progress')!.hidden).toBe(false);
+  });
+
+  it('shows no download status before a download starts', () => {
+    make().setReady([], 'downloadable');
+    expect(document.querySelector<HTMLElement>('.setup-chrome-status')!.hidden).toBe(true);
   });
 
   it('has no Chrome section otherwise', () => {

@@ -150,6 +150,15 @@ export function createSetupCard(deps: SetupCardDeps) {
      */
     setReady(ids: ProviderId[], chromeState?: 'downloadable' | 'downloading') {
       chrome.hidden = !chromeState || !deps.onDownloadChrome;
+      // Already downloading (a click in an earlier panel): say so. The bar has no value until a
+      // click here joins the download and gets its progress.
+      const downloading = chromeState === 'downloading';
+      if (!chromeButton.disabled) {
+        chromeBar.hidden = !downloading;
+        if (downloading) chromeBar.removeAttribute('value');
+        chromeStatus.hidden = !downloading;
+        chromeStatus.textContent = downloading ? t('setup_chrome_downloading').replace('{percent}', '').trim() : '';
+      }
       ready.replaceChildren(
         ...ids.map((id) => {
           const text = isApiProvider(id) ? t('setup_use_key').replace('{provider}', providerLabel(id)) : t('setup_use').replace('{provider}', localProviderLabel(id));

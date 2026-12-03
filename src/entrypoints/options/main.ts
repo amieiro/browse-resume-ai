@@ -25,7 +25,10 @@ async function main() {
   const [stored, apiAccess] = await Promise.all([loadStoredSettings(), getApiAccess()]);
   const chrome = isFirefoxBuild() ? undefined : await chromeState(stored.language).catch(() => 'unavailable' as const);
   mountOptionsView(document.getElementById('app')!, settings, {
-    onSave: (patch) => void saveSettings(patch),
+    // Chrome's model depends on the summary language: show its state for the new one.
+    onSave: (patch) => void saveSettings(patch).then(() => {
+      if (chrome !== undefined && patch.language !== undefined && patch.language !== stored.language) location.reload();
+    }),
     checkAvailability: (id) => getProvider(id).checkAvailability({ language: stored.language }),
     version: browser.runtime.getManifest().version,
     baseModels: (id) => baseModels(stored, catalog, id),
