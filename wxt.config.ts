@@ -28,6 +28,11 @@ export default defineConfig({
   // Firefox too (WXT builds Firefox as MV2 by default).
   manifestVersion: 3,
   hooks: {
+    // Chrome: no side panel for every tab. The background enables one per tab when its icon is
+    // clicked there (lib/display-mode.ts), so it shows only on that tab.
+    'build:manifestGenerated': (wxt, manifest) => {
+      if (wxt.config.browser !== 'firefox') delete (manifest as { side_panel?: unknown }).side_panel;
+    },
     // pdf.js parses in a Web Worker loaded from this file. Copied as it is: bundled into Firefox's
     // single-file background page, an imported URL would become a data: URL, which cannot start one.
     'build:publicAssets': (_wxt, files) => {
@@ -69,7 +74,7 @@ export default defineConfig({
               },
             },
           }
-        : { key: EXTENSION_KEY, side_panel: { default_path: 'sidepanel.html' } }),
+        : { key: EXTENSION_KEY }),
     };
   },
 });

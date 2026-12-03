@@ -12,6 +12,7 @@ import { chromeState } from '@/providers/chrome';
 import { downloadChromeModel } from '@/lib/chrome-model';
 import { isFirefoxBuild } from '@/lib/browser-kind';
 import { siteHost, sitePattern } from '@/lib/site-access';
+import { panelTabId } from '@/lib/display-mode';
 import type { SummaryState } from '@/lib/summarizer';
 import { bootPage } from './boot';
 import { createPortClient } from './port-client';
@@ -115,12 +116,14 @@ export async function startSummaryApp(root: HTMLElement, options: Options): Prom
   void ensureFreshCatalog(catalogDeps());
   void ensureFreshPrices(priceDeps());
 
-  const tabId = await activeTabId();
+  // A Chrome side panel belongs to one tab (its address says which); elsewhere, the active tab.
+  const ownTab = panelTabId(location.search);
+  const tabId = ownTab ?? (await activeTabId());
   if (tabId === undefined) return;
   client.attach(tabId);
   if (options.startOnOpen) client.send({ type: 'start', force: false });
 
-  if (options.followActiveTab) {
+  if (options.followActiveTab && ownTab === undefined) {
     const { id: windowId } = await browser.windows.getCurrent();
     browser.tabs.onActivated.addListener((info) => {
       if (info.windowId !== windowId) return;

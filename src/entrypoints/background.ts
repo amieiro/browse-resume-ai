@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { catalogDeps } from '@/lib/catalog-deps';
-import { applyDisplayMode } from '@/lib/display-mode';
+import { applyDisplayMode, openTabPanel } from '@/lib/display-mode';
 import { addToHistory, updateHistoryQuestions } from '@/lib/history';
 import { extractFromTab, selectionFromTab } from '@/lib/injection';
 import { menuTitles } from '@/lib/menu-strings';
@@ -73,7 +73,7 @@ export default defineBackground(() => {
     if (import.meta.env.FIREFOX) {
       (browser as unknown as { sidebarAction: { open(): Promise<void> } }).sidebarAction.open().catch(() => {});
     } else {
-      browser.sidePanel.open({ tabId }).catch(() => {});
+      openTabPanel(browser.sidePanel, tabId);
     }
   };
   /** Opens the summary view for a tab; must run inside the user gesture, before any await. */

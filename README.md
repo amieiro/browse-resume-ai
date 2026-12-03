@@ -30,7 +30,9 @@ Or, without installing anything else:
   [pdf.js](https://mozilla.github.io/pdf.js/) inside the extension).
 - Choose the provider and model, the length (short, medium, long), the summary language and the
   style: standard, simple words, figures and data, formal, critical, or your own.
-- The summary appears in the side panel or in a popup; you pick which in the settings.
+- The summary appears in the side panel or in a popup; you pick which in the settings. In Chrome the
+  side panel belongs to the tab you opened it in: other tabs do not show it, and it is still there,
+  with its summary, when you go back to that tab.
 - 201 languages, for both the summary and the interface: the languages of
   [translate.wordpress.org](https://translate.wordpress.org/), with BCP 47 codes (ISO 639 language,
   ISO 3166 region, e.g. `gl-ES`, `pt-BR`) and ISO 639 names. The interface follows the browser
