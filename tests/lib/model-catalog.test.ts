@@ -117,3 +117,36 @@ describe('ensureFreshCatalog', () => {
     expect(d.listModels).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('refreshCatalog with API keys', () => {
+  const api = { anthropic: { models: ['claude-sonnet-5-5', 'claude-opus-5-5'], labels: { 'claude-sonnet-5-5': 'Claude Sonnet 5.5' } } };
+
+  it('stores the API lists without the host, keeping the host lists seen before', async () => {
+    const { d } = deps();
+    await refreshCatalog(d);
+    const without = deps({ listModels: vi.fn(async () => null), apiModels: vi.fn(async () => api) });
+    const c = await refreshCatalog(without.d);
+    expect(c!.models.anthropic).toEqual(['claude-sonnet-5-5', 'claude-opus-5-5']);
+    expect(c!.labels!.anthropic).toEqual({ 'claude-sonnet-5-5': 'Claude Sonnet 5.5' });
+    expect(c!.models.claude).toEqual(['sonnet', 'opus', 'claude-opus-5-5']);
+    expect(c!.versions).toEqual({ claude: '2.1.0', codex: 'codex-cli 0.169.0' });
+  });
+
+  it('stores both when both answer', async () => {
+    const { d } = deps({ apiModels: vi.fn(async () => api) });
+    const c = await refreshCatalog(d);
+    expect(c!.models).toMatchObject({ claude: ['sonnet', 'opus', 'claude-opus-5-5'], anthropic: ['claude-sonnet-5-5', 'claude-opus-5-5'] });
+  });
+
+  it('keeps an API list the API could not give this time', async () => {
+    await refreshCatalog(deps({ apiModels: vi.fn(async () => api) }).d);
+    const c = await refreshCatalog(deps({ apiModels: vi.fn(async () => ({})) }).d);
+    expect(c!.models.anthropic).toEqual(['claude-sonnet-5-5', 'claude-opus-5-5']);
+  });
+
+  it('stores nothing with neither the host nor an API', async () => {
+    const { d } = deps({ listModels: vi.fn(async () => null), apiModels: vi.fn(async () => ({})) });
+    expect(await refreshCatalog(d)).toBeNull();
+    expect(await getCatalog()).toBeNull();
+  });
+});

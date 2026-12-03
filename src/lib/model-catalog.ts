@@ -1,9 +1,9 @@
 import { browser } from 'wxt/browser';
-import type { ProviderId } from './settings';
+import type { ApiProviderId, ProviderId } from './settings';
 
 /**
- * The models each provider offers on this computer, as the local host read them from Claude Code,
- * Codex and Ollama. Kept in storage.local and read again once a day, when the extension is
+ * The models each provider offers, as the local host read them from Claude Code, Codex and Ollama,
+ * and as the APIs with a saved key listed them. Kept in storage.local and read again once a day, when the extension is
  * installed or updated, and when Claude Code or Codex changed version (checked at most hourly).
  */
 export interface ModelCatalog {
@@ -27,6 +27,8 @@ export interface HostModels {
 export interface CatalogDeps {
   listModels(): Promise<HostModels | null>;
   cliVersions(): Promise<{ claude: string | null; codex: string | null } | null>;
+  /** The model lists of the API providers with a saved key, those that answered. */
+  apiModels?(): Promise<Partial<Record<ApiProviderId, { models: string[]; labels?: Record<string, string> }>>>;
   now(): number;
   extensionVersion: string;
 }
@@ -46,31 +48,37 @@ export function isStale(catalog: ModelCatalog | null, now: number, extensionVers
 }
 
 /**
- * Reads the lists from the host and stores them. A list the host could not read (null, or Ollama
- * not running) keeps the previous one. Resolves to null, storing nothing, when the host is missing.
+ * Reads the lists from the host and from the APIs with a saved key, and stores them. A list that
+ * could not be read this time (the host missing, Ollama not running, an API not answering) keeps the
+ * previous one. Resolves to null, storing nothing, when neither the host nor any API answered.
  */
 export async function refreshCatalog(deps: CatalogDeps): Promise<ModelCatalog | null> {
-  const answer = await deps.listModels();
-  if (!answer) return null;
+  const [answer, api] = await Promise.all([deps.listModels(), deps.apiModels?.().catch(() => ({})) ?? Promise.resolve({})]);
+  const apiLists = api as Partial<Record<ApiProviderId, { models: string[]; labels?: Record<string, string> }>>;
+  if (!answer && Object.keys(apiLists).length === 0) return null;
   const previous = await getCatalog();
-  const pick = (fresh: string[] | null | undefined, id: ProviderId) => (fresh?.length ? fresh : previous?.models[id]);
-  const models: Partial<Record<ProviderId, string[]>> = {};
-  const claude = pick(answer.claude.models, 'claude');
-  const codex = pick(answer.codex.models, 'codex');
-  // Ollama running with no models means none; not running keeps the models last seen.
-  const ollama = answer.ollama.found ? answer.ollama.models : previous?.models.ollama;
-  if (claude) models.claude = claude;
-  if (codex) models.codex = codex;
-  if (ollama) models.ollama = ollama;
-  const labels: Partial<Record<ProviderId, Record<string, string>>> = {};
-  const claudeLabels = answer.claude.models?.length ? answer.claude.labels : previous?.labels?.claude;
-  if (claudeLabels) labels.claude = claudeLabels;
+  const models: Partial<Record<ProviderId, string[]>> = { ...previous?.models };
+  const labels: Partial<Record<ProviderId, Record<string, string>>> = { ...previous?.labels };
+  if (answer) {
+    if (answer.claude.models?.length) {
+      models.claude = answer.claude.models;
+      if (answer.claude.labels) labels.claude = answer.claude.labels;
+    }
+    if (answer.codex.models?.length) models.codex = answer.codex.models;
+    // Ollama running with no models means none; not running keeps the models last seen.
+    if (answer.ollama.found) models.ollama = answer.ollama.models;
+  }
+  for (const [id, list] of Object.entries(apiLists) as [ApiProviderId, { models: string[]; labels?: Record<string, string> }][]) {
+    models[id] = list.models;
+    if (list.labels && Object.keys(list.labels).length) labels[id] = list.labels;
+    else delete labels[id];
+  }
   const now = deps.now();
   const catalog: ModelCatalog = {
     checkedAt: now,
     versionsCheckedAt: now,
     extensionVersion: deps.extensionVersion,
-    versions: { claude: answer.claude.version, codex: answer.codex.version },
+    versions: answer ? { claude: answer.claude.version, codex: answer.codex.version } : (previous?.versions ?? { claude: null, codex: null }),
     models,
     labels,
   };
