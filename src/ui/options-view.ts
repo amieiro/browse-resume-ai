@@ -27,6 +27,11 @@ export interface OptionsViewDeps {
   onRemoveKey?(id: ApiProviderId): Promise<void>;
   /** Chrome's built-in model for the summary language; absent where the browser has none (Firefox). */
   chromeState?: 'available' | 'downloadable' | 'downloading' | 'unavailable' | 'language';
+  /**
+   * Whether the model can be downloaded now, whatever the summary language: it is the same model
+   * for its five languages, so it can be downloaded before switching to one of them.
+   */
+  chromeDownload?: 'downloadable' | 'downloading';
   /** Downloads Chrome's model; called inside the click. */
   onDownloadChrome?(onProgress: (fraction: number) => void): Promise<boolean>;
 }
@@ -221,7 +226,8 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
 
   /** The download of Chrome's model, while it is not on this computer. It does not change the provider. */
   function chromeControls(): HTMLElement[] {
-    if (deps.chromeState !== 'downloadable' && deps.chromeState !== 'downloading') return [];
+    const download = deps.chromeDownload ?? (deps.chromeState === 'downloadable' || deps.chromeState === 'downloading' ? deps.chromeState : undefined);
+    if (!download) return [];
     const button = el('button', { type: 'button', name: 'download-chrome', textContent: t('options_chrome_download') });
     const bar = el('progress', { max: 1, value: 0 });
     bar.hidden = true;

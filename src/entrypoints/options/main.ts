@@ -8,6 +8,7 @@ import { completeApiSetup, removeApiKey, requestApiAccess } from '@/lib/api-setu
 import { isFirefoxBuild } from '@/lib/browser-kind';
 import { downloadChromeModel } from '@/lib/chrome-model';
 import { chromeState } from '@/providers/chrome';
+import { chromeLanguage } from '@/lib/chrome-language';
 import { getProvider } from '@/providers';
 import { bootPage } from '@/ui/boot';
 import { mountOptionsView } from '@/ui/options-view';
@@ -24,6 +25,10 @@ async function main() {
   }
   const [stored, apiAccess] = await Promise.all([loadStoredSettings(), getApiAccess()]);
   const chrome = isFirefoxBuild() ? undefined : await chromeState(stored.language).catch(() => 'unavailable' as const);
+  // The same model writes its five languages: with another summary language, it can still be
+  // downloaded now (asked as English), to use after switching to one of them.
+  const downloadLanguage = chromeLanguage(stored.language) ? stored.language : 'en-US';
+  const download = chrome === 'language' ? await chromeState(downloadLanguage).catch(() => 'unavailable' as const) : chrome;
   mountOptionsView(document.getElementById('app')!, settings, {
     // Chrome's model depends on the summary language: show its state for the new one.
     onSave: (patch) => void saveSettings(patch).then(() => {
@@ -35,7 +40,13 @@ async function main() {
     modelsCheckedAt: catalog?.checkedAt ?? null,
     onOpenHistory: () => void browser.tabs.create({ url: browser.runtime.getURL('/summary-history.html') }),
     apiAccess,
-    ...(chrome ? { chromeState: chrome, onDownloadChrome: (onProgress: (f: number) => void) => downloadChromeModel(stored.language, onProgress) } : {}),
+    ...(chrome
+      ? {
+          chromeState: chrome,
+          ...(download === 'downloadable' || download === 'downloading' ? { chromeDownload: download } : {}),
+          onDownloadChrome: (onProgress: (f: number) => void) => downloadChromeModel(downloadLanguage, onProgress),
+        }
+      : {}),
     onSaveKey: (id, input) => {
       // First thing in the click: the browser shows its permission prompt only inside a gesture.
       const asked = requestApiAccess(id, input);

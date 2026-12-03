@@ -26,6 +26,7 @@ async function mount(
     onSaveKey?: OptionsViewDeps['onSaveKey'];
     onRemoveKey?: OptionsViewDeps['onRemoveKey'];
     chromeState?: OptionsViewDeps['chromeState'];
+    chromeDownload?: OptionsViewDeps['chromeDownload'];
     onDownloadChrome?: OptionsViewDeps['onDownloadChrome'];
   } = {},
 ) {
@@ -35,6 +36,7 @@ async function mount(
     onSaveKey: extra.onSaveKey,
     onRemoveKey: extra.onRemoveKey,
     chromeState: extra.chromeState,
+    chromeDownload: extra.chromeDownload,
     onDownloadChrome: extra.onDownloadChrome,
     checkAvailability: async (id) => availability[id]!,
     baseModels: (id) => extra.base?.[id] ?? settings.modelLists[id],
@@ -301,5 +303,19 @@ describe("Chrome's built-in model in the settings", () => {
     expect(root.querySelector<HTMLProgressElement>('progress')!.value).toBeCloseTo(0.3);
     await new Promise((r) => setTimeout(r, 0));
     expect(onSave).not.toHaveBeenCalledWith(expect.objectContaining({ provider: 'chrome' }));
+  });
+
+  it('offers the download even when the summary language is not one the model writes', async () => {
+    const onDownloadChrome = vi.fn(async () => true);
+    availability.chrome = { ok: false, code: 'chrome_language' };
+    await mount(defaultSettings('en'), { chromeState: 'language', chromeDownload: 'downloadable', onDownloadChrome });
+    expect(root.querySelector('[data-status="chrome"]')!.textContent).toBe('[error_chrome_language]');
+    field<HTMLButtonElement>('download-chrome').click();
+    expect(onDownloadChrome).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers no download once the model is on this computer', async () => {
+    await mount(defaultSettings('en'), { chromeState: 'language' });
+    expect(root.querySelector('[name="download-chrome"]')).toBeNull();
   });
 });

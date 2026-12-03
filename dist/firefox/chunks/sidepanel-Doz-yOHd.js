@@ -1,0 +1,1 @@
+import"./boot-B0h-YCWI.js";import{s as i}from"./summary-app-CW5l_T_d.js";import"./chrome-model-BDS4g4MZ.js";import"./export-menu-DS8ljICm.js";try{}catch(t){console.error("[wxt] Failed to initialize plugins",t)}i(document.getElementById("app"),{startOnOpen:!1,followActiveTab:!0});
