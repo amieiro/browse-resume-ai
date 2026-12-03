@@ -109,5 +109,9 @@
   "setup_guide": "Guida di cunfigurazione",
   "setup_api": "Cù una chjave API (pagate u furnitore secondu l'usu)",
   "setup_api_note": "A chjave resta nant'à st'urdinatore è và solu à quellu furnitore.",
-  "setup_save": "Arregistrà è riassume"
+  "setup_save": "Arregistrà è riassume",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

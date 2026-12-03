@@ -109,5 +109,9 @@
   "setup_guide": "Installationsguide",
   "setup_api": "Med en API-nyckel (du betalar leverantören per användning)",
   "setup_api_note": "Nyckeln stannar på den här datorn och skickas bara till den leverantören.",
-  "setup_save": "Spara och sammanfatta"
+  "setup_save": "Spara och sammanfatta",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

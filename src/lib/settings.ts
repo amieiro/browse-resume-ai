@@ -1,9 +1,10 @@
 import { browser } from 'wxt/browser';
+import { isFirefoxBuild } from './browser-kind';
 import { matchLanguage, type LanguageCode } from './languages';
 import { getCatalog, type ModelCatalog } from './model-catalog';
 import { isKnownStyle, STANDARD_STYLE, type CustomStyle } from './styles';
 
-export type ProviderId = 'claude' | 'codex' | 'ollama' | 'anthropic' | 'openai' | 'compatible';
+export type ProviderId = 'claude' | 'codex' | 'ollama' | 'chrome' | 'anthropic' | 'openai' | 'compatible';
 /** Providers called straight from the extension with the user's API key (no local component). */
 export const API_PROVIDERS = ['anthropic', 'openai', 'compatible'] as const;
 export type ApiProviderId = (typeof API_PROVIDERS)[number];
@@ -45,22 +46,24 @@ const STORAGE_KEY = 'settings';
 export function defaultSettings(uiLanguage: string): Settings {
   return {
     displayMode: 'sidepanel',
-    provider: 'claude',
+    // Chrome's built-in model needs nothing installed: the quickest start. Firefox has no such model.
+    provider: isFirefoxBuild() ? 'claude' : 'chrome',
     length: 'medium',
     language: matchLanguage(uiLanguage) ?? 'en-US',
     uiLanguage: 'auto',
-    models: { claude: 'sonnet', codex: 'gpt-6.2-sol', ollama: '', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' },
+    models: { claude: 'sonnet', codex: 'gpt-6.2-sol', ollama: '', chrome: 'gemini-nano', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' },
     modelLists: {
       claude: ['sonnet', 'opus', 'haiku', 'fable'],
       codex: ['gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-luna'],
       // Ollama has only the models downloaded on this computer: none until they are detected.
       ollama: [],
+      chrome: ['gemini-nano'],
       anthropic: ['claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5'],
       openai: ['gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-luna'],
       // A compatible server has only the models it lists or the user types.
       compatible: [],
     },
-    extraModels: { claude: [], codex: [], ollama: [], anthropic: [], openai: [], compatible: [] },
+    extraModels: { claude: [], codex: [], ollama: [], chrome: [], anthropic: [], openai: [], compatible: [] },
     keepHistory: true,
     style: STANDARD_STYLE,
     customStyles: [],
@@ -80,12 +83,18 @@ function merge(defaults: Settings, stored: Partial<Settings> | undefined): Setti
   merged.language = matchLanguage(merged.language) ?? defaults.language;
   if (merged.uiLanguage !== 'auto') merged.uiLanguage = matchLanguage(merged.uiLanguage) ?? 'auto';
   if (!Array.isArray(merged.customStyles)) merged.customStyles = [];
+  if (!providerIds().includes(merged.provider)) merged.provider = defaults.provider;
   // A deleted custom style falls back to the standard one.
   if (!isKnownStyle(merged.style, merged.customStyles)) merged.style = STANDARD_STYLE;
   return merged;
 }
 
-export const PROVIDER_IDS: ProviderId[] = ['claude', 'codex', 'ollama', ...API_PROVIDERS];
+const ALL_PROVIDERS: ProviderId[] = ['claude', 'codex', 'ollama', 'chrome', ...API_PROVIDERS];
+
+/** The providers of this build, in the order every list shows them (no Chrome model in Firefox). */
+export function providerIds(): ProviderId[] {
+  return isFirefoxBuild() ? ALL_PROVIDERS.filter((id) => id !== 'chrome') : ALL_PROVIDERS;
+}
 
 /** The detected models of a provider, or the stored fallback list when none were detected. */
 export function baseModels(stored: Settings, catalog: ModelCatalog | null, id: ProviderId): string[] {
@@ -102,7 +111,7 @@ export function baseModels(stored: Settings, catalog: ModelCatalog | null, id: P
 export function applyCatalog(stored: Settings, catalog: ModelCatalog | null): Settings {
   const modelLists = { ...stored.modelLists };
   const models = { ...stored.models };
-  for (const id of PROVIDER_IDS) {
+  for (const id of ALL_PROVIDERS) {
     const list = [...new Set([...baseModels(stored, catalog, id), ...stored.extraModels[id]])];
     modelLists[id] = list;
     models[id] = pickModel(list, models[id], id);
@@ -152,4 +161,25 @@ async function writeSettings(patch: Partial<Settings>): Promise<Settings> {
   const next = merge(await loadStoredSettings(), patch);
   await browser.storage.local.set({ [STORAGE_KEY]: next });
   return next;
+}
+
+/**
+ * After an update from before 0.23.0: settings that never stored a provider used Claude, the
+ * default then. Store it, so the new default (Chrome's model) does not move them silently.
+ */
+export async function keepPreviousDefault(previousVersion: string | undefined): Promise<void> {
+  if (!previousVersion || !isBefore(previousVersion, '0.23.0')) return;
+  const result = await browser.storage.local.get(STORAGE_KEY);
+  const stored = result[STORAGE_KEY] as Partial<Settings> | undefined;
+  if (stored?.provider) return;
+  await browser.storage.local.set({ [STORAGE_KEY]: { ...stored, provider: 'claude' } });
+}
+
+function isBefore(version: string, than: string): boolean {
+  const a = version.split('.').map((n) => parseInt(n, 10) || 0);
+  const b = than.split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) < (b[i] ?? 0);
+  }
+  return false;
 }

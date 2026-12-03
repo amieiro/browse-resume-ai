@@ -109,5 +109,9 @@
   "setup_guide": "መምርሒ ምቅናዕ",
   "setup_api": "ብመፍትሕ API (ንኣቕራቢ ከም ኣጠቓቕማኻ ትኸፍል)",
   "setup_api_note": "እቲ መፍትሕ ኣብዚ ኮምፒተር ይጸንሕ፣ ናብቲ ኣቕራቢ ጥራይ ድማ ይኸይድ።",
-  "setup_save": "ዓቅብን ጽመቕን"
+  "setup_save": "ዓቅብን ጽመቕን",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

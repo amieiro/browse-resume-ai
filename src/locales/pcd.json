@@ -109,5 +109,9 @@
   "setup_guide": "Guide d’réglage",
   "setup_api": "Aveuc eune clé API (vous payez ech fornisseu à l’usage)",
   "setup_api_note": "L’clé al reste su ch’l’ordinateu-chi pi al va qu’à ch’fornisseu-lo.",
-  "setup_save": "Sauver pi résumer"
+  "setup_save": "Sauver pi résumer",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

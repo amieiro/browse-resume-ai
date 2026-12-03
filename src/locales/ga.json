@@ -109,5 +109,9 @@
   "setup_guide": "Treoir socraithe",
   "setup_api": "Le heochair API (íocann tú an soláthraí de réir úsáide)",
   "setup_api_note": "Fanann an eochair ar an ríomhaire seo agus ní théann sí ach chuig an soláthraí sin.",
-  "setup_save": "Sábháil agus déan achoimre"
+  "setup_save": "Sábháil agus déan achoimre",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

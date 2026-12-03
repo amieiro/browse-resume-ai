@@ -109,5 +109,9 @@
   "setup_guide": "Vodič za postavljanje",
   "setup_api": "S API ključem (pružatelju usluge plaćate prema korištenju)",
   "setup_api_note": "Ključ ostaje na ovom računaru i ide samo tom pružatelju usluge.",
-  "setup_save": "Sačuvaj i sažmi"
+  "setup_save": "Sačuvaj i sažmi",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

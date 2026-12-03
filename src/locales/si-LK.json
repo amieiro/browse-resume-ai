@@ -109,5 +109,9 @@
   "setup_guide": "පිහිටුවීමේ මාර්ගෝපදේශය",
   "setup_api": "API යතුරක් සමඟ (ඔබ භාවිතය අනුව සපයන්නාට ගෙවයි)",
   "setup_api_note": "යතුර මෙම පරිගණකයේම රැඳෙන අතර එම සපයන්නා වෙත පමණක් යයි.",
-  "setup_save": "සුරකින්න සහ සාරාංශ කරන්න"
+  "setup_save": "සුරකින්න සහ සාරාංශ කරන්න",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

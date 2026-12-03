@@ -109,5 +109,9 @@
   "setup_guide": "Hướng dẫn thiết lập",
   "setup_api": "Bằng khóa API (bạn trả tiền cho nhà cung cấp theo mức sử dụng)",
   "setup_api_note": "Khóa được giữ trên máy tính này và chỉ được gửi đến nhà cung cấp đó.",
-  "setup_save": "Lưu và tóm tắt"
+  "setup_save": "Lưu và tóm tắt",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

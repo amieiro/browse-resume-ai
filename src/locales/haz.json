@@ -109,5 +109,9 @@
   "setup_guide": "رهنمای راه‌اندازی",
   "setup_api": "قد کلید API (بلدِ هر استفاده به فراهم‌کننده پیسه میدی)",
   "setup_api_note": "کلید د ای کمپیوتر مومنه و فقط بلدِ امو فراهم‌کننده موره.",
-  "setup_save": "ذخیره و خلاصه کو"
+  "setup_save": "ذخیره و خلاصه کو",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

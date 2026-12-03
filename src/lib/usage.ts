@@ -1,5 +1,5 @@
 import type { HistoryEntry } from './history';
-import { PROVIDER_IDS, type ProviderId } from './settings';
+import { providerIds, type ProviderId } from './settings';
 import type { SummaryUsage } from './summarizer';
 
 type Translate = (key: string) => string;
@@ -44,7 +44,7 @@ export interface ProviderTotal {
   local?: true;
 }
 
-const ORDER = PROVIDER_IDS;
+const ORDER = providerIds();
 
 /**
  * The tokens of the history's summaries and of the answers to questions about them, per provider;

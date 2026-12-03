@@ -109,5 +109,9 @@
   "setup_guide": "စနစ်ထည့်သွင်းမှု လမ်းညွှန်",
   "setup_api": "API ကီးဖြင့် (ဝန်ဆောင်မှုပေးသူကို အသုံးပြုမှုအလိုက် ပေးချေရသည်)",
   "setup_api_note": "ကီးသည် ဤကွန်ပျူတာပေါ်တွင်သာ ရှိနေပြီး ထိုဝန်ဆောင်မှုပေးသူထံသို့သာ သွားပါသည်။",
-  "setup_save": "သိမ်းပြီး အနှစ်ချုပ်ရန်"
+  "setup_save": "သိမ်းပြီး အနှစ်ချုပ်ရန်",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

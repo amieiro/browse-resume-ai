@@ -109,5 +109,9 @@
   "setup_guide": "设置指南",
   "setup_api": "使用 API 密钥（按用量向提供方付费）",
   "setup_api_note": "密钥保存在这台电脑上，只会发送给该提供方。",
-  "setup_save": "保存并生成摘要"
+  "setup_save": "保存并生成摘要",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

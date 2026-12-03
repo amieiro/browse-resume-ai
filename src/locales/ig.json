@@ -109,5 +109,9 @@
   "setup_guide": "Ntụziaka nhazi",
   "setup_api": "Site na igodo API (ị na-akwụ onye na-enye ọrụ ụgwọ dịka i si eji ya)",
   "setup_api_note": "Igodo ahụ na-anọ na kọmputa a ma na-aga naanị n'aka onye na-enye ọrụ ahụ.",
-  "setup_save": "Chekwaa ma chịkọta"
+  "setup_save": "Chekwaa ma chịkọta",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

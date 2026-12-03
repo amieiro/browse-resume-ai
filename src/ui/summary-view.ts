@@ -4,7 +4,7 @@ import { browserExport, type ExportActions } from '@/lib/export';
 import { renderMarkdown } from '@/lib/markdown';
 import { styleOptions } from '@/lib/styles';
 import { formatUsage } from '@/lib/usage';
-import { PROVIDER_IDS, type ProviderId, type Settings, type SummaryLength } from '@/lib/settings';
+import { providerIds, type ProviderId, type Settings, type SummaryLength } from '@/lib/settings';
 import { providerLabel } from '@/providers/labels';
 import { MAX_QUESTION_CHARS, type QaItem, type SummaryState } from '@/lib/summarizer';
 import { exportMenu } from './export-menu';
@@ -132,7 +132,7 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
   );
 
   function renderSelectors() {
-    fillSelect(provider, PROVIDER_IDS.map((id) => ({ value: id, label: providerLabel(id) })), settings.provider);
+    fillSelect(provider, providerIds().map((id) => ({ value: id, label: providerLabel(id) })), settings.provider);
     const list = settings.modelLists[settings.provider];
     const labels = settings.modelLabels?.[settings.provider] ?? {};
     fillSelect(model, list.map((m) => ({ value: m, label: labels[m] ?? m })), settings.models[settings.provider]);

@@ -4,6 +4,7 @@ const SHORT: Record<ProviderId, string> = {
   claude: 'Claude',
   codex: 'Codex',
   ollama: 'Ollama',
+  chrome: 'Chrome',
   anthropic: 'Anthropic API',
   openai: 'OpenAI API',
   compatible: 'Compatible API',
@@ -22,6 +23,7 @@ const LONG: Partial<Record<ProviderId, string>> = {
   claude: 'Claude (Claude Code)',
   codex: 'Codex (ChatGPT)',
   ollama: 'Ollama (local models)',
+  chrome: 'Chrome (on this device)',
 };
 
 /** The name of a provider that runs through the local component, with what it runs. */

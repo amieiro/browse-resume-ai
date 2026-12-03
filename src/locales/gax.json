@@ -109,5 +109,9 @@
   "setup_guide": "Qajeelfama qindeessuu",
   "setup_api": "Furtuu API waliin (dhiyeessaaf akka itti fayyadamtutti kaffalta)",
   "setup_api_note": "Furtuun kompiitara kana irra tura, dhiyeessaa sana qofatti ergama.",
-  "setup_save": "Kuusi fi cuunfi"
+  "setup_save": "Kuusi fi cuunfi",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

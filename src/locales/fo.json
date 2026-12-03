@@ -109,5 +109,9 @@
   "setup_guide": "Uppsetingarvegleiðing",
   "setup_api": "Við einum API-lykli (tú gjaldar veitaranum fyri nýtsluna)",
   "setup_api_note": "Lykilin verður verandi á hesi telduni og fer bert til hendan veitaran.",
-  "setup_save": "Goym og ger samandrátt"
+  "setup_save": "Goym og ger samandrátt",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

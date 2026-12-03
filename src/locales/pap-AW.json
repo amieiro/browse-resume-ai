@@ -109,5 +109,9 @@
   "setup_guide": "Guia di configuracion",
   "setup_api": "Cu un clave di API (bo ta paga e proveedor segun uso)",
   "setup_api_note": "E clave ta keda riba e computer aki i ta bai solamente na e proveedor ei.",
-  "setup_save": "Warda i resumi"
+  "setup_save": "Warda i resumi",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

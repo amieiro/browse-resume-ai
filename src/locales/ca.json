@@ -109,5 +109,9 @@
   "setup_guide": "Guia de configuració",
   "setup_api": "Amb una clau d'API (pagueu al proveïdor per ús)",
   "setup_api_note": "La clau es queda en aquest ordinador i només va a aquest proveïdor.",
-  "setup_save": "Desa i resumeix"
+  "setup_save": "Desa i resumeix",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

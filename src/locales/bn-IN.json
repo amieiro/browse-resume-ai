@@ -109,5 +109,9 @@
   "setup_guide": "সেটআপ গাইড",
   "setup_api": "API কি দিয়ে (আপনি ব্যবহার অনুযায়ী প্রদানকারীকে টাকা দেন)",
   "setup_api_note": "কি এই কম্পিউটারেই থাকে আর শুধু সেই প্রদানকারীর কাছে যায়।",
-  "setup_save": "সেভ করে সারাংশ করুন"
+  "setup_save": "সেভ করে সারাংশ করুন",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

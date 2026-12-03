@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { CATALOG_KEY } from '@/lib/model-catalog';
-import { applyCatalog, defaultSettings, loadSettings, loadStoredSettings, pickModel, saveSettings } from '@/lib/settings';
+import { applyCatalog, defaultSettings, keepPreviousDefault, loadSettings, loadStoredSettings, pickModel, providerIds, saveSettings } from '@/lib/settings';
+import { setFirefoxBuild } from '@/lib/browser-kind';
 
 describe('defaultSettings', () => {
   it('uses the browser language when it is in the list', () => {
@@ -15,7 +16,7 @@ describe('defaultSettings', () => {
   });
   it('has the documented defaults', () => {
     const d = defaultSettings('en');
-    expect(d).toMatchObject({ displayMode: 'sidepanel', provider: 'claude', length: 'medium', uiLanguage: 'auto' });
+    expect(d).toMatchObject({ displayMode: 'sidepanel', provider: 'chrome', length: 'medium', uiLanguage: 'auto' });
     expect(d.modelLists.claude).toEqual(['sonnet', 'opus', 'haiku', 'fable']);
     expect(d.models.claude).toBe('sonnet');
     expect(d.modelLists.codex).toEqual(['gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-luna']);
@@ -43,7 +44,7 @@ describe('loadSettings / saveSettings', () => {
     await saveSettings({ length: 'long' });
     const s = await loadSettings();
     expect(s.length).toBe('long');
-    expect(s.provider).toBe('claude');
+    expect(s.provider).toBe('chrome');
   });
 
   it('fills fields missing from an older stored object', async () => {
@@ -82,14 +83,14 @@ describe('detected models', () => {
 
   it('uses the detected models, followed by the ones added by hand', async () => {
     await fakeBrowser.storage.local.set(catalog({ codex: ['gpt-6.2-sol', 'gpt-6.1-terra'] }));
-    await saveSettings({ extraModels: { claude: [], codex: ['my-model', 'gpt-6.1-terra'], ollama: [], anthropic: [], openai: [], compatible: [] } });
+    await saveSettings({ extraModels: { claude: [], codex: ['my-model', 'gpt-6.1-terra'], ollama: [], chrome: [], anthropic: [], openai: [], compatible: [] } });
     const s = await loadSettings();
     expect(s.modelLists.codex).toEqual(['gpt-6.2-sol', 'gpt-6.1-terra', 'my-model']);
     expect(s.modelLists.claude).toEqual(['sonnet', 'opus', 'haiku', 'fable']);
   });
 
   it('moves a selected model that is no longer offered to the first one', async () => {
-    await saveSettings({ models: { claude: 'sonnet', codex: 'gpt-6-luna', ollama: 'llama3.2', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' } });
+    await saveSettings({ models: { claude: 'sonnet', codex: 'gpt-6-luna', ollama: 'llama3.2', chrome: 'gemini-nano', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' } });
     await fakeBrowser.storage.local.set(catalog({ codex: ['gpt-7'], ollama: ['qwen3:4b'] }));
     const s = await loadSettings();
     expect(s.models).toMatchObject({ claude: 'sonnet', codex: 'gpt-7', ollama: 'qwen3:4b' });
@@ -113,7 +114,7 @@ describe('detected models', () => {
   });
 
   it('still offers Ollama models added by hand', async () => {
-    await saveSettings({ extraModels: { claude: [], codex: [], ollama: ['my-model'], anthropic: [], openai: [], compatible: [] } });
+    await saveSettings({ extraModels: { claude: [], codex: [], ollama: ['my-model'], chrome: [], anthropic: [], openai: [], compatible: [] } });
     expect((await loadSettings()).modelLists.ollama).toEqual(['my-model']);
   });
 
@@ -140,10 +141,10 @@ describe('API providers', () => {
     fakeBrowser.reset();
     vi.spyOn(fakeBrowser.i18n, 'getUILanguage').mockReturnValue('en');
     await fakeBrowser.storage.local.set({
-      settings: { provider: 'codex', models: { claude: 'opus', codex: 'gpt-6-luna', ollama: '', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' }, extraModels: { claude: [], codex: [], ollama: [], anthropic: [], openai: [], compatible: [] } },
+      settings: { provider: 'codex', models: { claude: 'opus', codex: 'gpt-6-luna', ollama: '', chrome: 'gemini-nano', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' }, extraModels: { claude: [], codex: [], ollama: [], chrome: [], anthropic: [], openai: [], compatible: [] } },
     });
     const s = await loadStoredSettings();
-    expect(s.models).toEqual({ claude: 'opus', codex: 'gpt-6-luna', ollama: '', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' });
+    expect(s.models).toEqual({ claude: 'opus', codex: 'gpt-6-luna', ollama: '', chrome: 'gemini-nano', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' });
     expect(s.extraModels.compatible).toEqual([]);
   });
 });
@@ -168,5 +169,56 @@ describe('pickModel', () => {
     const stored = { ...defaultSettings('en'), models: { ...defaultSettings('en').models, anthropic: 'claude-old' } };
     const catalog = { checkedAt: 1, versionsCheckedAt: 1, extensionVersion: '1', versions: { claude: null, codex: null }, models: { anthropic: ['claude-opus-5-5', 'claude-sonnet-5-5'] } };
     expect(applyCatalog(stored, catalog).models.anthropic).toBe('claude-sonnet-5-5');
+  });
+});
+
+describe("Chrome's built-in model", () => {
+  beforeEach(() => {
+    fakeBrowser.reset();
+    vi.spyOn(fakeBrowser.i18n, 'getUILanguage').mockReturnValue('en');
+    setFirefoxBuild(false);
+  });
+
+  it('is the default provider in Chrome, with its one model', () => {
+    const d = defaultSettings('en');
+    expect(d.provider).toBe('chrome');
+    expect(d.models.chrome).toBe('gemini-nano');
+    expect(d.modelLists.chrome).toEqual(['gemini-nano']);
+    expect(providerIds()).toEqual(['claude', 'codex', 'ollama', 'chrome', 'anthropic', 'openai', 'compatible']);
+  });
+
+  it('does not exist in Firefox, where Claude stays the default', async () => {
+    setFirefoxBuild(true);
+    try {
+      expect(defaultSettings('en').provider).toBe('claude');
+      expect(providerIds()).not.toContain('chrome');
+      await fakeBrowser.storage.local.set({ settings: { provider: 'chrome' } });
+      expect((await loadStoredSettings()).provider).toBe('claude');
+    } finally {
+      setFirefoxBuild(false);
+    }
+  });
+
+  it('keeps an existing user without a stored provider on Claude after the update', async () => {
+    await fakeBrowser.storage.local.set({ settings: { length: 'short' } });
+    await keepPreviousDefault('0.22.0');
+    expect((await loadStoredSettings()).provider).toBe('claude');
+  });
+
+  it('leaves a stored provider alone', async () => {
+    await fakeBrowser.storage.local.set({ settings: { provider: 'codex' } });
+    await keepPreviousDefault('0.21.2');
+    expect((await loadStoredSettings()).provider).toBe('codex');
+  });
+
+  it('does nothing for an update from 0.23.0 on, or without a version', async () => {
+    await keepPreviousDefault('0.23.0');
+    await keepPreviousDefault(undefined);
+    expect(await fakeBrowser.storage.local.get('settings')).toEqual({});
+  });
+
+  it('stores Claude for an old user with no settings at all', async () => {
+    await keepPreviousDefault('0.20.0');
+    expect((await loadStoredSettings()).provider).toBe('claude');
   });
 });

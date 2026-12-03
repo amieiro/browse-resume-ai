@@ -7,6 +7,7 @@ describe('providerLabel', () => {
     expect(providerLabel('claude')).toBe('Claude');
     expect(providerLabel('codex')).toBe('Codex');
     expect(providerLabel('ollama')).toBe('Ollama');
+    expect(providerLabel('chrome')).toBe('Chrome');
     expect(providerLabel('anthropic')).toBe('Anthropic API');
     expect(providerLabel('openai')).toBe('OpenAI API');
   });

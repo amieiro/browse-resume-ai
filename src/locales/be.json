@@ -109,5 +109,9 @@
   "setup_guide": "Даведнік па наладзе",
   "setup_api": "З ключом API (вы плаціце пастаўшчыку за выкарыстанне)",
   "setup_api_note": "Ключ застаецца на гэтым камп'ютары і адпраўляецца толькі гэтаму пастаўшчыку.",
-  "setup_save": "Захаваць і стварыць рэзюмэ"
+  "setup_save": "Захаваць і стварыць рэзюмэ",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

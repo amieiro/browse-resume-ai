@@ -8,7 +8,8 @@ let root: HTMLElement;
 let handlers: { [K in keyof SummaryViewHandlers]: ReturnType<typeof vi.fn> };
 
 function mount() {
-  return mountSummaryView(root, defaultSettings('en'), handlers as unknown as SummaryViewHandlers);
+  // The view tests start on Claude (the default in Chrome is its built-in model, tested apart).
+  return mountSummaryView(root, { ...defaultSettings('en'), provider: 'claude' }, handlers as unknown as SummaryViewHandlers);
 }
 
 const select = (name: string) => root.querySelector<HTMLSelectElement>(`select[name="${name}"]`)!;
@@ -47,7 +48,7 @@ describe('summary view selectors', () => {
   it('changing the model saves it for the current provider', () => {
     mount();
     change(select('model'), 'opus');
-    expect(handlers.onSettingsChange).toHaveBeenCalledWith({ models: { claude: 'opus', codex: 'gpt-6.2-sol', ollama: '', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' } });
+    expect(handlers.onSettingsChange).toHaveBeenCalledWith({ models: { claude: 'opus', codex: 'gpt-6.2-sol', ollama: '', chrome: 'gemini-nano', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' } });
   });
 
   it('changing length saves without regenerating', () => {
@@ -244,7 +245,7 @@ describe('summary view states', () => {
   });
 
   it('shows a model by its name when the catalog has one, keeping the id as the value', () => {
-    mountSummaryView(root, { ...defaultSettings('en'), modelLabels: { claude: { sonnet: 'Sonnet 5.5' } } }, handlers as unknown as SummaryViewHandlers);
+    mountSummaryView(root, { ...defaultSettings('en'), provider: 'claude', modelLabels: { claude: { sonnet: 'Sonnet 5.5' } } }, handlers as unknown as SummaryViewHandlers);
     const option = [...select('model').options].find((o) => o.value === 'sonnet')!;
     expect(option.textContent).toBe('Sonnet 5.5');
     expect([...select('model').options].find((o) => o.value === 'opus')!.textContent).toBe('opus');

@@ -109,5 +109,9 @@
   "setup_guide": "설정 가이드",
   "setup_api": "API 키 사용(사용량에 따라 제공업체에 비용 지불)",
   "setup_api_note": "키는 이 컴퓨터에 보관되며 해당 제공업체로만 전송됩니다.",
-  "setup_save": "저장하고 요약"
+  "setup_save": "저장하고 요약",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }

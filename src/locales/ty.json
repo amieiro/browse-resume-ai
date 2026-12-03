@@ -109,5 +109,9 @@
   "setup_guide": "Arata'ira'a fa'anahora'a",
   "setup_api": "E te tāviri API (e 'aufau 'oe i te horo'a i te mau fa'a'ohipara'a ato'a)",
   "setup_api_note": "E vai noa te tāviri i ni'a i teie roro uira e e haere noa i taua horo'a ra.",
-  "setup_save": "Vaiho e tātara poto"
+  "setup_save": "Vaiho e tātara poto",
+  "options_provider_chrome": "Chrome (on this device)",
+  "error_chrome_unsupported": "This browser or computer can't run Chrome's built-in model. Choose another way below.",
+  "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
+  "error_chrome_download": "Chrome's built-in model isn't downloaded yet."
 }
