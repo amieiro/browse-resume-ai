@@ -4,7 +4,7 @@ Browse Resume AI is a browser extension for Chrome and Firefox that summarizes t
 YouTube video in the current tab with an AI model the user chooses. This policy covers the
 extension and its local component (the native messaging host installed on the user's computer).
 
-Last updated: 3 December 2026.
+Last updated: 3 December 2026 (Chrome's built-in model).
 
 ## What is read
 
@@ -22,6 +22,8 @@ Last updated: 3 December 2026.
 - With an API key, the text goes straight from the browser to the API the user picked, with that
   key: Anthropic, OpenAI, or the OpenAI-compatible address the user entered (such as OpenRouter or
   a server on the user's computer).
+- With Chrome's built-in model (Gemini Nano, run by Chrome on the user's computer), the text never
+  leaves the computer.
 - Each provider handles it under its own privacy policy.
 - Nothing is sent to the developer of the extension or to anyone else. The extension has no
   server, no analytics, no advertising and no tracking.

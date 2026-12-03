@@ -115,8 +115,8 @@
   "error_chrome_language": "Chrome's built-in model can't write in this language: only English, Spanish, Japanese, German and French. Choose one of them or another way below.",
   "error_chrome_download": "Chrome's built-in model isn't downloaded yet.",
   "setup_chrome": "Free, on this computer: Chrome's built-in model",
-  "setup_chrome_help": "Downloads once (a few GB), then summarizes without sending anything out of this computer.",
-  "setup_chrome_download": "Download and summarize",
+  "setup_chrome_help": "Downloads once (a few GB), then summarises without sending anything out of this computer.",
+  "setup_chrome_download": "Download and summarise",
   "setup_chrome_downloading": "Downloading… {percent}",
   "setup_chrome_failed": "The download didn't finish. Try again.",
   "options_chrome_download": "Download model"

@@ -4,9 +4,14 @@ A Chrome and Firefox extension that summarizes the article, PDF or YouTube video
 subscription you already pay for: Claude (through Claude Code) or ChatGPT (through Codex), or with
 a model running on your own computer through Ollama. No API keys, no pay-per-use billing.
 
-Or, without installing anything else, with an API key: Anthropic, OpenAI, or any service that speaks
-OpenAI's API (OpenRouter, Gemini, Mistral, Groq, LM Studio…), paying the provider per use (see
-[Use an API key](#use-an-api-key)).
+Or, without installing anything else:
+
+- **In Chrome, with its built-in model** (Gemini Nano): free, and the page never leaves your
+  computer. It is the default in Chrome and needs only a one-time download (see
+  [Chrome's built-in model](#chromes-built-in-model)).
+- **With an API key**: Anthropic, OpenAI, or any service that speaks OpenAI's API (OpenRouter,
+  Gemini, Mistral, Groq, LM Studio…), paying the provider per use (see
+  [Use an API key](#use-an-api-key)).
 
 - One click on the toolbar icon, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, summarizes the page
   with your saved settings.
@@ -55,6 +60,7 @@ add-ons store), so it stays installed like any other (see [Firefox](#firefox)).
     - [6. Summarize a page](#6-summarize-a-page)
     - [Firefox](#firefox)
     - [Update](#update)
+    - [Chrome's built-in model](#chromes-built-in-model)
     - [Use an API key](#use-an-api-key)
     - [Why a local component?](#why-a-local-component)
   - [Extension ID](#extension-id)
@@ -154,6 +160,8 @@ _A GrapheneOS thread on Mastodon: long summary in Arabic, right to left, in the 
   or later.
 - Node.js 18 or later, for the local component (not needed with an API key only).
 - At least one of:
+  - Chrome on a computer that can run its built-in model (a desktop with at least 22 GB free on
+    the disk), for summaries in English, Spanish, Japanese, German or French. Nothing else needed.
   - An API key from Anthropic or OpenAI, or the address of an OpenAI-compatible API. Nothing else
     is needed: no Node.js and no local component (see [Use an API key](#use-an-api-key)).
   - [Claude Code](https://docs.claude.com/en/docs/claude-code), logged in with your Claude
@@ -432,6 +440,22 @@ Then, in `chrome://extensions`, click the reload arrow on the extension card (ma
 screenshot of step 4), or **Update** at the top of the page. Chrome does not pick up the new files
 until you do.
 
+### Chrome's built-in model
+
+In Chrome, the extension starts with Chrome's built-in model (Gemini Nano, through Chrome's Prompt
+API): it runs on your computer, costs nothing, and sends nothing out. The first summary shows
+**How do you want to summarize?** with **Download and summarize**: Chrome downloads the model once
+(a few GB, with its progress shown) and then summarizes. The download can also be started from the
+settings, in the **Chrome (on this device)** section.
+
+- It writes only in English, Spanish, Japanese, German and French. With another summary language
+  it is not offered, and the panel offers the other ways instead.
+- It needs Chrome on a desktop computer that can run it (Chrome decides; at least 22 GB free on the
+  disk). Where it cannot run, the panel says so and offers the other ways.
+- Long pages are summarized in parts, then the summaries of the parts are summarized; a small
+  model writes simpler summaries than Claude or ChatGPT.
+- Firefox has no such model: there, the extension starts with Claude, as before.
+
 ### Use an API key
 
 With an API key the extension calls the provider straight from the browser, and the local
@@ -508,6 +532,7 @@ The full policy is in [PRIVACY.md](PRIVACY.md). In short:
   key they go straight from the browser to that provider, with the key. Nothing is sent anywhere
   else.
 - API keys stay in the extension's storage on this computer, sent only to their provider.
+- With Chrome's built-in model, the page text never leaves your computer.
 - The last summary of each tab is kept for the browser session, so clicking the icon again on the
   same page does not spend your quota. It is cleared when the tab closes.
 - Once a day, the extension downloads LiteLLM's public list of API prices from GitHub, for the

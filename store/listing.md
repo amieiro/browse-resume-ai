@@ -36,7 +36,8 @@ What it does
 • Export to Markdown, a .md file or Obsidian.
 • Side panel or popup, light and dark themes.
 
-Two ways to summarize
+Ways to summarize
+• Free, on your computer: Chrome's built-in model (Gemini Nano), downloaded once by Chrome. Nothing to install and nothing leaves your computer. For summaries in English, Spanish, Japanese, German and French.
 • With your subscription: the extension talks to your Claude Code or Codex installation (or Ollama) through a small local component installed on your computer with one command (macOS, Linux and Windows). It is needed because Claude and ChatGPT subscriptions can only be used through their own command-line tools. Setup: https://github.com/amieiro/browse-resume-ai#install
 • With an API key: paste a key from Anthropic or OpenAI, or the address of any OpenAI-compatible API (OpenRouter, Gemini, Mistral, Groq, LM Studio), and summarize right away, paying the provider per use. Nothing else to install.
 
