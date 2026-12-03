@@ -22,7 +22,7 @@ async function main() {
   const [stored, apiAccess] = await Promise.all([loadStoredSettings(), getApiAccess()]);
   mountOptionsView(document.getElementById('app')!, settings, {
     onSave: (patch) => void saveSettings(patch),
-    checkAvailability: (id) => getProvider(id).checkAvailability(),
+    checkAvailability: (id) => getProvider(id).checkAvailability({ language: stored.language }),
     version: browser.runtime.getManifest().version,
     baseModels: (id) => baseModels(stored, catalog, id),
     modelsCheckedAt: catalog?.checkedAt ?? null,

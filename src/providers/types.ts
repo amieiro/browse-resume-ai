@@ -53,7 +53,8 @@ export type Availability = { ok: true } | { ok: false; code: SummaryErrorCode };
 export interface Provider {
   id: ProviderId;
   label: string;
-  checkAvailability(): Promise<Availability>;
+  /** context.language: the summary language, for providers that depend on it (Chrome's model). */
+  checkAvailability(context?: { language?: string }): Promise<Availability>;
   /**
    * Yields text chunks. Ends without throwing when the signal is aborted. onUsage gets the tokens
    * used, before the end, when the provider reports them.

@@ -169,6 +169,25 @@ describe('Summarizer', () => {
     expect(c.status === 'done' && c.usage).toEqual({ ms: expect.any(Number), inputTokens: 1_000_000, outputTokens: 100_000 });
   });
 
+  it("tells the provider the summary language, and marks Chrome's model as local", async () => {
+    let context: { language?: string } | undefined;
+    const p: Provider = {
+      id: 'chrome',
+      label: 'Chrome',
+      checkAvailability: async (c) => {
+        context = c;
+        return { ok: true };
+      },
+      async *summarize() {
+        yield 'Hi';
+      },
+    };
+    const t = setup(p, {}, { provider: 'chrome', language: 'es-ES' });
+    await t.s.start(1, { force: false });
+    expect(context).toEqual({ language: 'es-ES' });
+    expect(t.s.getState(1)).toMatchObject({ status: 'done', usage: { local: true } });
+  });
+
   it('keeps the cost Claude Code reports, and marks Ollama as local', async () => {
     const reporting = (id: Provider['id'], usage: Record<string, number>): Provider => ({
       id,

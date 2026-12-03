@@ -249,7 +249,7 @@ export class Summarizer {
       }
 
       const provider = this.deps.getProvider(settings.provider);
-      const availability = await provider.checkAvailability();
+      const availability = await provider.checkAvailability({ language: settings.language });
       if (!availability.ok) return set(errorState(availability.code, { title, text, truncated, url: tag.url }, kind));
 
       set({ status: 'running', title, text, truncated, ...tag });
@@ -318,7 +318,7 @@ export class Summarizer {
       const { article, kind } = await this.contextFor(tabId, state);
       if (!isCurrent()) return;
       const provider = this.deps.getProvider(settings.provider);
-      const availability = await provider.checkAvailability();
+      const availability = await provider.checkAvailability({ language: settings.language });
       if (!availability.ok) return update({ question, answer, status: 'error', code: availability.code });
       const history = earlier.filter((item) => item.status === 'done');
       const prompt = buildQuestionPrompt(article, state.text, history, question, settings.language, kind === 'selection' ? 'selection' : 'article');
@@ -370,7 +370,7 @@ export class Summarizer {
   private async usageOf(settings: Settings, ms: number, tokens: TokenUsage | null): Promise<SummaryUsage> {
     const usage: SummaryUsage = { ms, ...(tokens ?? {}) };
     const { provider } = settings;
-    if (provider === 'ollama') usage.local = true;
+    if (provider === 'ollama' || provider === 'chrome') usage.local = true;
     // Codex and the Anthropic and OpenAI APIs report no cost: it is worked out from the API prices.
     // A compatible server's prices are unknown, so it shows tokens only.
     else if ((provider === 'codex' || provider === 'openai' || provider === 'anthropic') && tokens && usage.costUsd === undefined) {
