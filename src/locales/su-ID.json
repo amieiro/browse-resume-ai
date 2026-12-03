@@ -119,5 +119,6 @@
   "setup_chrome_download": "Undeur sareng simpulkeun",
   "setup_chrome_downloading": "Nuju ngundeur… {percent}",
   "setup_chrome_failed": "Undeuranana teu réngsé. Cobian deui.",
-  "options_chrome_download": "Undeur modél"
+  "options_chrome_download": "Undeur modél",
+  "options_api_grant": "Allow access to {host}"
 }

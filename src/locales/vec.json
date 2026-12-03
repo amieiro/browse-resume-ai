@@ -119,5 +119,6 @@
   "setup_chrome_download": "Descarga e riasumi",
   "setup_chrome_downloading": "Drio descargar… {percent}",
   "setup_chrome_failed": "El descargamento no 'l xe finìo. Prova danovo.",
-  "options_chrome_download": "Descarga el modelo"
+  "options_chrome_download": "Descarga el modelo",
+  "options_api_grant": "Allow access to {host}"
 }

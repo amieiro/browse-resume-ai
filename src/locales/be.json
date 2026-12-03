@@ -119,5 +119,6 @@
   "setup_chrome_download": "Спампаваць і стварыць рэзюмэ",
   "setup_chrome_downloading": "Спампоўванне… {percent}",
   "setup_chrome_failed": "Спампоўванне не завяршылася. Паспрабуйце зноў.",
-  "options_chrome_download": "Спампаваць мадэль"
+  "options_chrome_download": "Спампаваць мадэль",
+  "options_api_grant": "Allow access to {host}"
 }

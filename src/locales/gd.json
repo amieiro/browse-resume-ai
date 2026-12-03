@@ -119,5 +119,6 @@
   "setup_chrome_download": "Luchdaich a-nuas is dèan gearr-chunntas",
   "setup_chrome_downloading": "’Ga luchdadh a-nuas… {percent}",
   "setup_chrome_failed": "Cha deach an luchdadh a-nuas a choileanadh. Feuch ris a-rithist.",
-  "options_chrome_download": "Luchdaich a-nuas am modail"
+  "options_chrome_download": "Luchdaich a-nuas am modail",
+  "options_api_grant": "Allow access to {host}"
 }

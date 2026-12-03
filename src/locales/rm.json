@@ -119,5 +119,6 @@
   "setup_chrome_download": "Telechargiar e resumar",
   "setup_chrome_downloading": "Telechargiar… {percent}",
   "setup_chrome_failed": "La telechargiada n'è betg vegnida terminada. Emprova anc ina giada.",
-  "options_chrome_download": "Telechargiar il model"
+  "options_chrome_download": "Telechargiar il model",
+  "options_api_grant": "Allow access to {host}"
 }

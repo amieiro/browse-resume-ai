@@ -119,5 +119,6 @@
   "setup_chrome_download": "Khuphela kwaye ushwankathele",
   "setup_chrome_downloading": "Iyakhuphela… {percent}",
   "setup_chrome_failed": "Ukukhuphela akugqitywanga. Zama kwakhona.",
-  "options_chrome_download": "Khuphela imodeli"
+  "options_chrome_download": "Khuphela imodeli",
+  "options_api_grant": "Allow access to {host}"
 }

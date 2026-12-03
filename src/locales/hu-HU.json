@@ -119,5 +119,6 @@
   "setup_chrome_download": "Letöltés és összefoglalás",
   "setup_chrome_downloading": "Letöltés… {percent}",
   "setup_chrome_failed": "A letöltés nem fejeződött be. Próbáld újra.",
-  "options_chrome_download": "Modell letöltése"
+  "options_chrome_download": "Modell letöltése",
+  "options_api_grant": "Allow access to {host}"
 }

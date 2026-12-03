@@ -119,5 +119,6 @@
   "setup_chrome_download": "تنزيل وتلخيص",
   "setup_chrome_downloading": "جارٍ التنزيل… {percent}",
   "setup_chrome_failed": "لم يكتمل التنزيل. حاول مرة أخرى.",
-  "options_chrome_download": "تنزيل النموذج"
+  "options_chrome_download": "تنزيل النموذج",
+  "options_api_grant": "Allow access to {host}"
 }

@@ -119,5 +119,6 @@
   "setup_chrome_download": "ڈاؤن لوڈ کرو تے خلاصہ بݨاؤ",
   "setup_chrome_downloading": "ڈاؤن لوڈ تھیندا پئے… {percent}",
   "setup_chrome_failed": "ڈاؤن لوڈ پورا نئیں تھیا۔ ول ولا کوشش کرو۔",
-  "options_chrome_download": "ماڈل ڈاؤن لوڈ کرو"
+  "options_chrome_download": "ماڈل ڈاؤن لوڈ کرو",
+  "options_api_grant": "Allow access to {host}"
 }

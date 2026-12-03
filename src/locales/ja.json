@@ -119,5 +119,6 @@
   "setup_chrome_download": "ダウンロードして要約",
   "setup_chrome_downloading": "ダウンロード中… {percent}",
   "setup_chrome_failed": "ダウンロードが完了しませんでした。もう一度お試しください。",
-  "options_chrome_download": "モデルをダウンロード"
+  "options_chrome_download": "モデルをダウンロード",
+  "options_api_grant": "Allow access to {host}"
 }

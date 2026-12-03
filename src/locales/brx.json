@@ -119,5 +119,6 @@
   "setup_chrome_download": "डाउनल'ड खालाम आरो बाथ्रा फोदोब खालाम",
   "setup_chrome_downloading": "डाउनल'ड जागासिनो दं… {percent}",
   "setup_chrome_failed": "डाउनल'डआ जोबाखै। फिन नाजा।",
-  "options_chrome_download": "मडेल डाउनल'ड खालाम"
+  "options_chrome_download": "मडेल डाउनल'ड खालाम",
+  "options_api_grant": "Allow access to {host}"
 }

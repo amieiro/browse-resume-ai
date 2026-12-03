@@ -119,5 +119,6 @@
   "setup_chrome_download": "Davalla i resumeix",
   "setup_chrome_downloading": "S'està davallant… {percent}",
   "setup_chrome_failed": "La baixada no s'ha completat. Tornau-ho a provar.",
-  "options_chrome_download": "Davalla el model"
+  "options_chrome_download": "Davalla el model",
+  "options_api_grant": "Allow access to {host}"
 }

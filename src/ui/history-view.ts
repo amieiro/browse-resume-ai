@@ -25,8 +25,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string,
   return node;
 }
 
-
-
 /** Only web and file addresses become links; anything else (javascript:, data:) stays text. */
 function safeUrl(url: string): string | null {
   return /^(https?|file):/i.test(url) ? url : null;

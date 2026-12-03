@@ -119,5 +119,6 @@
   "setup_chrome_download": "ดาวน์โหลดและสรุป",
   "setup_chrome_downloading": "กำลังดาวน์โหลด… {percent}",
   "setup_chrome_failed": "ดาวน์โหลดไม่เสร็จ โปรดลองอีกครั้ง",
-  "options_chrome_download": "ดาวน์โหลดโมเดล"
+  "options_chrome_download": "ดาวน์โหลดโมเดล",
+  "options_api_grant": "Allow access to {host}"
 }

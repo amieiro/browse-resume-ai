@@ -119,5 +119,6 @@
   "setup_chrome_download": "Descarga i resumi",
   "setup_chrome_downloading": "Descargando… {percent}",
   "setup_chrome_failed": "E descarga no a terminá. Purba atrobe.",
-  "options_chrome_download": "Descarga modelo"
+  "options_chrome_download": "Descarga modelo",
+  "options_api_grant": "Allow access to {host}"
 }

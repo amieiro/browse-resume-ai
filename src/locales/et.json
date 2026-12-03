@@ -119,5 +119,6 @@
   "setup_chrome_download": "Laadi alla ja tee kokkuvõte",
   "setup_chrome_downloading": "Allalaadimine… {percent}",
   "setup_chrome_failed": "Allalaadimine ei lõppenud. Proovi uuesti.",
-  "options_chrome_download": "Laadi mudel alla"
+  "options_chrome_download": "Laadi mudel alla",
+  "options_api_grant": "Allow access to {host}"
 }

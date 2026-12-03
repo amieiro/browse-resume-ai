@@ -119,5 +119,6 @@
   "setup_chrome_download": "Tải xuống và tóm tắt",
   "setup_chrome_downloading": "Đang tải xuống… {percent}",
   "setup_chrome_failed": "Quá trình tải xuống chưa hoàn tất. Hãy thử lại.",
-  "options_chrome_download": "Tải mô hình xuống"
+  "options_chrome_download": "Tải mô hình xuống",
+  "options_api_grant": "Allow access to {host}"
 }

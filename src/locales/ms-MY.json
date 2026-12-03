@@ -119,5 +119,6 @@
   "setup_chrome_download": "Muat turun dan ringkaskan",
   "setup_chrome_downloading": "Memuat turun… {percent}",
   "setup_chrome_failed": "Muat turun tidak selesai. Cuba lagi.",
-  "options_chrome_download": "Muat turun model"
+  "options_chrome_download": "Muat turun model",
+  "options_api_grant": "Allow access to {host}"
 }

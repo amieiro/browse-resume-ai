@@ -119,5 +119,6 @@
   "setup_chrome_download": "Pāta'i e tātara poto",
   "setup_chrome_downloading": "Te pāta'i nei… {percent}",
   "setup_chrome_failed": "'Aita te pāta'ira'a i oti. 'A tāmata fa'ahou.",
-  "options_chrome_download": "Pāta'i i te tauira"
+  "options_chrome_download": "Pāta'i i te tauira",
+  "options_api_grant": "Allow access to {host}"
 }

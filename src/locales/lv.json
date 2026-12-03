@@ -119,5 +119,6 @@
   "setup_chrome_download": "Lejupielādēt un apkopot",
   "setup_chrome_downloading": "Notiek lejupielāde… {percent}",
   "setup_chrome_failed": "Lejupielāde netika pabeigta. Mēģiniet vēlreiz.",
-  "options_chrome_download": "Lejupielādēt modeli"
+  "options_chrome_download": "Lejupielādēt modeli",
+  "options_api_grant": "Allow access to {host}"
 }

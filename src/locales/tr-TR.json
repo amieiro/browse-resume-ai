@@ -119,5 +119,6 @@
   "setup_chrome_download": "İndir ve özetle",
   "setup_chrome_downloading": "İndiriliyor… {percent}",
   "setup_chrome_failed": "İndirme tamamlanmadı. Tekrar deneyin.",
-  "options_chrome_download": "Modeli indir"
+  "options_chrome_download": "Modeli indir",
+  "options_api_grant": "Allow access to {host}"
 }

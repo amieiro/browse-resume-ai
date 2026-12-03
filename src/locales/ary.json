@@ -119,5 +119,6 @@
   "setup_chrome_download": "حمّل ولخّص",
   "setup_chrome_downloading": "كيتحمّل… {percent}",
   "setup_chrome_failed": "التحميل ما كملش. عاود جرّب.",
-  "options_chrome_download": "حمّل الموديل"
+  "options_chrome_download": "حمّل الموديل",
+  "options_api_grant": "Allow access to {host}"
 }

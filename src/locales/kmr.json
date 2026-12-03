@@ -119,5 +119,6 @@
   "setup_chrome_download": "Daxîne û kurt bike",
   "setup_chrome_downloading": "Tê daxistin… {percent}",
   "setup_chrome_failed": "Daxistin neqediya. Dîsa biceribîne.",
-  "options_chrome_download": "Modelê daxîne"
+  "options_chrome_download": "Modelê daxîne",
+  "options_api_grant": "Allow access to {host}"
 }

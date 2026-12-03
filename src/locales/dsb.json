@@ -119,5 +119,6 @@
   "setup_chrome_download": "Ześěgnuś a zespominaś",
   "setup_chrome_downloading": "Ześěgujo se… {percent}",
   "setup_chrome_failed": "Ześěgnjenje njejo se dokóńcyło. Wopytajśo hyšći raz.",
-  "options_chrome_download": "Model ześěgnuś"
+  "options_chrome_download": "Model ześěgnuś",
+  "options_api_grant": "Allow access to {host}"
 }

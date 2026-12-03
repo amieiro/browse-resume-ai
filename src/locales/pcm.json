@@ -119,5 +119,6 @@
   "setup_chrome_download": "Download and summarize",
   "setup_chrome_downloading": "E dey download… {percent}",
   "setup_chrome_failed": "Di download no finish. Try again.",
-  "options_chrome_download": "Download model"
+  "options_chrome_download": "Download model",
+  "options_api_grant": "Allow access to {host}"
 }

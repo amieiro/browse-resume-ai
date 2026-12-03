@@ -119,5 +119,6 @@
   "setup_chrome_download": "ڈاؤنلوڈ کن و کۆتاه کن",
   "setup_chrome_downloading": "ڈاؤنلوڈ بوگ ءَ اِنت… {percent}",
   "setup_chrome_failed": "ڈاؤنلوڈ سرجم نہ بوت. پدا کوشست کن.",
-  "options_chrome_download": "ماڈلءَ ڈاؤنلوڈ کن"
+  "options_chrome_download": "ماڈلءَ ڈاؤنلوڈ کن",
+  "options_api_grant": "Allow access to {host}"
 }

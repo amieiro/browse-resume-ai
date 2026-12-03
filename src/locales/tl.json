@@ -119,5 +119,6 @@
   "setup_chrome_download": "I-download at ibuod",
   "setup_chrome_downloading": "Nagda-download… {percent}",
   "setup_chrome_failed": "Hindi natapos ang pag-download. Subukang muli.",
-  "options_chrome_download": "I-download ang model"
+  "options_chrome_download": "I-download ang model",
+  "options_api_grant": "Allow access to {host}"
 }

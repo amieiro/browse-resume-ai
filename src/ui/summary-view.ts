@@ -4,7 +4,7 @@ import { browserExport, type ExportActions } from '@/lib/export';
 import { renderMarkdown } from '@/lib/markdown';
 import { styleOptions } from '@/lib/styles';
 import { formatUsage } from '@/lib/usage';
-import { providerIds, type ProviderId, type Settings, type SummaryLength } from '@/lib/settings';
+import { isApiProvider, providerIds, type ProviderId, type Settings, type SummaryLength } from '@/lib/settings';
 import { providerLabel } from '@/providers/labels';
 import { MAX_QUESTION_CHARS, type QaItem, type SummaryState } from '@/lib/summarizer';
 import { exportMenu } from './export-menu';
@@ -165,6 +165,7 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
     if (showSetup) setup!.setReason(WITH_REASON.has(s.code) ? t(`error_${s.code}`) : null);
     if (showSetup && setupElement.hidden) {
       setup!.setReady([]);
+      if (isApiProvider(settings.provider)) setup!.setService(settings.provider);
       const check = ++setupCheck;
       void handlers.setupInfo!().then(
         (info) => check === setupCheck && setup!.setReady(info.ready.filter((id) => id !== settings.provider), info.chrome),

@@ -396,6 +396,21 @@ describe('setup card in the summary view', () => {
     expect(handlers.onDownloadChrome).toHaveBeenCalledWith('en-US', expect.any(Function));
   });
 
+  it('starts the key form on the API provider of the toolbar', () => {
+    handlers.setupInfo = vi.fn(async () => ({ ready: [] }));
+    handlers.onUseProvider = vi.fn();
+    handlers.onSaveKey = vi.fn(async () => ({ ok: true }));
+    handlers.onOpenGuide = vi.fn();
+    mountSummaryView(root, { ...defaultSettings('en'), provider: 'openai' }, handlers as unknown as SummaryViewHandlers).setState({
+      status: 'error',
+      code: 'api_key_missing',
+      title: '',
+      text: '',
+      truncated: false,
+    });
+    expect(root.querySelector<HTMLSelectElement>('[name="setup-service"]')!.value).toBe('openai');
+  });
+
   it('hides again once a summary runs', () => {
     const view = withSetup();
     view.setState({ status: 'error', code: 'host_missing', title: '', text: '', truncated: false });

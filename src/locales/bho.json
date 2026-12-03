@@ -119,5 +119,6 @@
   "setup_chrome_download": "डाउनलोड करीं आ सारांश बनाईं",
   "setup_chrome_downloading": "डाउनलोड हो रहल बा… {percent}",
   "setup_chrome_failed": "डाउनलोड पूरा ना भइल। फेर से कोसिस करीं।",
-  "options_chrome_download": "मॉडल डाउनलोड करीं"
+  "options_chrome_download": "मॉडल डाउनलोड करीं",
+  "options_api_grant": "Allow access to {host}"
 }

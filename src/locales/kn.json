@@ -119,5 +119,6 @@
   "setup_chrome_download": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಸಾರಾಂಶಿಸಿ",
   "setup_chrome_downloading": "ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… {percent}",
   "setup_chrome_failed": "ಡೌನ್‌ಲೋಡ್ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-  "options_chrome_download": "ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  "options_chrome_download": "ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+  "options_api_grant": "Allow access to {host}"
 }

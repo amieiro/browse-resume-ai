@@ -119,5 +119,6 @@
   "setup_chrome_download": "Soo deji oo soo koob",
   "setup_chrome_downloading": "Waa la soo dejinayaa… {percent}",
   "setup_chrome_failed": "Soo dejintu ma dhammaan. Isku day mar kale.",
-  "options_chrome_download": "Soo deji model-ka"
+  "options_chrome_download": "Soo deji model-ka",
+  "options_api_grant": "Allow access to {host}"
 }

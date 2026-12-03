@@ -119,5 +119,6 @@
   "setup_chrome_download": "ডাউনল'ড কৰক আৰু সাৰাংশ কৰক",
   "setup_chrome_downloading": "ডাউনল'ড হৈ আছে… {percent}",
   "setup_chrome_failed": "ডাউনল'ড সম্পূৰ্ণ নহ'ল। পুনৰ চেষ্টা কৰক।",
-  "options_chrome_download": "মডেল ডাউনল'ড কৰক"
+  "options_chrome_download": "মডেল ডাউনল'ড কৰক",
+  "options_api_grant": "Allow access to {host}"
 }

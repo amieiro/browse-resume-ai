@@ -119,5 +119,6 @@
   "setup_chrome_download": "Tak niður og ger samandrátt",
   "setup_chrome_downloading": "Tekur niður… {percent}",
   "setup_chrome_failed": "Niðurtøkan bleiv ikki liðug. Royn aftur.",
-  "options_chrome_download": "Tak myndilin niður"
+  "options_chrome_download": "Tak myndilin niður",
+  "options_api_grant": "Allow access to {host}"
 }

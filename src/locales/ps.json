@@ -119,5 +119,6 @@
   "setup_chrome_download": "ښکته یې کړئ او لنډیز جوړ کړئ",
   "setup_chrome_downloading": "ښکته کېږي… {percent}",
   "setup_chrome_failed": "ښکته کول بشپړ نه شول. بیا هڅه وکړئ.",
-  "options_chrome_download": "ماډل ښکته کړئ"
+  "options_chrome_download": "ماډل ښکته کړئ",
+  "options_api_grant": "Allow access to {host}"
 }

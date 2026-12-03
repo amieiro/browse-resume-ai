@@ -119,5 +119,6 @@
   "setup_chrome_download": "Pellgargañ ha diverrañ",
   "setup_chrome_downloading": "O pellgargañ… {percent}",
   "setup_chrome_failed": "N'eo ket echu ar pellgargañ. Klaskit en-dro.",
-  "options_chrome_download": "Pellgargañ ar patrom"
+  "options_chrome_download": "Pellgargañ ar patrom",
+  "options_api_grant": "Allow access to {host}"
 }

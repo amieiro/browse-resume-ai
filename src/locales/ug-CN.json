@@ -119,5 +119,6 @@
   "setup_chrome_download": "چۈشۈرۈش ۋە خۇلاسىلەش",
   "setup_chrome_downloading": "چۈشۈرۈۋاتىدۇ… {percent}",
   "setup_chrome_failed": "چۈشۈرۈش تاماملانمىدى. قايتا سىناڭ.",
-  "options_chrome_download": "مودېلنى چۈشۈرۈش"
+  "options_chrome_download": "مودېلنى چۈشۈرۈش",
+  "options_api_grant": "Allow access to {host}"
 }

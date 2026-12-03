@@ -119,5 +119,6 @@
   "setup_chrome_download": "Shkarkoje dhe përmblidhe",
   "setup_chrome_downloading": "Po shkarkohet… {percent}",
   "setup_chrome_failed": "Shkarkimi s'përfundoi. Riprovoni.",
-  "options_chrome_download": "Shkarko modelin"
+  "options_chrome_download": "Shkarko modelin",
+  "options_api_grant": "Allow access to {host}"
 }

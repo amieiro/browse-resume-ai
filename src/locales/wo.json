@@ -119,5 +119,6 @@
   "setup_chrome_download": "Yebbi te tënk",
   "setup_chrome_downloading": "Mi ngi yebbi… {percent}",
   "setup_chrome_failed": "Yebbi bi jeexul. Jéemaatal.",
-  "options_chrome_download": "Yebbi model bi"
+  "options_chrome_download": "Yebbi model bi",
+  "options_api_grant": "Allow access to {host}"
 }

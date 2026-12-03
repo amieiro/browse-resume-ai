@@ -119,5 +119,6 @@
   "setup_chrome_download": "డౌన్‌లోడ్ చేసి సారాంశం చేయండి",
   "setup_chrome_downloading": "డౌన్‌లోడ్ అవుతోంది… {percent}",
   "setup_chrome_failed": "డౌన్‌లోడ్ పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి.",
-  "options_chrome_download": "మోడల్‌ను డౌన్‌లోడ్ చేయండి"
+  "options_chrome_download": "మోడల్‌ను డౌన్‌లోడ్ చేయండి",
+  "options_api_grant": "Allow access to {host}"
 }

@@ -119,5 +119,6 @@
   "setup_chrome_download": "Deskargatu eta laburtu",
   "setup_chrome_downloading": "Deskargatzen… {percent}",
   "setup_chrome_failed": "Deskarga ez da amaitu. Saiatu berriro.",
-  "options_chrome_download": "Deskargatu eredua"
+  "options_chrome_download": "Deskargatu eredua",
+  "options_api_grant": "Allow access to {host}"
 }

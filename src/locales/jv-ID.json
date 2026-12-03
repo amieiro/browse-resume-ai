@@ -119,5 +119,6 @@
   "setup_chrome_download": "Undhuh lan ringkes",
   "setup_chrome_downloading": "Ngundhuh… {percent}",
   "setup_chrome_failed": "Undhuhan ora rampung. Coba maneh.",
-  "options_chrome_download": "Undhuh model"
+  "options_chrome_download": "Undhuh model",
+  "options_api_grant": "Allow access to {host}"
 }

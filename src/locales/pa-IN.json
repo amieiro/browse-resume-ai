@@ -119,5 +119,6 @@
   "setup_chrome_download": "ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਸਾਰ ਬਣਾਓ",
   "setup_chrome_downloading": "ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ… {percent}",
   "setup_chrome_failed": "ਡਾਊਨਲੋਡ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "options_chrome_download": "ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰੋ"
+  "options_chrome_download": "ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰੋ",
+  "options_api_grant": "Allow access to {host}"
 }

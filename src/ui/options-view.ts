@@ -25,6 +25,8 @@ export interface OptionsViewDeps {
    */
   onSaveKey?(id: ApiProviderId, input: { key: string; baseUrl?: string; model?: string }): Promise<{ ok: true } | { ok: false; code: string }>;
   onRemoveKey?(id: ApiProviderId): Promise<void>;
+  /** Asks again for a saved key's API address (its permission was taken back); inside the click. */
+  onGrantKey?(id: ApiProviderId): Promise<boolean>;
   /** Chrome's built-in model for the summary language; absent where the browser has none (Firefox). */
   chromeState?: 'available' | 'downloadable' | 'downloading' | 'unavailable' | 'language';
   /**
@@ -169,6 +171,7 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
   }
 
   const statusChecks: Promise<void>[] = [];
+  const grantButtons = new Map<ApiProviderId, HTMLButtonElement>();
   const providerSections = providers.map(({ id, label }) => {
     const modelSelect = el('select', { name: `model-${id}`, id: `model-${id}` });
 
@@ -208,6 +211,8 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
       deps.checkAvailability(id).then((a) => {
         status.textContent = a.ok ? t('options_ready') : t(`error_${a.code}`);
         status.classList.toggle('ok', a.ok);
+        const grant = isApiProvider(id) ? grantButtons.get(id) : undefined;
+        if (grant && deps.onGrantKey) grant.hidden = a.ok || a.code !== 'api_permission';
       }),
     );
 
@@ -290,7 +295,23 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
         void deps.onRemoveKey?.(id).finally(() => (remove.disabled = false));
       });
       const where = saved.baseUrl ? el('p', { className: 'help', textContent: saved.baseUrl }) : null;
-      return [...(where ? [where] : []), el('div', { className: 'row' }, el('span', { textContent: text }), remove)];
+      // Shown when the status says the address is no longer allowed (taken back in the browser).
+      const host = (() => {
+        try {
+          return new URL(saved.baseUrl ?? (id === 'anthropic' ? 'https://api.anthropic.com' : 'https://api.openai.com')).hostname;
+        } catch {
+          return '';
+        }
+      })();
+      const grant = el('button', { type: 'button', name: `grant-key-${id}`, textContent: t('options_api_grant').replace('{host}', host) });
+      grant.hidden = true;
+      grant.addEventListener('click', () => {
+        if (!deps.onGrantKey) return;
+        // Called at once: the browser asks only inside a click.
+        void deps.onGrantKey(id).catch(() => false);
+      });
+      grantButtons.set(id, grant);
+      return [...(where ? [where] : []), el('div', { className: 'row' }, el('span', { textContent: text }), el('span', {}, grant, ' ', remove))];
     }
     const key = el('input', { type: 'password', name: `key-${id}`, id: `key-${id}`, autocomplete: 'off', spellcheck: false });
     const controls: HTMLElement[] = [];
@@ -312,12 +333,21 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
       save.disabled = true;
       message.hidden = true;
       // Called at once: the handler asks the browser for the address inside this click.
-      void deps.onSaveKey(id, input).then((result) => {
-        if (!result.ok) {
-          message.textContent = t(`error_${result.code}`);
-          message.hidden = false;
-        }
-      }).finally(() => (save.disabled = false));
+      void deps
+        .onSaveKey(id, input)
+        .then(
+          (result) => {
+            if (!result.ok) {
+              message.textContent = t(`error_${result.code}`);
+              message.hidden = false;
+            }
+          },
+          () => {
+            message.textContent = t('error_provider_failed');
+            message.hidden = false;
+          },
+        )
+        .finally(() => (save.disabled = false));
     });
     controls.push(el('div', { className: 'row' }, el('span', {}), save), message);
     return controls;

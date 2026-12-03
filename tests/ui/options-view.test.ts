@@ -25,6 +25,7 @@ async function mount(
     apiAccess?: ApiAccess;
     onSaveKey?: OptionsViewDeps['onSaveKey'];
     onRemoveKey?: OptionsViewDeps['onRemoveKey'];
+    onGrantKey?: OptionsViewDeps['onGrantKey'];
     chromeState?: OptionsViewDeps['chromeState'];
     chromeDownload?: OptionsViewDeps['chromeDownload'];
     onDownloadChrome?: OptionsViewDeps['onDownloadChrome'];
@@ -35,6 +36,7 @@ async function mount(
     apiAccess: extra.apiAccess,
     onSaveKey: extra.onSaveKey,
     onRemoveKey: extra.onRemoveKey,
+    onGrantKey: extra.onGrantKey,
     chromeState: extra.chromeState,
     chromeDownload: extra.chromeDownload,
     onDownloadChrome: extra.onDownloadChrome,
@@ -264,6 +266,31 @@ describe('API keys', () => {
     await flush();
     expect(root.textContent).toContain('[error_api_key_invalid]');
     expect(field<HTMLInputElement>('key-anthropic').value).toBe('bad-key-123456');
+  });
+
+  it('shows an error when saving fails outright', async () => {
+    const onSaveKey = vi.fn(async () => {
+      throw new Error('storage full');
+    });
+    await mount(defaultSettings('en'), { onSaveKey });
+    field<HTMLInputElement>('key-openai').value = 'sk-openai-1234';
+    click('save-key-openai');
+    await flush();
+    expect(root.textContent).toContain('[error_provider_failed]');
+    expect(field<HTMLButtonElement>('save-key-openai').disabled).toBe(false);
+  });
+
+  it('offers to allow the address again when its permission was taken back', async () => {
+    availability.anthropic = { ok: false, code: 'api_permission' };
+    const onGrantKey = vi.fn(async () => true);
+    await mount(defaultSettings('en'), { apiAccess: { anthropic: { key: 'sk-ant-12345678' } }, onGrantKey });
+    click('grant-key-anthropic');
+    expect(onGrantKey).toHaveBeenCalledWith('anthropic');
+  });
+
+  it('offers no such button when the permission is there', async () => {
+    await mount(defaultSettings('en'), { apiAccess: { anthropic: { key: 'sk-ant-12345678' } }, onGrantKey: vi.fn() });
+    expect(root.querySelector<HTMLButtonElement>('[name="grant-key-anthropic"]')!.hidden).toBe(true);
   });
 
   it('removes a saved key', async () => {

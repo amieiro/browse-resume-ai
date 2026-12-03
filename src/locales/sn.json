@@ -119,5 +119,6 @@
   "setup_chrome_download": "Dhawunirodha uye pfupisa",
   "setup_chrome_downloading": "Kudhawunirodha… {percent}",
   "setup_chrome_failed": "Kudhawunirodha hakuna kupera. Edza zvakare.",
-  "options_chrome_download": "Dhawunirodha modhi"
+  "options_chrome_download": "Dhawunirodha modhi",
+  "options_api_grant": "Allow access to {host}"
 }

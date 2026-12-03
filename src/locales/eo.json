@@ -119,5 +119,6 @@
   "setup_chrome_download": "Elŝuti kaj resumi",
   "setup_chrome_downloading": "Elŝutante… {percent}",
   "setup_chrome_failed": "La elŝuto ne finiĝis. Provu denove.",
-  "options_chrome_download": "Elŝuti modelon"
+  "options_chrome_download": "Elŝuti modelon",
+  "options_api_grant": "Allow access to {host}"
 }

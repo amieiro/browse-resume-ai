@@ -119,5 +119,6 @@
   "setup_chrome_download": "Изтегляне и обобщаване",
   "setup_chrome_downloading": "Изтегляне… {percent}",
   "setup_chrome_failed": "Изтеглянето не завърши. Опитайте отново.",
-  "options_chrome_download": "Изтегляне на модела"
+  "options_chrome_download": "Изтегляне на модела",
+  "options_api_grant": "Allow access to {host}"
 }

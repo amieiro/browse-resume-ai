@@ -119,5 +119,6 @@
   "setup_chrome_download": "Scarica e riassumi",
   "setup_chrome_downloading": "Scaricamentu… {percent}",
   "setup_chrome_failed": "Lu scaricamentu nun finìu. Prova n'àutra vota.",
-  "options_chrome_download": "Scarica lu mudellu"
+  "options_chrome_download": "Scarica lu mudellu",
+  "options_api_grant": "Allow access to {host}"
 }

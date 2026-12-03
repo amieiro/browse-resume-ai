@@ -119,5 +119,6 @@
   "setup_chrome_download": "Telechaje epi rezime",
   "setup_chrome_downloading": "Ap telechaje… {percent}",
   "setup_chrome_failed": "Telechajman an pa fini. Eseye ankò.",
-  "options_chrome_download": "Telechaje modèl la"
+  "options_chrome_download": "Telechaje modèl la",
+  "options_api_grant": "Allow access to {host}"
 }

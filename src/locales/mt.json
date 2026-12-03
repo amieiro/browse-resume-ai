@@ -119,5 +119,6 @@
   "setup_chrome_download": "Niżżel u agħmel sommarju",
   "setup_chrome_downloading": "Qed jitniżżel… {percent}",
   "setup_chrome_failed": "It-tniżżil ma lestiex. Erġa' pprova.",
-  "options_chrome_download": "Niżżel il-mudell"
+  "options_chrome_download": "Niżżel il-mudell",
+  "options_api_grant": "Allow access to {host}"
 }

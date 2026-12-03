@@ -119,5 +119,6 @@
   "setup_chrome_download": "Descarcă și rezumă",
   "setup_chrome_downloading": "Se descarcă… {percent}",
   "setup_chrome_failed": "Descărcarea nu s-a terminat. Încearcă din nou.",
-  "options_chrome_download": "Descarcă modelul"
+  "options_chrome_download": "Descarcă modelul",
+  "options_api_grant": "Allow access to {host}"
 }

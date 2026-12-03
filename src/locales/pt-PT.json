@@ -119,5 +119,6 @@
   "setup_chrome_download": "Transferir e resumir",
   "setup_chrome_downloading": "A transferir… {percent}",
   "setup_chrome_failed": "A transferência não terminou. Tente novamente.",
-  "options_chrome_download": "Transferir modelo"
+  "options_chrome_download": "Transferir modelo",
+  "options_api_grant": "Allow access to {host}"
 }

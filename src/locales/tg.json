@@ -119,5 +119,6 @@
   "setup_chrome_download": "Боргирӣ ва хулоса кардан",
   "setup_chrome_downloading": "Боргирӣ… {percent}",
   "setup_chrome_failed": "Боргирӣ анҷом наёфт. Аз нав кӯшиш кунед.",
-  "options_chrome_download": "Боргирии модел"
+  "options_chrome_download": "Боргирии модел",
+  "options_api_grant": "Allow access to {host}"
 }

@@ -139,6 +139,11 @@ export function createSetupCard(deps: SetupCardDeps) {
 
   return {
     element,
+    /** Starts the key form on this API provider (the one chosen in the toolbar). */
+    setService(id: ApiProviderId) {
+      service.value = id;
+      showFields();
+    },
     /** Why the chosen way cannot be used (Chrome's model), or null. */
     setReason(text: string | null) {
       reason.textContent = text ?? '';

@@ -57,6 +57,14 @@ async function main() {
           return result;
         });
     },
+    onGrantKey: (id) => {
+      // First thing in the click: the browser shows its prompt only inside a gesture.
+      const asked = requestApiAccess(id, { baseUrl: apiAccess[id]?.baseUrl });
+      return asked.granted.then((access) => {
+        if (access.granted) location.reload();
+        return access.granted;
+      });
+    },
     onRemoveKey: async (id) => {
       await removeApiKey(id);
       location.reload();

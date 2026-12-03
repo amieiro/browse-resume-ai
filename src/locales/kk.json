@@ -119,5 +119,6 @@
   "setup_chrome_download": "Жүктеп алу және түйіндеу",
   "setup_chrome_downloading": "Жүктеп алынуда… {percent}",
   "setup_chrome_failed": "Жүктеп алу аяқталмады. Қайталап көріңіз.",
-  "options_chrome_download": "Модельді жүктеп алу"
+  "options_chrome_download": "Модельді жүктеп алу",
+  "options_api_grant": "Allow access to {host}"
 }

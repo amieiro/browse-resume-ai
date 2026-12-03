@@ -119,5 +119,6 @@
   "setup_chrome_download": "Scarica e riassumi",
   "setup_chrome_downloading": "Download in corso… {percent}",
   "setup_chrome_failed": "Il download non è terminato. Riprova.",
-  "options_chrome_download": "Scarica il modello"
+  "options_chrome_download": "Scarica il modello",
+  "options_api_grant": "Allow access to {host}"
 }

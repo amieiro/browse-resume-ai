@@ -119,5 +119,6 @@
   "setup_chrome_download": "Sækja og draga saman",
   "setup_chrome_downloading": "Sækir… {percent}",
   "setup_chrome_failed": "Niðurhalinu lauk ekki. Reyndu aftur.",
-  "options_chrome_download": "Sækja líkan"
+  "options_chrome_download": "Sækja líkan",
+  "options_api_grant": "Allow access to {host}"
 }

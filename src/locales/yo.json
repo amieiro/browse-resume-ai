@@ -119,5 +119,6 @@
   "setup_chrome_download": "Ṣe ìgbàsílẹ̀ kí o sì ṣe àkópọ̀",
   "setup_chrome_downloading": "Ó ń ṣe ìgbàsílẹ̀… {percent}",
   "setup_chrome_failed": "Ìgbàsílẹ̀ náà kò parí. Gbìyànjú lẹ́ẹ̀kan sí i.",
-  "options_chrome_download": "Ṣe ìgbàsílẹ̀ àwòṣe"
+  "options_chrome_download": "Ṣe ìgbàsílẹ̀ àwòṣe",
+  "options_api_grant": "Allow access to {host}"
 }

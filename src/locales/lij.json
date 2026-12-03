@@ -119,5 +119,6 @@
   "setup_chrome_download": "Descarega e riassumi",
   "setup_chrome_downloading": "Descaregamento… {percent}",
   "setup_chrome_failed": "O descaregamento o no l'é finio. Preuva torna.",
-  "options_chrome_download": "Descarega o modello"
+  "options_chrome_download": "Descarega o modello",
+  "options_api_grant": "Allow access to {host}"
 }

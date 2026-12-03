@@ -119,5 +119,6 @@
   "setup_chrome_download": "Преузми и направи резиме",
   "setup_chrome_downloading": "Преузимање… {percent}",
   "setup_chrome_failed": "Преузимање није завршено. Покушајте поново.",
-  "options_chrome_download": "Преузми модел"
+  "options_chrome_download": "Преузми модел",
+  "options_api_grant": "Allow access to {host}"
 }

@@ -119,5 +119,6 @@
   "setup_chrome_download": "Buusi fi cuunfi",
   "setup_chrome_downloading": "Buufamaa jira… {percent}",
   "setup_chrome_failed": "Buufachuun hin xumuramne. Irra deebi'ii yaali.",
-  "options_chrome_download": "Moodeela buusi"
+  "options_chrome_download": "Moodeela buusi",
+  "options_api_grant": "Allow access to {host}"
 }

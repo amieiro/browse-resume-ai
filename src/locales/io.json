@@ -119,5 +119,6 @@
   "setup_chrome_download": "Deschargar e rezumar",
   "setup_chrome_downloading": "Deschargante… {percent}",
   "setup_chrome_failed": "La deschargo ne finis. Probez itere.",
-  "options_chrome_download": "Deschargar modelo"
+  "options_chrome_download": "Deschargar modelo",
+  "options_api_grant": "Allow access to {host}"
 }

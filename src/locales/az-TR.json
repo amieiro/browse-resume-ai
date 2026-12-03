@@ -119,5 +119,6 @@
   "setup_chrome_download": "Endir və özətlə",
   "setup_chrome_downloading": "Endirilir… {percent}",
   "setup_chrome_failed": "Endirmə bitmədi. Yenidən sınayın.",
-  "options_chrome_download": "Modeli endir"
+  "options_chrome_download": "Modeli endir",
+  "options_api_grant": "Allow access to {host}"
 }

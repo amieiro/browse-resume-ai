@@ -64,6 +64,14 @@ describe('setup card', () => {
     expect(q('setup-model').hidden).toBe(false);
   });
 
+  it('starts on the API provider chosen in the toolbar', () => {
+    const card = make();
+    card.setService('openai');
+    expect(q<HTMLSelectElement>('setup-service').value).toBe('openai');
+    card.setService('compatible');
+    expect(q('setup-baseurl').hidden).toBe(false);
+  });
+
   it('saves a key from inside the click', () => {
     make();
     q<HTMLInputElement>('setup-key').value = ' sk-ant-1234 ';

@@ -119,5 +119,6 @@
   "setup_chrome_download": "ڊائونلوڊ ڪريو ۽ خلاصو ٺاهيو",
   "setup_chrome_downloading": "ڊائونلوڊ ٿي رهيو آهي… {percent}",
   "setup_chrome_failed": "ڊائونلوڊ مڪمل نه ٿيو. ٻيهر ڪوشش ڪريو.",
-  "options_chrome_download": "ماڊل ڊائونلوڊ ڪريو"
+  "options_chrome_download": "ماڊل ڊائونلوڊ ڪريو",
+  "options_api_grant": "Allow access to {host}"
 }

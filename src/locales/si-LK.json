@@ -119,5 +119,6 @@
   "setup_chrome_download": "බාගත කර සාරාංශ කරන්න",
   "setup_chrome_downloading": "බාගත වෙමින්… {percent}",
   "setup_chrome_failed": "බාගැනීම අවසන් නොවීය. නැවත උත්සාහ කරන්න.",
-  "options_chrome_download": "ආකෘතිය බාගත කරන්න"
+  "options_chrome_download": "ආකෘතිය බාගත කරන්න",
+  "options_api_grant": "Allow access to {host}"
 }

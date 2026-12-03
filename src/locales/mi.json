@@ -119,5 +119,6 @@
   "setup_chrome_download": "Tikiake, ka whakarāpopoto",
   "setup_chrome_downloading": "Kei te tikiake… {percent}",
   "setup_chrome_failed": "Kāore i oti te tikiake. Ngana anō.",
-  "options_chrome_download": "Tikiake te tauira"
+  "options_chrome_download": "Tikiake te tauira",
+  "options_api_grant": "Allow access to {host}"
 }

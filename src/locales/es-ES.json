@@ -119,5 +119,6 @@
   "setup_chrome_download": "Descargar y resumir",
   "setup_chrome_downloading": "Descargando… {percent}",
   "setup_chrome_failed": "La descarga no ha terminado. Vuelve a intentarlo.",
-  "options_chrome_download": "Descargar modelo"
+  "options_chrome_download": "Descargar modelo",
+  "options_api_grant": "Allow access to {host}"
 }

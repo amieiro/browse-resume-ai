@@ -119,5 +119,6 @@
   "setup_chrome_download": "Eroflueden a resuméieren",
   "setup_chrome_downloading": "Gëtt erofgelueden… {percent}",
   "setup_chrome_failed": "Den Download ass net fäerdeg ginn. Probéiert nach eng Kéier.",
-  "options_chrome_download": "Modell eroflueden"
+  "options_chrome_download": "Modell eroflueden",
+  "options_api_grant": "Allow access to {host}"
 }

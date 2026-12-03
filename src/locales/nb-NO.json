@@ -119,5 +119,6 @@
   "setup_chrome_download": "Last ned og oppsummer",
   "setup_chrome_downloading": "Laster ned… {percent}",
   "setup_chrome_failed": "Nedlastingen ble ikke fullført. Prøv igjen.",
-  "options_chrome_download": "Last ned modell"
+  "options_chrome_download": "Last ned modell",
+  "options_api_grant": "Allow access to {host}"
 }

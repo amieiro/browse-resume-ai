@@ -119,5 +119,6 @@
   "setup_chrome_download": "دابگرە و پوختە بکە",
   "setup_chrome_downloading": "دادەگیرێت… {percent}",
   "setup_chrome_failed": "داگرتنەکە تەواو نەبوو. دووبارە هەوڵ بدەرەوە.",
-  "options_chrome_download": "داگرتنی مۆدێل"
+  "options_chrome_download": "داگرتنی مۆدێل",
+  "options_api_grant": "Allow access to {host}"
 }

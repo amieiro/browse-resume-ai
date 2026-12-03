@@ -119,5 +119,6 @@
   "setup_chrome_download": "Загрузить и пересказать",
   "setup_chrome_downloading": "Загрузка… {percent}",
   "setup_chrome_failed": "Загрузка не завершилась. Повторите попытку.",
-  "options_chrome_download": "Загрузить модель"
+  "options_chrome_download": "Загрузить модель",
+  "options_api_grant": "Allow access to {host}"
 }

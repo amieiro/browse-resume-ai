@@ -119,5 +119,6 @@
   "setup_chrome_download": "Ɖe eɖi eye nàwɔ nyakpɔkpɔ",
   "setup_chrome_downloading": "Ele eɖem ɖi… {percent}",
   "setup_chrome_failed": "Eɖeɖe ɖi la mewu enu o. Gadze agbagba.",
-  "options_chrome_download": "Ɖe model la ɖi"
+  "options_chrome_download": "Ɖe model la ɖi",
+  "options_api_grant": "Allow access to {host}"
 }

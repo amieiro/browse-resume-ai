@@ -119,5 +119,6 @@
   "setup_chrome_download": "ଡାଉନଲୋଡ କରି ସାରାଂଶ କରନ୍ତୁ",
   "setup_chrome_downloading": "ଡାଉନଲୋଡ ହେଉଛି… {percent}",
   "setup_chrome_failed": "ଡାଉନଲୋଡ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
-  "options_chrome_download": "ମଡେଲ ଡାଉନଲୋଡ କରନ୍ତୁ"
+  "options_chrome_download": "ମଡେଲ ଡାଉନଲୋଡ କରନ୍ତୁ",
+  "options_api_grant": "Allow access to {host}"
 }

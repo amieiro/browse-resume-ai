@@ -119,5 +119,6 @@
   "setup_chrome_download": "डाउनलोड गरेर सारांश बनाउनुहोस्",
   "setup_chrome_downloading": "डाउनलोड हुँदैछ… {percent}",
   "setup_chrome_failed": "डाउनलोड पूरा भएन। फेरि प्रयास गर्नुहोस्।",
-  "options_chrome_download": "मोडेल डाउनलोड गर्नुहोस्"
+  "options_chrome_download": "मोडेल डाउनलोड गर्नुहोस्",
+  "options_api_grant": "Allow access to {host}"
 }

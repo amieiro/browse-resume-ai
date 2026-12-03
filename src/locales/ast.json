@@ -119,5 +119,6 @@
   "setup_chrome_download": "Baxar y resumir",
   "setup_chrome_downloading": "Baxando… {percent}",
   "setup_chrome_failed": "La descarga nun acabó. Vuelvi tentalo.",
-  "options_chrome_download": "Baxar el modelu"
+  "options_chrome_download": "Baxar el modelu",
+  "options_api_grant": "Allow access to {host}"
 }

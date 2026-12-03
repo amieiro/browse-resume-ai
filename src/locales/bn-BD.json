@@ -119,5 +119,6 @@
   "setup_chrome_download": "ডাউনলোড করে সারাংশ করুন",
   "setup_chrome_downloading": "ডাউনলোড হচ্ছে… {percent}",
   "setup_chrome_failed": "ডাউনলোড শেষ হয়নি। আবার চেষ্টা করুন।",
-  "options_chrome_download": "মডেল ডাউনলোড করুন"
+  "options_chrome_download": "মডেল ডাউনলোড করুন",
+  "options_api_grant": "Allow access to {host}"
 }

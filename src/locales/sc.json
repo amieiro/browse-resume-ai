@@ -119,5 +119,6 @@
   "setup_chrome_download": "Iscàrriga e resume",
   "setup_chrome_downloading": "Iscarrighende… {percent}",
   "setup_chrome_failed": "S'iscarrigamentu no est acabbadu. Torra a proare.",
-  "options_chrome_download": "Iscàrriga su modellu"
+  "options_chrome_download": "Iscàrriga su modellu",
+  "options_api_grant": "Allow access to {host}"
 }

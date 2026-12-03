@@ -119,5 +119,6 @@
   "setup_chrome_download": "Stiahnuť a zhrnúť",
   "setup_chrome_downloading": "Sťahuje sa… {percent}",
   "setup_chrome_failed": "Sťahovanie sa nedokončilo. Skúste to znova.",
-  "options_chrome_download": "Stiahnuť model"
+  "options_chrome_download": "Stiahnuť model",
+  "options_api_grant": "Allow access to {host}"
 }

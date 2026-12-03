@@ -119,5 +119,6 @@
   "setup_chrome_download": "Sader u sgezel",
   "setup_chrome_downloading": "Asader… {percent}",
   "setup_chrome_failed": "Asader ur yemmid ara. Ɛreḍ tikkelt-nniḍen.",
-  "options_chrome_download": "Sader tamudemt"
+  "options_chrome_download": "Sader tamudemt",
+  "options_api_grant": "Allow access to {host}"
 }

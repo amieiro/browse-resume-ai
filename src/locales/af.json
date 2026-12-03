@@ -119,5 +119,6 @@
   "setup_chrome_download": "Laai af en som op",
   "setup_chrome_downloading": "Laai tans af… {percent}",
   "setup_chrome_failed": "Die aflaai is nie voltooi nie. Probeer weer.",
-  "options_chrome_download": "Laai model af"
+  "options_chrome_download": "Laai model af",
+  "options_api_grant": "Allow access to {host}"
 }

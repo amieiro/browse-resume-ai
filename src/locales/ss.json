@@ -119,5 +119,6 @@
   "setup_chrome_download": "Dawuniloda bese uyafinyeta",
   "setup_chrome_downloading": "Iyadawuniloda… {percent}",
   "setup_chrome_failed": "Kudawuniloda akuphelanga. Zama futsi.",
-  "options_chrome_download": "Dawuniloda imodeli"
+  "options_chrome_download": "Dawuniloda imodeli",
+  "options_api_grant": "Allow access to {host}"
 }

@@ -119,5 +119,6 @@
   "setup_chrome_download": "Herunterladen und zusammenfassen",
   "setup_chrome_downloading": "Wird heruntergeladen… {percent}",
   "setup_chrome_failed": "Der Download wurde nicht abgeschlossen. Versuche es erneut.",
-  "options_chrome_download": "Modell herunterladen"
+  "options_chrome_download": "Modell herunterladen",
+  "options_api_grant": "Allow access to {host}"
 }

@@ -119,5 +119,6 @@
   "setup_chrome_download": "Deprome et summatim redde",
   "setup_chrome_downloading": "Depromitur… {percent}",
   "setup_chrome_failed": "Depromptio non perfecta est. Iterum conare.",
-  "options_chrome_download": "Deprome exemplar"
+  "options_chrome_download": "Deprome exemplar",
+  "options_api_grant": "Allow access to {host}"
 }
