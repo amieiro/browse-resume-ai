@@ -93,5 +93,12 @@
   "error_api_model_missing": "The provider doesn't offer this model. Choose another one.",
   "error_api_rate_limited": "The provider is limiting requests or your credit ran out. Try again later or check your account.",
   "error_api_unreachable": "The provider can't be reached. Check the connection and the address.",
-  "error_api_base_url": "This address can't be used. Enter the API's https address, such as https://openrouter.ai/api/v1 (http only for a server on this computer)."
+  "error_api_base_url": "This address can't be used. Enter the API's https address, such as https://openrouter.ai/api/v1 (http only for a server on this computer).",
+  "options_api_key": "API key",
+  "options_api_base_url": "API address",
+  "options_api_save": "Save key",
+  "options_api_remove": "Remove key",
+  "options_api_saved": "Saved key ending in {tail}",
+  "options_api_help": "With an API key, the page text goes straight from the browser to that provider, and you pay it per use. Keys stay on this computer.",
+  "options_api_saved_plain": "Saved"
 }

@@ -1,7 +1,8 @@
 import { t } from '@/lib/i18n';
 import { LANGUAGES } from '@/lib/languages';
 import { MAX_STYLE_INSTRUCTION, STANDARD_STYLE, styleOptions, type CustomStyle } from '@/lib/styles';
-import type { DisplayMode, ProviderId, Settings, SummaryLength } from '@/lib/settings';
+import { isApiProvider, type ApiProviderId, type DisplayMode, type ProviderId, type Settings, type SummaryLength } from '@/lib/settings';
+import { keyTail, type ApiAccess } from '@/lib/api-access';
 import type { Availability } from '@/providers/types';
 
 export interface OptionsViewDeps {
@@ -16,6 +17,14 @@ export interface OptionsViewDeps {
   /** Reads the model lists again now. */
   onRefreshModels?(): Promise<void>;
   onOpenHistory?(): void;
+  /** The saved API keys, to show which ones exist (only their last characters are shown). */
+  apiAccess?: ApiAccess;
+  /**
+   * Saves an API key. Called inside the Save click, so it can ask the browser for the API's
+   * address before anything is awaited.
+   */
+  onSaveKey?(id: ApiProviderId, input: { key: string; baseUrl?: string; model?: string }): Promise<{ ok: true } | { ok: false; code: string }>;
+  onRemoveKey?(id: ApiProviderId): Promise<void>;
 }
 
 const PROVIDERS: { id: ProviderId; label: () => string }[] = [
@@ -193,6 +202,7 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
       {},
       el('legend', { textContent: label() }),
       status,
+      ...(isApiProvider(id) ? keyControls(id) : []),
       row(t('ui_model'), modelSelect),
       row(t('options_more_models'), extra),
     );
@@ -222,8 +232,55 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
     ),
     modelsInfo(),
     ...providerSections,
-    el('p', { className: 'help', textContent: t('options_help') }),
+    el('p', { className: 'help', textContent: `${t('options_help')} ${t('options_api_help')}` }),
   );
+  /** The key of an API provider: Save (and for compatible, its address and model), or Remove. */
+  function keyControls(id: ApiProviderId): HTMLElement[] {
+    const saved = deps.apiAccess?.[id];
+    const message = el('p', { className: 'key-error' });
+    message.hidden = true;
+    if (saved) {
+      const tail = keyTail(saved.key);
+      const text = tail ? t('options_api_saved').replace('{tail}', tail) : t('options_api_saved_plain');
+      const remove = el('button', { type: 'button', name: `remove-key-${id}`, textContent: t('options_api_remove') });
+      remove.addEventListener('click', () => {
+        remove.disabled = true;
+        void deps.onRemoveKey?.(id).finally(() => (remove.disabled = false));
+      });
+      const where = saved.baseUrl ? el('p', { className: 'help', textContent: saved.baseUrl }) : null;
+      return [...(where ? [where] : []), el('div', { className: 'row' }, el('span', { textContent: text }), remove)];
+    }
+    const key = el('input', { type: 'password', name: `key-${id}`, id: `key-${id}`, autocomplete: 'off', spellcheck: false });
+    const controls: HTMLElement[] = [];
+    let baseUrl: HTMLInputElement | null = null;
+    let model: HTMLInputElement | null = null;
+    if (id === 'compatible') {
+      baseUrl = el('input', { type: 'url', name: `baseurl-${id}`, id: `baseurl-${id}`, placeholder: 'https://openrouter.ai/api/v1', spellcheck: false });
+      model = el('input', { type: 'text', name: `apimodel-${id}`, id: `apimodel-${id}`, spellcheck: false });
+      controls.push(row(t('options_api_base_url'), baseUrl));
+    }
+    controls.push(row(t('options_api_key'), key));
+    if (model) controls.push(row(t('ui_model'), model));
+    const save = el('button', { type: 'button', name: `save-key-${id}`, textContent: t('options_api_save') });
+    save.addEventListener('click', () => {
+      if (!deps.onSaveKey) return;
+      const input: { key: string; baseUrl?: string; model?: string } = { key: key.value.trim() };
+      if (baseUrl) input.baseUrl = baseUrl.value.trim();
+      if (model) input.model = model.value.trim();
+      save.disabled = true;
+      message.hidden = true;
+      // Called at once: the handler asks the browser for the address inside this click.
+      void deps.onSaveKey(id, input).then((result) => {
+        if (!result.ok) {
+          message.textContent = t(`error_${result.code}`);
+          message.hidden = false;
+        }
+      }).finally(() => (save.disabled = false));
+    });
+    controls.push(el('div', { className: 'row' }, el('span', {}), save), message);
+    return controls;
+  }
+
   function modelsInfo() {
     const checked = el('span', {});
     checked.dataset.role = 'models-checked';

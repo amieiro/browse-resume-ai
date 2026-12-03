@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { setMessages } from '@/lib/i18n';
 import { defaultSettings, type ProviderId, type Settings } from '@/lib/settings';
-import { mountOptionsView, parseModelList } from '@/ui/options-view';
+import { mountOptionsView, parseModelList, type OptionsViewDeps } from '@/ui/options-view';
+import type { ApiAccess } from '@/lib/api-access';
 import type { Availability } from '@/providers/types';
 
 let root: HTMLElement;
@@ -17,10 +18,20 @@ const change = (el: HTMLSelectElement | HTMLTextAreaElement, value: string, even
 
 async function mount(
   settings: Settings = defaultSettings('en'),
-  extra: { base?: Partial<Record<ProviderId, string[]>>; checkedAt?: number | null; onRefreshModels?: () => Promise<void> } = {},
+  extra: {
+    base?: Partial<Record<ProviderId, string[]>>;
+    checkedAt?: number | null;
+    onRefreshModels?: () => Promise<void>;
+    apiAccess?: ApiAccess;
+    onSaveKey?: OptionsViewDeps['onSaveKey'];
+    onRemoveKey?: OptionsViewDeps['onRemoveKey'];
+  } = {},
 ) {
   const view = mountOptionsView(root, settings, {
     onSave,
+    apiAccess: extra.apiAccess,
+    onSaveKey: extra.onSaveKey,
+    onRemoveKey: extra.onRemoveKey,
     checkAvailability: async (id) => availability[id]!,
     baseModels: (id) => extra.base?.[id] ?? settings.modelLists[id],
     modelsCheckedAt: extra.checkedAt ?? null,
@@ -190,5 +201,69 @@ describe('options view', () => {
     availability.codex = { ok: false, code: 'codex_missing' };
     await mount();
     expect(root.querySelector('[data-status="codex"]')?.textContent).toBe('[error_codex_missing]');
+  });
+});
+
+describe('API keys', () => {
+  const click = (name: string) => field<HTMLButtonElement>(name).click();
+  const flush = () => new Promise((r) => setTimeout(r, 0));
+
+  it('lists the six providers', async () => {
+    await mount();
+    expect([...field<HTMLSelectElement>('provider').options].map((o) => o.value)).toEqual(['claude', 'codex', 'ollama', 'anthropic', 'openai', 'compatible']);
+    expect(field<HTMLSelectElement>('provider').options[3]!.textContent).toBe('[options_provider_anthropic]');
+  });
+
+  it('offers a hidden key field and Save for a provider without a key', async () => {
+    await mount();
+    expect(field<HTMLInputElement>('key-anthropic').type).toBe('password');
+    expect(field('save-key-anthropic')).not.toBeNull();
+    expect(root.querySelector('[name="remove-key-anthropic"]')).toBeNull();
+    expect(root.querySelector('[name="baseurl-anthropic"]')).toBeNull();
+    expect(field('baseurl-compatible')).not.toBeNull();
+    expect(field('apimodel-compatible')).not.toBeNull();
+  });
+
+  it('shows the end of a saved key, never the key', async () => {
+    const key = 'sk-ant-very-secret-9876';
+    await mount(defaultSettings('en'), { apiAccess: { anthropic: { key } } });
+    expect(root.innerHTML).not.toContain(key);
+    expect(root.textContent).toContain('[options_api_saved]');
+    expect(field('remove-key-anthropic')).not.toBeNull();
+    expect(root.querySelector('[name="key-anthropic"]')).toBeNull();
+  });
+
+  it('saves a key from inside the click', async () => {
+    const onSaveKey = vi.fn(async () => ({ ok: true as const }));
+    await mount(defaultSettings('en'), { onSaveKey });
+    field<HTMLInputElement>('key-openai').value = 'sk-openai-1234';
+    click('save-key-openai');
+    expect(onSaveKey).toHaveBeenCalledWith('openai', { key: 'sk-openai-1234' });
+  });
+
+  it('sends the address and model of the compatible provider', async () => {
+    const onSaveKey = vi.fn(async () => ({ ok: true as const }));
+    await mount(defaultSettings('en'), { onSaveKey });
+    field<HTMLInputElement>('baseurl-compatible').value = 'http://localhost:1234/v1';
+    field<HTMLInputElement>('apimodel-compatible').value = 'qwen3';
+    click('save-key-compatible');
+    expect(onSaveKey).toHaveBeenCalledWith('compatible', { key: '', baseUrl: 'http://localhost:1234/v1', model: 'qwen3' });
+  });
+
+  it('shows why a key was not saved, keeping what was typed', async () => {
+    const onSaveKey = vi.fn(async () => ({ ok: false as const, code: 'api_key_invalid' }));
+    await mount(defaultSettings('en'), { onSaveKey });
+    field<HTMLInputElement>('key-anthropic').value = 'bad-key-123456';
+    click('save-key-anthropic');
+    await flush();
+    expect(root.textContent).toContain('[error_api_key_invalid]');
+    expect(field<HTMLInputElement>('key-anthropic').value).toBe('bad-key-123456');
+  });
+
+  it('removes a saved key', async () => {
+    const onRemoveKey = vi.fn(async () => {});
+    await mount(defaultSettings('en'), { apiAccess: { openai: { key: 'sk-openai-1234' } }, onRemoveKey });
+    click('remove-key-openai');
+    expect(onRemoveKey).toHaveBeenCalledWith('openai');
   });
 });
