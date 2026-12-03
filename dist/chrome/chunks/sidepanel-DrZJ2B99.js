@@ -1,1 +1,0 @@
-import"./languages-DqDm_jPr.js";import"./boot-BINuh-Eq.js";import{s as i}from"./summary-app-XgZGL08Y.js";import"./api-setup-DWBm-kJB.js";import"./export-menu-CAL9vS5u.js";try{}catch(t){console.error("[wxt] Failed to initialize plugins",t)}i(document.getElementById("app"),{startOnOpen:!1,followActiveTab:!0});

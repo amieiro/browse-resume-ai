@@ -1,1 +1,0 @@
-import"./boot-DSd9Kbon.js";import{s as i}from"./summary-app-CRC3mhc3.js";import"./api-setup-D57K9Ckj.js";import"./export-menu-CHnue-lY.js";try{}catch(t){console.error("[wxt] Failed to initialize plugins",t)}i(document.getElementById("app"),{startOnOpen:!1,followActiveTab:!0});
