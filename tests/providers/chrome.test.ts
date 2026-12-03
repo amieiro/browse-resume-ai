@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { chromeOptions, chromeState, createChromeProvider } from '@/providers/chrome';
 import { drain } from './api-fixtures';
 import { fakeLanguageModel } from './chrome-fixtures';
@@ -70,5 +70,96 @@ describe('Chrome provider summaries', () => {
   it('yields only the new text when Chrome streams the whole answer so far', async () => {
     const { lm } = fakeLanguageModel({ answers: [['Hel', 'Hello', 'Hello world']] });
     expect(await drain(createChromeProvider({ lm, language: () => 'en-US' }).summarize('p', 'gemini-nano', new AbortController().signal))).toEqual(['Hel', 'lo', ' world']);
+  });
+});
+
+describe('Chrome provider, long pages', () => {
+  const article = (text: string) => ({ title: 'The title', url: 'https://e.com/a', text, truncated: false });
+  // A prompt is the article text between markers; one "token" per 4 characters.
+  const prompt = (a: { title: string; text: string }) => `Summarize.\nTitle: ${a.title}\n<<<\n${a.text}\n>>>`;
+  const paragraphs = (n: number, size = 400) => Array.from({ length: n }, (_, i) => `${String(i).padStart(3, '0')} ${'w'.repeat(size)}`).join('\n\n');
+
+  it('sends a page that fits as one prompt', async () => {
+    const { lm, prompts } = fakeLanguageModel({ quota: 1000, answers: [['Short summary']] });
+    const job = { kind: 'summary' as const, article: article('A short page.'), prompt, language: 'en-US' };
+    expect(await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal))).toEqual(['Short summary']);
+    expect(prompts).toEqual([prompt(job.article)]);
+  });
+
+  it('summarizes a long page in parts, then the notes, keeping the title', async () => {
+    const text = paragraphs(8); // ~3,200 characters, ~800 tokens: over 75% of 1,000
+    let note = 0;
+    const answer = (p: string) => (p.includes('concise notes') ? [`- note ${note++}`] : ['Final summary']);
+    const { lm, prompts, sessions } = fakeLanguageModel({ quota: 1000, answer });
+    const onNotes = vi.fn();
+    const job = { kind: 'summary' as const, article: article(text), prompt, language: 'es-ES', onNotes };
+    const out = await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal));
+    const notesPrompts = prompts.slice(0, -1);
+    expect(notesPrompts.length).toBeGreaterThan(1);
+    expect(notesPrompts.every((p) => p.includes('Spanish'))).toBe(true);
+    const final = prompts.at(-1)!;
+    expect(final).toContain('Title: The title');
+    expect(final).toContain('- note 0');
+    expect(out).toEqual(['Final summary']);
+    expect(onNotes).toHaveBeenCalledWith(expect.arrayContaining(['- note 0']));
+    expect(sessions.every((s) => s.destroyed)).toBe(true);
+  });
+
+  it('takes the notes through a second round when they are still too long, then cuts', async () => {
+    const text = paragraphs(8);
+    const longNote = 'n'.repeat(1500);
+    const { lm, prompts } = fakeLanguageModel({ quota: 1000, answers: Array.from({ length: 30 }, () => [longNote]) });
+    const job = { kind: 'summary' as const, article: article(text), prompt, language: 'en-US' };
+    await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal));
+    const final = prompts.at(-1)!;
+    expect(Math.ceil(final.length / 4)).toBeLessThanOrEqual(750);
+  });
+
+  it('stops sending parts when aborted', async () => {
+    const controller = new AbortController();
+    const { lm } = fakeLanguageModel({ quota: 1000, answers: Array.from({ length: 20 }, () => ['- note']) });
+    lm.create.mockImplementationOnce(async () => {
+      controller.abort();
+      return { inputQuota: 1000, measureInputUsage: async (t: string) => Math.ceil(t.length / 4), promptStreaming: () => new ReadableStream({ start: (c) => c.close() }), destroy() {} } as never;
+    });
+    const job = { kind: 'summary' as const, article: article(paragraphs(8)), prompt, language: 'en-US' };
+    expect(await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', controller.signal))).toEqual([]);
+    expect(lm.create).toHaveBeenCalledTimes(1);
+  });
+
+  it('falls back to parts when Chrome says the prompt is too long', async () => {
+    const quotaError = Object.assign(new Error('too long'), { name: 'QuotaExceededError' });
+    const { lm, prompts } = fakeLanguageModel({ quota: 1000, measure: () => 10, answer: (p) => (p.includes('concise notes') ? ['- note'] : ['Final']) });
+    let created = 0;
+    const realCreate = lm.create.getMockImplementation()!;
+    lm.create.mockImplementation(async (o) => {
+      const session = await realCreate(o);
+      // The first session only measures; the second gets the whole page and is refused.
+      if (++created === 2) {
+        session.promptStreaming.mockImplementation(() => {
+          throw quotaError;
+        });
+      }
+      return session;
+    });
+    const job = { kind: 'summary' as const, article: article('Some text.'), prompt, language: 'en-US' };
+    expect(await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal))).toEqual(['Final']);
+    expect(prompts.at(-1)).toContain('- note');
+  });
+
+  it('answers a long question from the notes when there are some', async () => {
+    const { lm, prompts } = fakeLanguageModel({ quota: 1000, answers: [['Answer']] });
+    const job = { kind: 'question' as const, article: article(paragraphs(8)), prompt, language: 'en-US', notes: ['- the notes'] };
+    expect(await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal))).toEqual(['Answer']);
+    expect(prompts).toEqual([prompt({ title: 'The title', text: '- the notes' })]);
+  });
+
+  it('cuts the page for a long question without notes', async () => {
+    const { lm, prompts } = fakeLanguageModel({ quota: 1000, answers: [['Answer']] });
+    const job = { kind: 'question' as const, article: article(paragraphs(8)), prompt, language: 'en-US' };
+    await drain(createChromeProvider({ lm }).summarizeLong!(job, 'gemini-nano', new AbortController().signal));
+    expect(prompts).toHaveLength(1);
+    expect(Math.ceil(prompts[0]!.length / 4)).toBeLessThanOrEqual(750);
+    expect(prompts[0]).toContain('000 www');
   });
 });

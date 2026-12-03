@@ -105,6 +105,8 @@ export class Summarizer {
   private historyIds = new Map<number, string>();
   /** The question being answered in each tab. */
   private asking = new Map<number, AbortController>();
+  /** Notes of the parts of a long page summarized in parts (Chrome's model), for its questions. */
+  private notes = new Map<number, string[]>();
 
   constructor(private readonly deps: SummarizerDeps) {}
 
@@ -131,6 +133,7 @@ export class Summarizer {
     this.selections.delete(tabId);
     this.articles.delete(tabId);
     this.historyIds.delete(tabId);
+    this.notes.delete(tabId);
     void clearCached(tabId);
   }
 
@@ -253,12 +256,22 @@ export class Summarizer {
       if (!availability.ok) return set(errorState(availability.code, { title, text, truncated, url: tag.url }, kind));
 
       set({ status: 'running', title, text, truncated, ...tag });
-      const prompt = buildPrompt(article, settings.length, settings.language, kind === 'selection' ? 'selection' : 'article', styleInstruction(settings));
+      const promptFor = (a: Article) => buildPrompt(a, settings.length, settings.language, kind === 'selection' ? 'selection' : 'article', styleInstruction(settings));
       const now = this.deps.now ?? Date.now;
       const startedAt = now();
       let tokens: TokenUsage | null = null;
       const onUsage = (reported: TokenUsage) => (tokens = reported);
-      for await (const chunk of provider.summarize(prompt, settings.models[settings.provider], signal, onUsage)) {
+      this.notes.delete(tabId);
+      const model = settings.models[settings.provider];
+      const stream = provider.summarizeLong
+        ? provider.summarizeLong(
+            { kind: 'summary', article, prompt: promptFor, language: settings.language, onNotes: (notes) => isCurrent() && this.notes.set(tabId, notes) },
+            model,
+            signal,
+            onUsage,
+          )
+        : provider.summarize(promptFor(article), model, signal, onUsage);
+      for await (const chunk of stream) {
         if (!isCurrent()) return;
         text += chunk;
         set({ status: 'running', title, text, truncated, ...tag });
@@ -321,12 +334,17 @@ export class Summarizer {
       const availability = await provider.checkAvailability({ language: settings.language });
       if (!availability.ok) return update({ question, answer, status: 'error', code: availability.code });
       const history = earlier.filter((item) => item.status === 'done');
-      const prompt = buildQuestionPrompt(article, state.text, history, question, settings.language, kind === 'selection' ? 'selection' : 'article');
+      const promptFor = (a: Article) => buildQuestionPrompt(a, state.text, history, question, settings.language, kind === 'selection' ? 'selection' : 'article');
       const now = this.deps.now ?? Date.now;
       const startedAt = now();
       let tokens: TokenUsage | null = null;
       const onUsage = (reported: TokenUsage) => (tokens = reported);
-      for await (const chunk of provider.summarize(prompt, settings.models[settings.provider], controller.signal, onUsage)) {
+      const model = settings.models[settings.provider];
+      const notes = this.notes.get(tabId);
+      const stream = provider.summarizeLong
+        ? provider.summarizeLong({ kind: 'question', article, prompt: promptFor, language: settings.language, ...(notes ? { notes } : {}) }, model, controller.signal, onUsage)
+        : provider.summarize(promptFor(article), model, controller.signal, onUsage);
+      for await (const chunk of stream) {
         if (!isCurrent()) return;
         answer += chunk;
         update({ question, answer, status: 'running' });

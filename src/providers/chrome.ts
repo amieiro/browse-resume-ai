@@ -1,6 +1,8 @@
 import { chromeLanguage } from '@/lib/chrome-language';
 import { loadStoredSettings } from '@/lib/settings';
-import { SummaryError, type Availability, type Provider } from './types';
+import { buildNotesPrompt, splitParts, type Article } from '@/lib/prompt';
+import type { LanguageCode } from '@/lib/languages';
+import { SummaryError, type Availability, type LongJob, type Provider } from './types';
 
 /** The part of Chrome's Prompt API (the LanguageModel global) the extension uses. */
 export interface SessionLike {
@@ -88,7 +90,8 @@ export async function* streamPrompt(session: SessionLike, text: string, signal: 
     }
   } catch (error) {
     if (signal.aborted) return;
-    if (error instanceof SummaryError) throw error;
+    // Kept as it is: summarizeLong goes through the parts when the prompt was too long.
+    if (error instanceof SummaryError || isQuotaError(error)) throw error;
     throw new SummaryError('provider_failed', error instanceof Error ? error.message : String(error));
   }
 }
@@ -125,7 +128,120 @@ export function createChromeProvider(deps: ChromeDeps = {}): Provider {
         session.destroy();
       }
     },
+    summarizeLong: (job, _model, signal) => summarizeLong(job, signal),
   };
+
+  /** One prompt in a fresh session (a session keeps the earlier prompts in its context). */
+  async function* once(language: string, text: string, signal: AbortSignal): AsyncGenerator<string> {
+    if (signal.aborted) return;
+    const session = await openSession(language);
+    try {
+      yield* streamPrompt(session, text, signal);
+    } finally {
+      session.destroy();
+    }
+  }
+
+  async function collect(language: string, text: string, signal: AbortSignal): Promise<string> {
+    let out = '';
+    for await (const piece of once(language, text, signal)) out += piece;
+    return out;
+  }
+
+  /**
+   * A page that fits goes as one prompt. A longer one is cut into parts; each part becomes notes,
+   * and the summary is made from the notes (a second round of notes if they are still too long,
+   * then a cut). A question that does not fit is answered from the notes, or from a cut page.
+   */
+  async function* summarizeLong(job: LongJob, signal: AbortSignal): AsyncGenerator<string> {
+    if (signal.aborted) return;
+    const language = job.language;
+    const measuring = await openSession(language);
+    let budget: Awaited<ReturnType<typeof budgetOf>>;
+    try {
+      budget = await budgetOf(measuring);
+    } finally {
+      measuring.destroy();
+    }
+    if (signal.aborted) return;
+
+    const cut = async (article: Article): Promise<Article> => {
+      let current = article;
+      for (let i = 0; i < 4 && !(await budget.fits(job.prompt(current))); i++) {
+        const used = await budget.measure(job.prompt(current));
+        const keep = Math.floor(current.text.length * (budget.limit / used) * 0.9);
+        current = { ...current, text: current.text.slice(0, Math.max(0, keep)), truncated: true };
+      }
+      return current;
+    };
+
+    const notesOf = async (text: string): Promise<string[] | null> => {
+      const overhead = await budget.measure(buildNotesPrompt('', 1, 1, language as LanguageCode));
+      const perChar = text.length / Math.max(1, await budget.measure(text));
+      const maxChars = Math.max(200, Math.floor((budget.limit - overhead) * perChar * 0.9));
+      const parts = splitParts(text, maxChars);
+      const notes: string[] = [];
+      for (const [i, part] of parts.entries()) {
+        if (signal.aborted) return null;
+        notes.push((await collect(language, buildNotesPrompt(part, i + 1, parts.length, language as LanguageCode), signal)).trim());
+      }
+      return signal.aborted ? null : notes;
+    };
+
+    if (job.kind === 'question') {
+      const base = job.notes?.length ? { ...job.article, text: job.notes.join('\n\n') } : job.article;
+      yield* once(language, job.prompt(await cut(base)), signal);
+      return;
+    }
+
+    const full = job.prompt(job.article);
+    if (await budget.fits(full)) {
+      let started = false;
+      try {
+        for await (const piece of once(language, full, signal)) {
+          started = true;
+          yield piece;
+        }
+        return;
+      } catch (error) {
+        // Chrome counted more than measured: go through the parts, unless text was already shown.
+        if (started || !isQuotaError(error)) throw error;
+      }
+    }
+
+    let notes = await notesOf(job.article.text);
+    if (!notes) return;
+    let article: Article = { ...job.article, text: notes.join('\n\n') };
+    if (!(await budget.fits(job.prompt(article)))) {
+      const again = await notesOf(article.text);
+      if (!again) return;
+      notes = again;
+      article = { ...job.article, text: notes.join('\n\n') };
+    }
+    job.onNotes?.(notes);
+    yield* once(language, job.prompt(await cut(article)), signal);
+  }
 }
 
 export const chromeProvider = createChromeProvider();
+
+/** Of the context, what the prompt may take; the rest is left for the answer. */
+const PROMPT_SHARE = 0.75;
+/** When a session does not say its size. */
+const DEFAULT_QUOTA = 6000;
+
+function isQuotaError(error: unknown): boolean {
+  return (error as { name?: string })?.name === 'QuotaExceededError';
+}
+
+/** Measures prompts against one session's context. */
+async function budgetOf(session: SessionLike) {
+  const quota = session.inputQuota ?? session.contextWindow ?? DEFAULT_QUOTA;
+  const limit = Math.floor(quota * PROMPT_SHARE);
+  const measure = async (text: string) => {
+    const fn = session.measureInputUsage ?? session.measureContextUsage;
+    return fn ? await fn.call(session, text) : Math.ceil(text.length / 4);
+  };
+  return { limit, measure, fits: async (text: string) => (await measure(text)) <= limit };
+}
+

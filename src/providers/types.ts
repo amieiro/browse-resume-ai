@@ -1,4 +1,5 @@
 import type { ProviderId } from '@/lib/settings';
+import type { Article } from '@/lib/prompt';
 
 export type SummaryErrorCode =
   | 'page_unreadable'
@@ -50,6 +51,23 @@ export interface TokenUsage {
 
 export type Availability = { ok: true } | { ok: false; code: SummaryErrorCode };
 
+/**
+ * A summary or an answer with the article it is made from, for providers with a small context
+ * (Chrome's built-in model), which may need to summarize the article in parts first.
+ */
+export interface LongJob {
+  kind: 'summary' | 'question';
+  article: Article;
+  /** The prompt for an article: the same one the other providers get for the original article. */
+  prompt(article: Article): string;
+  /** The summary language. */
+  language: string;
+  /** Notes of the article's parts from its summary, for questions. */
+  notes?: string[];
+  /** Gets the notes of the parts when a summary was made in parts. */
+  onNotes?(notes: string[]): void;
+}
+
 export interface Provider {
   id: ProviderId;
   label: string;
@@ -60,4 +78,6 @@ export interface Provider {
    * used, before the end, when the provider reports them.
    */
   summarize(prompt: string, model: string, signal: AbortSignal, onUsage?: (usage: TokenUsage) => void): AsyncIterable<string>;
+  /** When present, used instead of summarize, with the article (see LongJob). */
+  summarizeLong?(job: LongJob, model: string, signal: AbortSignal, onUsage?: (usage: TokenUsage) => void): AsyncIterable<string>;
 }

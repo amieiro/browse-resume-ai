@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { defaultSettings, type Settings } from '@/lib/settings';
 import { Summarizer, type SummarizerDeps, type SummaryState } from '@/lib/summarizer';
-import { SummaryError, type Availability, type Provider } from '@/providers/types';
+import { SummaryError, type Availability, type LongJob, type Provider } from '@/providers/types';
 import type { Article } from '@/lib/prompt';
 
 const article: Article = { title: 'Title', text: 'text', url: 'https://e.com/a', truncated: false };
@@ -186,6 +186,32 @@ describe('Summarizer', () => {
     await t.s.start(1, { force: false });
     expect(context).toEqual({ language: 'es-ES' });
     expect(t.s.getState(1)).toMatchObject({ status: 'done', usage: { local: true } });
+  });
+
+  it('hands the article to a provider that summarizes long pages, and its notes to questions', async () => {
+    const jobs: LongJob[] = [];
+    const p: Provider = {
+      id: 'chrome',
+      label: 'Chrome',
+      checkAvailability: async () => ({ ok: true }),
+      async *summarize() {
+        throw new Error('not used');
+      },
+      async *summarizeLong(job) {
+        jobs.push(job);
+        job.onNotes?.(['- a note']);
+        yield job.kind === 'summary' ? 'The summary' : 'The answer';
+      },
+    };
+    const t = setup(p, {}, { provider: 'chrome', language: 'es-ES' });
+    await t.s.start(1, { force: false });
+    expect(t.s.getState(1)).toMatchObject({ status: 'done', text: 'The summary' });
+    expect(jobs[0]).toMatchObject({ kind: 'summary', article, language: 'es-ES' });
+    expect(jobs[0]!.prompt(article)).toContain(article.text);
+    expect(jobs[0]!.prompt({ ...article, text: 'NOTES' })).toContain('NOTES');
+    await t.s.ask(1, 'Why?');
+    expect(jobs[1]).toMatchObject({ kind: 'question', notes: ['- a note'], language: 'es-ES' });
+    expect(jobs[1]!.prompt(article)).toContain('Why?');
   });
 
   it('keeps the cost Claude Code reports, and marks Ollama as local', async () => {

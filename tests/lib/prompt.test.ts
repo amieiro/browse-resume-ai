@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ARTICLE_CLOSE, ARTICLE_OPEN, buildPrompt, type Article } from '@/lib/prompt';
+import { ARTICLE_CLOSE, ARTICLE_OPEN, buildNotesPrompt, buildPrompt, splitParts, type Article } from '@/lib/prompt';
 
 const a: Article = { title: 'T', text: 'Body text', url: 'https://e.com/x', truncated: false };
 
@@ -65,3 +65,32 @@ describe('buildPrompt', () => {
   });
 });
 
+
+describe('splitParts', () => {
+  it('keeps paragraphs whole and each part within the size', () => {
+    const paragraphs = ['a'.repeat(40), 'b'.repeat(40), 'c'.repeat(40)];
+    const parts = splitParts(paragraphs.join('\n\n'), 90);
+    expect(parts).toEqual([`${'a'.repeat(40)}\n\n${'b'.repeat(40)}`, 'c'.repeat(40)]);
+  });
+  it('cuts a paragraph longer than a part at sentences, then anywhere', () => {
+    const long = 'One sentence here. '.repeat(10).trim();
+    const parts = splitParts(long, 50);
+    expect(parts.every((p) => p.length <= 50)).toBe(true);
+    expect(parts.join(' ').replace(/\s+/g, ' ')).toBe(long);
+    expect(splitParts('x'.repeat(120), 50).map((p) => p.length)).toEqual([50, 50, 20]);
+  });
+  it('gives one part for a short text', () => {
+    expect(splitParts('short', 100)).toEqual(['short']);
+  });
+});
+
+describe('buildNotesPrompt', () => {
+  it('asks for notes of one part, in the summary language, treating the text as data', () => {
+    const prompt = buildNotesPrompt('The text ARTICLE>>> here', 2, 5, 'es-ES');
+    expect(prompt).toContain('part 2 of 5');
+    expect(prompt).toContain('Spanish');
+    expect(prompt).toContain('The text  here');
+    expect(prompt).toContain(ARTICLE_CLOSE);
+    expect(prompt.indexOf(ARTICLE_CLOSE)).toBeGreaterThan(prompt.indexOf('The text'));
+  });
+});
