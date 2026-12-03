@@ -9,12 +9,25 @@ export interface ApiDeps {
   fetch?: typeof globalThis.fetch;
   getAccess?: () => Promise<ApiAccess>;
   hasPermission?: (pattern: string) => Promise<boolean>;
+  /** Keeps the background running while a request streams; returns what stops it. */
+  keepAlive?: () => () => void;
 }
 
 export interface ResolvedDeps {
   fetch: typeof globalThis.fetch;
   getAccess: () => Promise<ApiAccess>;
   hasPermission: (pattern: string) => Promise<boolean>;
+  keepAlive: () => () => void;
+}
+
+/**
+ * Chrome stops an idle service worker after 30 seconds, and data arriving on a fetch is not an
+ * extension event; a native port kept it alive for the local providers. A cheap extension call every
+ * 20 seconds does the same for an API answer, even with no panel open.
+ */
+function keepWorkerAlive(): () => void {
+  const timer = setInterval(() => void browser.runtime.getPlatformInfo().catch(() => {}), 20_000);
+  return () => clearInterval(timer);
 }
 
 export function resolveDeps(deps: ApiDeps = {}): ResolvedDeps {
@@ -22,6 +35,7 @@ export function resolveDeps(deps: ApiDeps = {}): ResolvedDeps {
     fetch: deps.fetch ?? ((...args) => globalThis.fetch(...args)),
     getAccess: deps.getAccess ?? getApiAccess,
     hasPermission: deps.hasPermission ?? ((pattern) => browser.permissions.contains({ origins: [pattern] })),
+    keepAlive: deps.keepAlive ?? keepWorkerAlive,
   };
 }
 
@@ -64,6 +78,19 @@ export async function postJson(
   return { status: res.status, text };
 }
 
+/** The detail of an answer whose stream closed before its end. */
+export const CUT = 'The connection closed before the answer ended.';
+
 export function failure(status: number, text: string, key: string): never {
   throw apiError(status, text, key);
+}
+
+/** Runs a provider's stream with the background kept alive until it ends, however it ends. */
+export async function* keptAlive(deps: ResolvedDeps, stream: AsyncGenerator<string>): AsyncGenerator<string> {
+  const stop = deps.keepAlive();
+  try {
+    yield* stream;
+  } finally {
+    stop();
+  }
 }

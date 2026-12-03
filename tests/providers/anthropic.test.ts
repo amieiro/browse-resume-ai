@@ -59,6 +59,37 @@ describe('Anthropic provider', () => {
     await expect(run).rejects.toMatchObject({ code: 'provider_failed', message: 'Overloaded' });
   });
 
+  it('fails when the stream ends before message_stop, keeping nothing as finished', async () => {
+    const fetch = fakeFetch(streamResponse(STREAM.slice(0, 3)));
+    const seen: string[] = [];
+    const run = (async () => {
+      for await (const chunk of createAnthropicProvider(deps(fetch)).summarize('p', 'm', new AbortController().signal)) seen.push(chunk);
+    })();
+    await expect(run).rejects.toMatchObject({ code: 'provider_failed' });
+    expect(seen).toEqual(['Hello', ' world']);
+  });
+
+  it('keeps the background alive while it streams, and lets it go after', async () => {
+    const stop = vi.fn();
+    const keepAlive = vi.fn(() => stop);
+    const fetch = fakeFetch(streamResponse(STREAM));
+    const provider = createAnthropicProvider({ ...deps(fetch), keepAlive });
+    const seen: string[] = [];
+    for await (const chunk of provider.summarize('p', 'm', new AbortController().signal)) {
+      seen.push(chunk);
+      expect(keepAlive).toHaveBeenCalledTimes(1);
+      expect(stop).not.toHaveBeenCalled();
+    }
+    expect(stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets the background go after a failure too', async () => {
+    const stop = vi.fn();
+    const provider = createAnthropicProvider({ ...deps(fakeFetch(new Response('{}', { status: 401 }))), keepAlive: () => stop });
+    await expect(drain(provider.summarize('p', 'm', new AbortController().signal))).rejects.toMatchObject({ code: 'api_key_invalid' });
+    expect(stop).toHaveBeenCalledTimes(1);
+  });
+
   it('maps a rejected key', async () => {
     const fetch = fakeFetch(new Response('{"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"}}', { status: 401 }));
     const run = drain(createAnthropicProvider(deps(fetch)).summarize('p', 'm', new AbortController().signal));

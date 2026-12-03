@@ -36,6 +36,15 @@ describe('OpenAI provider', () => {
     });
   });
 
+  it('keeps the background alive while it streams', async () => {
+    const stop = vi.fn();
+    const keepAlive = vi.fn(() => stop);
+    const fetch = fakeFetch(streamResponse(STREAM));
+    await drain(createOpenAiProvider('openai', { ...deps(fetch), keepAlive }).summarize('p', 'gpt-x', new AbortController().signal));
+    expect(keepAlive).toHaveBeenCalledTimes(1);
+    expect(stop).toHaveBeenCalledTimes(1);
+  });
+
   it('retries once without stream_options when the server refuses it', async () => {
     const fetch = fakeFetch(
       new Response('{"error":{"message":"Unrecognized request argument supplied: stream_options"}}', { status: 400 }),
@@ -48,11 +57,16 @@ describe('OpenAI provider', () => {
     expect(JSON.parse(fetch.mock.calls[1]![1]!.body as string)).not.toHaveProperty('stream_options');
   });
 
-  it('works when the server never sends usage nor [DONE]', async () => {
-    const fetch = fakeFetch(streamResponse([chunk('A'), chunk('B')]));
+  it('works when the server never sends usage nor [DONE], but says it finished', async () => {
+    const fetch = fakeFetch(streamResponse([chunk('A'), chunk('B'), sse({ choices: [{ delta: {}, finish_reason: 'stop' }] })]));
     const onUsage = vi.fn();
     expect(await drain(createOpenAiProvider('openai', deps(fetch)).summarize('p', 'gpt-x', new AbortController().signal, onUsage))).toEqual(['A', 'B']);
     expect(onUsage).not.toHaveBeenCalled();
+  });
+
+  it('fails when the stream ends with neither [DONE] nor a finish reason', async () => {
+    const fetch = fakeFetch(streamResponse([chunk('A'), chunk('B')]));
+    await expect(drain(createOpenAiProvider('openai', deps(fetch)).summarize('p', 'gpt-x', new AbortController().signal))).rejects.toMatchObject({ code: 'provider_failed' });
   });
 
   it('fails with an error sent inside the stream', async () => {
