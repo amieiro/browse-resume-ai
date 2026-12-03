@@ -32,7 +32,7 @@ export function createOpenAiProvider(id: 'openai' | 'compatible', options?: ApiD
     };
     let res = await postJson(deps, `${ready.baseUrl}/chat/completions`, headers, body, signal);
     // Some compatible servers refuse stream_options: ask again without it (no token counts then).
-    if (res && !(res instanceof Response) && res.status === 400 && res.text.includes('stream_options')) {
+    if (res && !(res instanceof Response) && (res.status === 400 || res.status === 422) && res.text.includes('stream_options')) {
       const { stream_options: _, ...plain } = body;
       res = await postJson(deps, `${ready.baseUrl}/chat/completions`, headers, plain, signal);
     }

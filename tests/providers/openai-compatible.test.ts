@@ -57,6 +57,14 @@ describe('OpenAI provider', () => {
     expect(JSON.parse(fetch.mock.calls[1]![1]!.body as string)).not.toHaveProperty('stream_options');
   });
 
+  it('also retries without stream_options when the server answers 422', async () => {
+    const fetch = fakeFetch(
+      new Response('{"detail":[{"loc":["body","stream_options"],"msg":"extra fields not permitted"}]}', { status: 422 }),
+      streamResponse([chunk('Hi'), 'data: [DONE]\n\n']),
+    );
+    expect(await drain(createOpenAiProvider('openai', deps(fetch)).summarize('p', 'gpt-x', new AbortController().signal))).toEqual(['Hi']);
+  });
+
   it('works when the server never sends usage nor [DONE], but says it finished', async () => {
     const fetch = fakeFetch(streamResponse([chunk('A'), chunk('B'), sse({ choices: [{ delta: {}, finish_reason: 'stop' }] })]));
     const onUsage = vi.fn();

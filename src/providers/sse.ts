@@ -16,11 +16,16 @@ export async function* readSse(body: ReadableStream<Uint8Array>, signal: AbortSi
   let data: string[] = [];
   const onAbort = () => void reader.cancel().catch(() => {});
   signal.addEventListener('abort', onAbort, { once: true });
+  if (signal.aborted) onAbort();
 
   function* lines(text: string, final: boolean): Generator<SseEvent> {
     buffer += text;
+    // A CRLF cut between chunks: keep the \r until the next chunk says whether \n follows.
+    const held = !final && buffer.endsWith('\r');
+    if (held) buffer = buffer.slice(0, -1);
     const parts = buffer.split(/\r\n|\r|\n/);
     buffer = final ? '' : parts.pop()!;
+    if (held) buffer += '\r';
     if (final && parts[parts.length - 1] !== '') parts.push('');
     for (const line of parts) {
       if (line === '') {

@@ -28,6 +28,10 @@ describe('apiError', () => {
     expect(error.message).toContain('…');
   });
 
+  it('leaves the message alone for a key too short to be secret (local servers)', () => {
+    expect(apiError(500, '{"error":{"message":"model x not loaded"}}', 'x').message).toBe('model x not loaded');
+  });
+
   it('shortens a long body that is not JSON', () => {
     expect(apiError(502, '<html>' + 'x'.repeat(1000), KEY).message.length).toBeLessThanOrEqual(300);
   });

@@ -30,6 +30,20 @@ describe('readSse', () => {
     expect(events).toEqual([{ data: 'one\ntwo' }]);
   });
 
+  it('reads a CRLF cut between its two characters as one line end', async () => {
+    const events = await collect(stream(['event: a\r', '\ndata: one\r', '\ndata: two\r\n\r\n']));
+    expect(events).toEqual([{ event: 'a', data: 'one\ntwo' }]);
+  });
+
+  it('cancels the body when the signal aborted before reading started', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    let cancelled = false;
+    const body = new ReadableStream<Uint8Array>({ pull() {}, cancel: () => void (cancelled = true) });
+    expect(await collect(body, controller.signal)).toEqual([]);
+    expect(cancelled).toBe(true);
+  });
+
   it('gives a last event that has no blank line after it', async () => {
     expect(await collect(stream(['data: end']))).toEqual([{ data: 'end' }]);
   });

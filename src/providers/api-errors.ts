@@ -21,7 +21,8 @@ function messageOf(body: string): string {
  */
 export function apiError(status: number, body: string, key: string): SummaryError {
   let detail = messageOf(body);
-  if (key) detail = detail.split(key).join('…');
+  // A key too short to be a secret ("x" for a local server) would mangle every message.
+  if (key.length >= 8) detail = detail.split(key).join('…');
   if (detail.length > MAX_DETAIL) detail = `${detail.slice(0, MAX_DETAIL - 1)}…`;
   const lower = body.toLowerCase();
   const message = detail || undefined;
