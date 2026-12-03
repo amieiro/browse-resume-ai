@@ -83,5 +83,8 @@
   "options_styles_help": "Un stile o l'azonze un'instruçion a-o riassunto, pe exempio: Riassumilo comme un fî de træ post curti.",
   "options_style_name": "Nomme",
   "options_style_instruction": "Instruçion pe-o riassunto",
-  "options_style_add": "Azonzi un stile"
+  "options_style_add": "Azonzi un stile",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

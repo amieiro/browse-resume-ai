@@ -83,5 +83,8 @@
   "options_styles_help": "ਸ਼ੈਲੀ ਸਾਰ ਵਿੱਚ ਇੱਕ ਹਦਾਇਤ ਜੋੜਦੀ ਹੈ, ਜਿਵੇਂ: ਇਸ ਦਾ ਸਾਰ ਤਿੰਨ ਛੋਟੀਆਂ ਪੋਸਟਾਂ ਦੇ ਥ੍ਰੈਡ ਵਜੋਂ ਬਣਾਓ।",
   "options_style_name": "ਨਾਮ",
   "options_style_instruction": "ਸਾਰ ਲਈ ਹਦਾਇਤ",
-  "options_style_add": "ਸ਼ੈਲੀ ਜੋੜੋ"
+  "options_style_add": "ਸ਼ੈਲੀ ਜੋੜੋ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

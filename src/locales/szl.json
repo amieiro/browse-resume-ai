@@ -83,5 +83,8 @@
   "options_styles_help": "Styl dodowo do podsumowanio instrukcyjo, na przikłod: Podsumuj to jako wōntek z trzech krōtkich postōw.",
   "options_style_name": "Miano",
   "options_style_instruction": "Instrukcyjo do podsumowanio",
-  "options_style_add": "Dodej styl"
+  "options_style_add": "Dodej styl",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

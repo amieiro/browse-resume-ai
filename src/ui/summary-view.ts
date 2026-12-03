@@ -4,7 +4,8 @@ import { browserExport, type ExportActions } from '@/lib/export';
 import { renderMarkdown } from '@/lib/markdown';
 import { styleOptions } from '@/lib/styles';
 import { formatUsage } from '@/lib/usage';
-import type { ProviderId, Settings, SummaryLength } from '@/lib/settings';
+import { PROVIDER_IDS, type ProviderId, type Settings, type SummaryLength } from '@/lib/settings';
+import { providerLabel } from '@/providers/labels';
 import { MAX_QUESTION_CHARS, type QaItem, type SummaryState } from '@/lib/summarizer';
 import { exportMenu } from './export-menu';
 
@@ -23,7 +24,6 @@ export interface SummaryViewHandlers {
   exportActions?: ExportActions;
 }
 
-const PROVIDER_LABELS: Record<ProviderId, string> = { claude: 'Claude', codex: 'Codex', ollama: 'Ollama' };
 const LENGTHS: SummaryLength[] = ['short', 'medium', 'long'];
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...children: Node[]): HTMLElementTagNameMap[K] {
@@ -113,7 +113,7 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
   );
 
   function renderSelectors() {
-    fillSelect(provider, (Object.keys(PROVIDER_LABELS) as ProviderId[]).map((id) => ({ value: id, label: PROVIDER_LABELS[id] })), settings.provider);
+    fillSelect(provider, PROVIDER_IDS.map((id) => ({ value: id, label: providerLabel(id) })), settings.provider);
     const list = settings.modelLists[settings.provider];
     const labels = settings.modelLabels?.[settings.provider] ?? {};
     fillSelect(model, list.map((m) => ({ value: m, label: labels[m] ?? m })), settings.models[settings.provider]);

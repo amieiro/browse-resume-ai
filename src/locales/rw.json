@@ -83,5 +83,8 @@
   "options_styles_help": "Uburyo bwongera amabwiriza ku ncamake, urugero: Kora incamake yabyo nk'urukurikirane rw'ubutumwa butatu bugufi.",
   "options_style_name": "Izina",
   "options_style_instruction": "Amabwiriza y'incamake",
-  "options_style_add": "Ongeraho uburyo"
+  "options_style_add": "Ongeraho uburyo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

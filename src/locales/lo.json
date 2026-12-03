@@ -83,5 +83,8 @@
   "options_styles_help": "ຮູບແບບຈະເພີ່ມຄຳສັ່ງໃຫ້ບົດສະຫຼຸບ, ຕົວຢ່າງ: ສະຫຼຸບເປັນກະທູ້ຂອງໂພສສັ້ນສາມໂພສ.",
   "options_style_name": "ຊື່",
   "options_style_instruction": "ຄຳສັ່ງສຳລັບບົດສະຫຼຸບ",
-  "options_style_add": "ເພີ່ມຮູບແບບ"
+  "options_style_add": "ເພີ່ມຮູບແບບ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

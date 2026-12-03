@@ -83,5 +83,8 @@
   "options_styles_help": "Un stilu aghjunghje un'istruzzione à u riassuntu, per esempiu: Riassumitelu cum'è un filu di trè publicazioni corte.",
   "options_style_name": "Nome",
   "options_style_instruction": "Istruzzione per u riassuntu",
-  "options_style_add": "Aghjunghje un stilu"
+  "options_style_add": "Aghjunghje un stilu",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

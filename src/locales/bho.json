@@ -83,5 +83,8 @@
   "options_styles_help": "शैली सारांश में एगो निर्देश जोड़ेला, जइसे: एकरा के तीन गो छोट पोस्ट के थ्रेड के रूप में सारांश बनाईं।",
   "options_style_name": "नाम",
   "options_style_instruction": "सारांश खातिर निर्देश",
-  "options_style_add": "एगो शैली जोड़ीं"
+  "options_style_add": "एगो शैली जोड़ीं",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

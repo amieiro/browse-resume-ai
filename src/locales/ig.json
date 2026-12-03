@@ -83,5 +83,8 @@
   "options_styles_help": "Ụdị na-agbakwunye ntụziaka na nchịkọta, dịka ọmụmaatụ: Chịkọta ya dị ka usoro ozi mkpụmkpụ atọ.",
   "options_style_name": "Aha",
   "options_style_instruction": "Ntụziaka maka nchịkọta",
-  "options_style_add": "Tinye ụdị"
+  "options_style_add": "Tinye ụdị",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

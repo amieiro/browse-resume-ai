@@ -83,5 +83,8 @@
   "options_styles_help": "រចនាប័ទ្មបន្ថែមការណែនាំមួយទៅក្នុងសេចក្ដីសង្ខេប ឧទាហរណ៍៖ សង្ខេបវាជាខ្សែប្រកាសខ្លីៗចំនួនបី។",
   "options_style_name": "ឈ្មោះ",
   "options_style_instruction": "ការណែនាំសម្រាប់សេចក្ដីសង្ខេប",
-  "options_style_add": "បន្ថែមរចនាប័ទ្ម"
+  "options_style_add": "បន្ថែមរចនាប័ទ្ម",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

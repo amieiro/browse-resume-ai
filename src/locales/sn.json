@@ -83,5 +83,8 @@
   "options_styles_help": "Chimiro chinowedzera murayiro kuchidimbu, semuenzaniso: Chipfupise sezvinyorwa zvipfupi zvitatu zvakateedzana.",
   "options_style_name": "Zita",
   "options_style_instruction": "Murayiro wechidimbu",
-  "options_style_add": "Wedzera chimiro"
+  "options_style_add": "Wedzera chimiro",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

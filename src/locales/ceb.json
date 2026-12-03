@@ -83,5 +83,8 @@
   "options_styles_help": "Ang estilo magdugang og instruksiyon sa summary, pananglitan: I-summarize kini isip thread sa tulo ka mubo nga post.",
   "options_style_name": "Ngalan",
   "options_style_instruction": "Instruksiyon para sa summary",
-  "options_style_add": "Pagdugang og estilo"
+  "options_style_add": "Pagdugang og estilo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Aɣanib yerna tanaḍt i ugzul, amedya: Ssegzel-it am usaru n kraḍ n tsuffaɣ timeẓẓyanin.",
   "options_style_name": "Isem",
   "options_style_instruction": "Tanaḍt i ugzul",
-  "options_style_add": "Rnu aɣanib"
+  "options_style_add": "Rnu aɣanib",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "En stil lägger till en instruktion i sammanfattningen, till exempel: Sammanfatta det som en tråd med tre korta inlägg.",
   "options_style_name": "Namn",
   "options_style_instruction": "Instruktion för sammanfattningen",
-  "options_style_add": "Lägg till en stil"
+  "options_style_add": "Lägg till en stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

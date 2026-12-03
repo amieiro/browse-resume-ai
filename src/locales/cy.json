@@ -83,5 +83,8 @@
   "options_styles_help": "Mae arddull yn ychwanegu cyfarwyddyd at y crynodeb, er enghraifft: Crynhowch ef fel edefyn o dair neges fer.",
   "options_style_name": "Enw",
   "options_style_instruction": "Cyfarwyddyd ar gyfer y crynodeb",
-  "options_style_add": "Ychwanegu arddull"
+  "options_style_add": "Ychwanegu arddull",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

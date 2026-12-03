@@ -83,5 +83,8 @@
   "options_styles_help": "शैलीले सारांशमा एउटा निर्देशन थप्छ, उदाहरणका लागि: यसलाई तीनवटा छोटा पोस्टको थ्रेडका रूपमा सारांश बनाउनुहोस्।",
   "options_style_name": "नाम",
   "options_style_instruction": "सारांशका लागि निर्देशन",
-  "options_style_add": "शैली थप्नुहोस्"
+  "options_style_add": "शैली थप्नुहोस्",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

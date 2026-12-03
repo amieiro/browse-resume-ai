@@ -83,5 +83,8 @@
   "options_styles_help": "Salo yana ƙara umarni ga taƙaitawa, misali: Taƙaita shi a matsayin zaren gajerun saƙonni uku.",
   "options_style_name": "Suna",
   "options_style_instruction": "Umarni don taƙaitawa",
-  "options_style_add": "Ƙara salo"
+  "options_style_add": "Ƙara salo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Tyyli lisää tiivistelmään ohjeen, esimerkiksi: Tiivistä se kolmen lyhyen julkaisun ketjuksi.",
   "options_style_name": "Nimi",
   "options_style_instruction": "Ohje tiivistelmää varten",
-  "options_style_add": "Lisää tyyli"
+  "options_style_add": "Lisää tyyli",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

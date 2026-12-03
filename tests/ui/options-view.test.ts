@@ -36,7 +36,7 @@ beforeEach(() => {
   setMessages(new Proxy({}, { get: (_t, key) => `[${String(key)}]` }));
   root = document.createElement('div');
   onSave = vi.fn<(patch: Partial<Settings>) => void>();
-  availability = { claude: { ok: true }, codex: { ok: true }, ollama: { ok: true } };
+  availability = { claude: { ok: true }, codex: { ok: true }, ollama: { ok: true }, anthropic: { ok: true }, openai: { ok: true }, compatible: { ok: true } };
 });
 
 describe('version', () => {
@@ -131,11 +131,11 @@ describe('options view', () => {
   it('saves the selected model of a provider', async () => {
     await mount();
     change(field<HTMLSelectElement>('model-claude'), 'opus');
-    expect(onSave).toHaveBeenLastCalledWith({ models: { claude: 'opus', codex: 'gpt-6.2-sol', ollama: '' } });
+    expect(onSave).toHaveBeenLastCalledWith({ models: { claude: 'opus', codex: 'gpt-6.2-sol', ollama: '', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' } });
   });
 
   it('lists the detected models, then the ones added by hand', async () => {
-    const settings = { ...defaultSettings('en'), extraModels: { claude: ['claude-x'], codex: [], ollama: [] } };
+    const settings = { ...defaultSettings('en'), extraModels: { claude: ['claude-x'], codex: [], ollama: [], anthropic: [], openai: [], compatible: [] } };
     await mount(settings, { base: { claude: ['sonnet', 'claude-opus-5-5'] } });
     expect([...field<HTMLSelectElement>('model-claude').options].map((o) => o.value)).toEqual(['sonnet', 'claude-opus-5-5', 'claude-x']);
     expect(field<HTMLTextAreaElement>('extra-claude').value).toBe('claude-x');
@@ -144,21 +144,21 @@ describe('options view', () => {
   it('saves models added by hand and offers them', async () => {
     await mount(defaultSettings('en'), { base: { claude: ['sonnet', 'opus'] } });
     change(field<HTMLTextAreaElement>('extra-claude'), ' claude-x \n\nsonnet\nclaude-x');
-    expect(onSave).toHaveBeenLastCalledWith({ extraModels: { claude: ['claude-x', 'sonnet'], codex: [], ollama: [] } });
+    expect(onSave).toHaveBeenLastCalledWith({ extraModels: { claude: ['claude-x', 'sonnet'], codex: [], ollama: [], anthropic: [], openai: [], compatible: [] } });
     expect([...field<HTMLSelectElement>('model-claude').options].map((o) => o.value)).toEqual(['sonnet', 'opus', 'claude-x']);
   });
 
   it('moves the selection to the first model when the selected extra one is removed', async () => {
     const settings = {
       ...defaultSettings('en'),
-      models: { claude: 'claude-x', codex: 'gpt-6.2-sol', ollama: '' },
-      extraModels: { claude: ['claude-x'], codex: [], ollama: [] },
+      models: { claude: 'claude-x', codex: 'gpt-6.2-sol', ollama: '', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' },
+      extraModels: { claude: ['claude-x'], codex: [], ollama: [], anthropic: [], openai: [], compatible: [] },
     };
     await mount(settings, { base: { claude: ['sonnet', 'opus'] } });
     change(field<HTMLTextAreaElement>('extra-claude'), '');
     expect(onSave).toHaveBeenLastCalledWith({
-      extraModels: { claude: [], codex: [], ollama: [] },
-      models: { claude: 'sonnet', codex: 'gpt-6.2-sol', ollama: '' },
+      extraModels: { claude: [], codex: [], ollama: [], anthropic: [], openai: [], compatible: [] },
+      models: { claude: 'sonnet', codex: 'gpt-6.2-sol', ollama: '', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' },
     });
   });
 

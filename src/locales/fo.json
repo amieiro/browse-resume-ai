@@ -83,5 +83,8 @@
   "options_styles_help": "Ein stílur leggur eina vegleiðing afturat samandráttinum, til dømis: Ger samandrátt sum ein tráð við trimum stuttum postum.",
   "options_style_name": "Navn",
   "options_style_instruction": "Vegleiðing til samandráttin",
-  "options_style_add": "Legg ein stíl afturat"
+  "options_style_add": "Legg ein stíl afturat",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "শৈলী সারাংশে একটি নির্দেশনা যোগ করে, যেমন: এটিকে তিনটি ছোট পোস্টের একটি থ্রেড হিসেবে সারাংশ করুন।",
   "options_style_name": "নাম",
   "options_style_instruction": "সারাংশের জন্য নির্দেশনা",
-  "options_style_add": "একটি শৈলী যোগ করুন"
+  "options_style_add": "একটি শৈলী যোগ করুন",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

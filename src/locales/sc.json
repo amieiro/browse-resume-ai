@@ -83,5 +83,8 @@
   "options_styles_help": "Un'istile agiunghet un'istrutzione a su resumu, pro esempru: Resumilu comente unu filu de tres messàgios curtzos.",
   "options_style_name": "Nòmine",
   "options_style_instruction": "Istrutzione pro su resumu",
-  "options_style_add": "Agiunghe un'istile"
+  "options_style_add": "Agiunghe un'istile",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -6,6 +6,7 @@ import { renderMarkdown } from '@/lib/markdown';
 import { searchHistory } from '@/lib/history';
 import { formatUsage, usageByProvider } from '@/lib/usage';
 import { exportMenu } from './export-menu';
+import { providerLabel } from '@/providers/labels';
 
 export interface HistoryViewDeps {
   onDelete(id: string): void;
@@ -24,7 +25,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string,
   return node;
 }
 
-const PROVIDER_LABELS: Record<string, string> = { claude: 'Claude', codex: 'Codex', ollama: 'Ollama' };
+
 
 /** Only web and file addresses become links; anything else (javascript:, data:) stays text. */
 function safeUrl(url: string): string | null {
@@ -70,7 +71,7 @@ export function mountHistoryView(root: HTMLElement, initial: HistoryEntry[], dep
       { className: 'meta' },
       [
         dateFormat.format(entry.createdAt),
-        `${PROVIDER_LABELS[entry.provider] ?? entry.provider} · ${entry.model}`,
+        `${providerLabel(entry.provider)} · ${entry.model}`,
         t(`length_${entry.length}`),
         languageName(entry.language),
         ...(entry.style ? [entry.style.name ?? t(`style_${entry.style.id}`)] : []),
@@ -98,7 +99,7 @@ export function mountHistoryView(root: HTMLElement, initial: HistoryEntry[], dep
         setTimeout(() => (copy.textContent = t('ui_copy')), 1500);
       });
     });
-    const model = `${PROVIDER_LABELS[entry.provider] ?? entry.provider} · ${entry.model}`;
+    const model = `${providerLabel(entry.provider)} · ${entry.model}`;
     const exporter = exportMenu(
       () => ({ title: entry.title || entry.url, url: entry.url, text: entry.text, qa: entry.qa, createdAt: entry.createdAt, model }),
       deps.exportActions ?? browserExport,
@@ -123,7 +124,7 @@ export function mountHistoryView(root: HTMLElement, initial: HistoryEntry[], dep
         el(
           'p',
           {},
-          el('strong', { textContent: PROVIDER_LABELS[row.provider] ?? row.provider }),
+          el('strong', { textContent: providerLabel(row.provider) }),
           ` · ${[
             t('history_usage_count').replace('{count}', number.format(row.count)),
             ...(row.questions ? [t('history_usage_questions').replace('{count}', number.format(row.questions))] : []),

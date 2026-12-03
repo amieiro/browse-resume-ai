@@ -83,5 +83,8 @@
   "options_styles_help": "يضيف النمط تعليمة إلى الملخّص، مثلاً: لخّصه في سلسلة من ثلاث منشورات قصيرة.",
   "options_style_name": "الاسم",
   "options_style_instruction": "تعليمة للملخّص",
-  "options_style_add": "إضافة نمط"
+  "options_style_add": "إضافة نمط",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

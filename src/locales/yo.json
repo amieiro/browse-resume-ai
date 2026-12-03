@@ -83,5 +83,8 @@
   "options_styles_help": "Àṣà kan máa ń fi ìtọ́sọ́nà kún àkópọ̀, fún àpẹẹrẹ: Ṣe àkópọ̀ rẹ̀ bí ọ̀wọ́ àwọn àtẹ̀jáde kúkúrú mẹ́ta.",
   "options_style_name": "Orúkọ",
   "options_style_instruction": "Ìtọ́sọ́nà fún àkópọ̀",
-  "options_style_add": "Fi àṣà kún"
+  "options_style_add": "Fi àṣà kún",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

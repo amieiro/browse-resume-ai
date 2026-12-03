@@ -83,5 +83,8 @@
   "options_styles_help": "'n Stijl veug 'n instructie aan de saamevatting touw, bijveurbeeld: Vat 't saam es 'n thread vaan drie korte berichte.",
   "options_style_name": "Naam",
   "options_style_instruction": "Instructie veur de saamevatting",
-  "options_style_add": "Stijl touvoege"
+  "options_style_add": "Stijl touvoege",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

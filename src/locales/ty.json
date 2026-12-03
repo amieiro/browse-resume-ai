@@ -83,5 +83,8 @@
   "options_styles_help": "E tāpiri te huru i te hō'ē fa'auera'a i te tātarara'a poto, ei hi'ora'a: Fa'apoto mai te hō'ē tuatāpapa'a e toru poro'i poto.",
   "options_style_name": "I'oa",
   "options_style_instruction": "Fa'auera'a no te tātarara'a poto",
-  "options_style_add": "Tāpiri i te hō'ē huru"
+  "options_style_add": "Tāpiri i te hō'ē huru",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

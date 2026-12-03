@@ -83,5 +83,8 @@
   "options_styles_help": "Un estilo agrega una instrucción al resumen, por ejemplo: Resúmelo como un hilo de tres publicaciones cortas.",
   "options_style_name": "Nombre",
   "options_style_instruction": "Instrucción para el resumen",
-  "options_style_add": "Agregar un estilo"
+  "options_style_add": "Agregar un estilo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

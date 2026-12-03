@@ -83,5 +83,8 @@
   "options_styles_help": "Stil gysgaça mazmuna görkezme goşýar, mysal üçin: Ony üç sany gysga ýazgydan ybarat tapgyr görnüşinde gysgalt.",
   "options_style_name": "Ady",
   "options_style_instruction": "Gysgaça mazmun üçin görkezme",
-  "options_style_add": "Stil goş"
+  "options_style_add": "Stil goş",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

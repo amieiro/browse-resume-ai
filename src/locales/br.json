@@ -83,5 +83,8 @@
   "options_styles_help": "Ur stil a ouzhpenn ur c'hemenn d'an diverradenn, da skouer: Diverrit anezhañ e stumm un neudennad a dri fost berr.",
   "options_style_name": "Anv",
   "options_style_instruction": "Kemenn evit an diverradenn",
-  "options_style_add": "Ouzhpennañ ur stil"
+  "options_style_add": "Ouzhpennañ ur stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Style dey add instruction to di summary, for example: Summarize am like thread of three short posts.",
   "options_style_name": "Name",
   "options_style_instruction": "Instruction for di summary",
-  "options_style_add": "Add style"
+  "options_style_add": "Add style",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

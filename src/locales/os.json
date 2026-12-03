@@ -83,5 +83,8 @@
   "options_styles_help": "Стиль цыбыр ныхасмæ бафтауы амынд, зæгъæм: Ай цыбыр скæн æртæ цыбыр постæй арæзт рæнхъау.",
   "options_style_name": "Ном",
   "options_style_instruction": "Цыбыр ныхасæн амынд",
-  "options_style_add": "Стиль бафтау"
+  "options_style_add": "Стиль бафтау",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

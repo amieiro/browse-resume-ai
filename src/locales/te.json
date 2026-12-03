@@ -83,5 +83,8 @@
   "options_styles_help": "శైలి సారాంశానికి ఒక సూచనను జోడిస్తుంది, ఉదాహరణకు: దీన్ని మూడు చిన్న పోస్ట్‌ల థ్రెడ్‌గా సారాంశం చేయండి.",
   "options_style_name": "పేరు",
   "options_style_instruction": "సారాంశం కోసం సూచన",
-  "options_style_add": "శైలిని జోడించండి"
+  "options_style_add": "శైలిని జోడించండి",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

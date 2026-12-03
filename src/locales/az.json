@@ -83,5 +83,8 @@
   "options_styles_help": "Üslub xülasəyə təlimat əlavə edir, məsələn: Bunu üç qısa paylaşımdan ibarət mövzu kimi xülasə edin.",
   "options_style_name": "Ad",
   "options_style_instruction": "Xülasə üçün təlimat",
-  "options_style_add": "Üslub əlavə et"
+  "options_style_add": "Üslub əlavə et",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

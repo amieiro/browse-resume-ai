@@ -157,7 +157,7 @@ describe('Summarizer', () => {
     const claude = setup(reporting('claude', { inputTokens: 1, outputTokens: 1, costUsd: 0.02 }));
     await claude.s.start(1, { force: false });
     expect(claude.s.getState(1)).toMatchObject({ usage: { costUsd: 0.02 } });
-    const ollama = setup(reporting('ollama', { inputTokens: 1, outputTokens: 1 }), {}, { provider: 'ollama', models: { claude: 'sonnet', codex: 'gpt-6.2-sol', ollama: 'llama3.2' } });
+    const ollama = setup(reporting('ollama', { inputTokens: 1, outputTokens: 1 }), {}, { provider: 'ollama', models: { claude: 'sonnet', codex: 'gpt-6.2-sol', ollama: 'llama3.2', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' } });
     await ollama.s.start(2, { force: false });
     expect(ollama.s.getState(2)).toMatchObject({ usage: { local: true } });
     expect(ollama.s.getState(2)).not.toHaveProperty('usage.costUsd');

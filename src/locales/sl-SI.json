@@ -83,5 +83,8 @@
   "options_styles_help": "Slog povzetku doda navodilo, na primer: Povzemi kot nit treh kratkih objav.",
   "options_style_name": "Ime",
   "options_style_instruction": "Navodilo za povzetek",
-  "options_style_add": "Dodaj slog"
+  "options_style_add": "Dodaj slog",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "風格會為摘要加入一條指示，例如：將它摘要成由三則簡短貼文組成的串文。",
   "options_style_name": "名稱",
   "options_style_instruction": "摘要指示",
-  "options_style_add": "新增風格"
+  "options_style_add": "新增風格",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

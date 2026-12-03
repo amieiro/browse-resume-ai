@@ -83,5 +83,8 @@
   "options_styles_help": "En stil tilføjer en instruktion til opsummeringen, for eksempel: Opsummer det som en tråd med tre korte opslag.",
   "options_style_name": "Navn",
   "options_style_instruction": "Instruktion til opsummeringen",
-  "options_style_add": "Tilføj en stil"
+  "options_style_add": "Tilføj en stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

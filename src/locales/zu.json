@@ -83,5 +83,8 @@
   "options_styles_help": "Isitayela sengeza umyalelo esifinyezweni, isibonelo: Kufinyeze njengochungechunge lokuthunyelwe okufushane okuthathu.",
   "options_style_name": "Igama",
   "options_style_instruction": "Umyalelo wesifinyezo",
-  "options_style_add": "Engeza isitayela"
+  "options_style_add": "Engeza isitayela",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

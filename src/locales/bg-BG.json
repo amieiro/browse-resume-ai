@@ -83,5 +83,8 @@
   "options_styles_help": "Стилът добавя инструкция към резюмето, например: Резюмирайте го като нишка от три кратки публикации.",
   "options_style_name": "Име",
   "options_style_instruction": "Инструкция за резюмето",
-  "options_style_add": "Добавяне на стил"
+  "options_style_add": "Добавяне на стил",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

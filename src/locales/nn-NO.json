@@ -83,5 +83,8 @@
   "options_styles_help": "Ein stil legg til ein instruksjon i samandraget, til dømes: Samanfatt det som ein tråd med tre korte innlegg.",
   "options_style_name": "Namn",
   "options_style_instruction": "Instruksjon for samandraget",
-  "options_style_add": "Legg til ein stil"
+  "options_style_add": "Legg til ein stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

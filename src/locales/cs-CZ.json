@@ -83,5 +83,8 @@
   "options_styles_help": "Styl přidá do shrnutí pokyn, například: Shrňte to jako vlákno tří krátkých příspěvků.",
   "options_style_name": "Název",
   "options_style_instruction": "Pokyn pro shrnutí",
-  "options_style_add": "Přidat styl"
+  "options_style_add": "Přidat styl",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

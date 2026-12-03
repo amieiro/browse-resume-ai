@@ -83,5 +83,8 @@
   "options_styles_help": "Un estilo ta agrega un instruccion na e resumen, por ehempel: Resumi esaki como un hilo di tres post corto.",
   "options_style_name": "Nomber",
   "options_style_instruction": "Instruccion pa e resumen",
-  "options_style_add": "Agrega un estilo"
+  "options_style_add": "Agrega un estilo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

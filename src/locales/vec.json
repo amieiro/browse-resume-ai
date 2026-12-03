@@ -83,5 +83,8 @@
   "options_styles_help": "Un stile el zonta na istrusion al riasunto, par esenpio: Riasumilo come un filo de tre post curti.",
   "options_style_name": "Nome",
   "options_style_instruction": "Istrusion par el riasunto",
-  "options_style_add": "Zonta un stile"
+  "options_style_add": "Zonta un stile",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

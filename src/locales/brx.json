@@ -83,5 +83,8 @@
   "options_styles_help": "आदबआ फोदोबनायाव मोनसे निर्देश दाजाबो, जेरै: बेखौ मोनथाम गुसुं पोस्टनि मोनसे थ्रेड बादि फोदोब।",
   "options_style_name": "मुं",
   "options_style_instruction": "फोदोबनायनि थाखाय निर्देश",
-  "options_style_add": "मोनसे आदब दाजाब"
+  "options_style_add": "मोनसे आदब दाजाब",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

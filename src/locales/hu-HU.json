@@ -83,5 +83,8 @@
   "options_styles_help": "A stílus egy utasítást ad az összefoglalóhoz, például: Foglald össze három rövid bejegyzésből álló szálként.",
   "options_style_name": "Név",
   "options_style_instruction": "Utasítás az összefoglalóhoz",
-  "options_style_add": "Stílus hozzáadása"
+  "options_style_add": "Stílus hozzáadása",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

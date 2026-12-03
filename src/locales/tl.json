@@ -83,5 +83,8 @@
   "options_styles_help": "Nagdaragdag ang estilo ng tagubilin sa buod, halimbawa: Ibuod ito bilang thread ng tatlong maikling post.",
   "options_style_name": "Pangalan",
   "options_style_instruction": "Tagubilin para sa buod",
-  "options_style_add": "Magdagdag ng estilo"
+  "options_style_add": "Magdagdag ng estilo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

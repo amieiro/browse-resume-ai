@@ -18,10 +18,13 @@ export interface OptionsViewDeps {
   onOpenHistory?(): void;
 }
 
-const PROVIDERS: { id: ProviderId; label: string }[] = [
-  { id: 'claude', label: 'Claude (Claude Code)' },
-  { id: 'codex', label: 'Codex (ChatGPT)' },
-  { id: 'ollama', label: 'Ollama (local models)' },
+const PROVIDERS: { id: ProviderId; label: () => string }[] = [
+  { id: 'claude', label: () => 'Claude (Claude Code)' },
+  { id: 'codex', label: () => 'Codex (ChatGPT)' },
+  { id: 'ollama', label: () => 'Ollama (local models)' },
+  { id: 'anthropic', label: () => t('options_provider_anthropic') },
+  { id: 'openai', label: () => t('options_provider_openai') },
+  { id: 'compatible', label: () => t('options_provider_compatible') },
 ];
 
 export function parseModelList(text: string): string[] {
@@ -56,7 +59,7 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
     ],
     settings.displayMode,
   );
-  const provider = select('provider', PROVIDERS.map((p) => ({ value: p.id, label: p.label })), settings.provider);
+  const provider = select('provider', PROVIDERS.map((p) => ({ value: p.id, label: p.label() })), settings.provider);
   const length = select(
     'length',
     (['short', 'medium', 'long'] as SummaryLength[]).map((l) => ({ value: l, label: t(`length_${l}`) })),
@@ -188,7 +191,7 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
     return el(
       'fieldset',
       {},
-      el('legend', { textContent: label }),
+      el('legend', { textContent: label() }),
       status,
       row(t('ui_model'), modelSelect),
       row(t('options_more_models'), extra),

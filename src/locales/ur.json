@@ -83,5 +83,8 @@
   "options_styles_help": "انداز خلاصے میں ایک ہدایت شامل کرتا ہے، مثال کے طور پر: اس کا خلاصہ تین مختصر پوسٹس کے تھریڈ کی صورت میں بنائیں۔",
   "options_style_name": "نام",
   "options_style_instruction": "خلاصے کے لیے ہدایت",
-  "options_style_add": "انداز شامل کریں"
+  "options_style_add": "انداز شامل کریں",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

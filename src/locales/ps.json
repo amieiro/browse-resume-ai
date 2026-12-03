@@ -83,5 +83,8 @@
   "options_styles_help": "سبک لنډیز ته یوه لارښوونه ورزیاتوي، د بېلګې په توګه: دا د درېیو لنډو پوستونو د یوې لړۍ په بڼه لنډ کړئ.",
   "options_style_name": "نوم",
   "options_style_instruction": "د لنډیز لپاره لارښوونه",
-  "options_style_add": "سبک ورزیات کړئ"
+  "options_style_add": "سبک ورزیات کړئ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

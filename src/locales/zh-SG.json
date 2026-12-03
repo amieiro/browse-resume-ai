@@ -83,5 +83,8 @@
   "options_styles_help": "风格会为摘要添加一条指令，例如：将其总结为由三条简短帖子组成的串文。",
   "options_style_name": "名称",
   "options_style_instruction": "摘要指令",
-  "options_style_add": "添加风格"
+  "options_style_add": "添加风格",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

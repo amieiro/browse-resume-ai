@@ -83,5 +83,8 @@
   "options_styles_help": "Cuireann stíl treoir leis an achoimre, mar shampla: Déan achoimre air mar shnáithe de thrí phostáil ghearra.",
   "options_style_name": "Ainm",
   "options_style_instruction": "Treoir don achoimre",
-  "options_style_add": "Cuir stíl leis"
+  "options_style_add": "Cuir stíl leis",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

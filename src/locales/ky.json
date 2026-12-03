@@ -83,5 +83,8 @@
   "options_styles_help": "Стиль кыскача мазмунга нускама кошот, мисалы: Муну үч кыска посттон турган тизмек катары кыскартыңыз.",
   "options_style_name": "Аталышы",
   "options_style_instruction": "Кыскача мазмун үчүн нускама",
-  "options_style_add": "Стиль кошуу"
+  "options_style_add": "Стиль кошуу",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

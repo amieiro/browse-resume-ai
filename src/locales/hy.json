@@ -83,5 +83,8 @@
   "options_styles_help": "Ոճը ամփոփմանը հրահանգ է ավելացնում, օրինակ՝ Ամփոփեք այն որպես երեք կարճ գրառումից բաղկացած շղթա։",
   "options_style_name": "Անուն",
   "options_style_instruction": "Հրահանգ ամփոփման համար",
-  "options_style_add": "Ավելացնել ոճ"
+  "options_style_add": "Ավելացնել ոճ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Engeri eyongera ekiragiro ku bifunze, okugeza: Kifunze ng'olukalala lw'obubaka busatu obumpi.",
   "options_style_name": "Erinnya",
   "options_style_instruction": "Ekiragiro ky'ebifunze",
-  "options_style_add": "Yongerako engeri"
+  "options_style_add": "Yongerako engeri",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

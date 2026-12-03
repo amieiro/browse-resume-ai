@@ -83,5 +83,8 @@
   "options_styles_help": "Sitayela sengeta umyalo esifinyetweni, sibonelo: Kufinyete njengelucatsaniso lwetintfo letitfunyelwe letimfisha letintsatfu.",
   "options_style_name": "Libito",
   "options_style_instruction": "Umyalo wesifinyeto",
-  "options_style_add": "Engeta sitayela"
+  "options_style_add": "Engeta sitayela",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

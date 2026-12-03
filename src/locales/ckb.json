@@ -83,5 +83,8 @@
   "options_styles_help": "شێواز ڕێنماییەک بۆ پوختەکە زیاد دەکات، بۆ نموونە: بە شێوەی زنجیرەیەک لە سێ پۆستی کورت پوختەی بکە.",
   "options_style_name": "ناو",
   "options_style_instruction": "ڕێنمایی بۆ پوختەکە",
-  "options_style_add": "شێوازێک زیاد بکە"
+  "options_style_add": "شێوازێک زیاد بکە",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

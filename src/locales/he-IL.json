@@ -83,5 +83,8 @@
   "options_styles_help": "סגנון מוסיף הנחיה לסיכום, לדוגמה: לסכם כשרשור של שלושה פוסטים קצרים.",
   "options_style_name": "שם",
   "options_style_instruction": "הנחיה לסיכום",
-  "options_style_add": "הוספת סגנון"
+  "options_style_add": "הוספת סגנון",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

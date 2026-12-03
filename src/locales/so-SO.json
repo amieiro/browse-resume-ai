@@ -83,5 +83,8 @@
   "options_styles_help": "Qaabku wuxuu tilmaan ku daraa soo koobidda, tusaale ahaan: U soo koob sidii silsilad ka kooban saddex qoraal oo gaagaaban.",
   "options_style_name": "Magac",
   "options_style_instruction": "Tilmaanta soo koobidda",
-  "options_style_add": "Ku dar qaab"
+  "options_style_add": "Ku dar qaab",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

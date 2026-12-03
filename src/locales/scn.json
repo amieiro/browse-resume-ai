@@ -83,5 +83,8 @@
   "options_styles_help": "Nu stili agghiunci n'istruzzioni ô riassuntu, pi esempiu: Riassumilu comu nu filu di tri post curti.",
   "options_style_name": "Nomu",
   "options_style_instruction": "Istruzzioni pô riassuntu",
-  "options_style_add": "Agghiunci nu stili"
+  "options_style_add": "Agghiunci nu stili",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Стыль дадае інструкцыю да рэзюмэ, напрыклад: Падсумуйце гэта як ланцужок з трох кароткіх допісаў.",
   "options_style_name": "Назва",
   "options_style_instruction": "Інструкцыя для рэзюмэ",
-  "options_style_add": "Дадаць стыль"
+  "options_style_add": "Дадаць стыль",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

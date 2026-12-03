@@ -83,5 +83,8 @@
   "options_styles_help": "Uslub xulosaga ko‘rsatma qo‘shadi, masalan: Uni uchta qisqa postdan iborat zanjir sifatida xulosa qiling.",
   "options_style_name": "Nomi",
   "options_style_instruction": "Xulosa uchun ko‘rsatma",
-  "options_style_add": "Uslub qo‘shish"
+  "options_style_add": "Uslub qo‘shish",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

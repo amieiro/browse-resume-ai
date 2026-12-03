@@ -83,5 +83,8 @@
   "options_styles_help": "ශෛලියක් සාරාංශයට උපදෙසක් එක් කරයි, උදාහරණයක් ලෙස: එය කෙටි පළ කිරීම් තුනක ත්‍රෙඩ් එකක් ලෙස සාරාංශ කරන්න.",
   "options_style_name": "නම",
   "options_style_instruction": "සාරාංශය සඳහා උපදෙස්",
-  "options_style_add": "ශෛලියක් එක් කරන්න"
+  "options_style_add": "ශෛලියක් එක් කරන්න",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Un estilo engade unha instrución ao resumo, por exemplo: Resúmeo como un fío de tres publicacións curtas.",
   "options_style_name": "Nome",
   "options_style_instruction": "Instrución para o resumo",
-  "options_style_add": "Engadir un estilo"
+  "options_style_add": "Engadir un estilo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

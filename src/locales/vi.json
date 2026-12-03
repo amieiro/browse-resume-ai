@@ -83,5 +83,8 @@
   "options_styles_help": "Phong cách thêm một chỉ dẫn vào bản tóm tắt, ví dụ: Tóm tắt thành một chuỗi gồm ba bài đăng ngắn.",
   "options_style_name": "Tên",
   "options_style_instruction": "Chỉ dẫn cho bản tóm tắt",
-  "options_style_add": "Thêm phong cách"
+  "options_style_add": "Thêm phong cách",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

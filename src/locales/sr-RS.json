@@ -83,5 +83,8 @@
   "options_styles_help": "Стил додаје упутство резимеу, на пример: Резимирај као нит од три кратке објаве.",
   "options_style_name": "Назив",
   "options_style_instruction": "Упутство за резиме",
-  "options_style_add": "Додај стил"
+  "options_style_add": "Додај стил",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

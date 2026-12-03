@@ -83,5 +83,8 @@
   "options_styles_help": "शैली सारांशात एक सूचना जोडते, उदाहरणार्थ: याचा तीन छोट्या पोस्टच्या थ्रेडच्या स्वरूपात सारांश करा.",
   "options_style_name": "नाव",
   "options_style_instruction": "सारांशासाठी सूचना",
-  "options_style_add": "शैली जोडा"
+  "options_style_add": "शैली जोडा",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

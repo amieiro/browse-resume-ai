@@ -83,5 +83,8 @@
   "options_styles_help": "Gaya nambahi instruksi menyang ringkesan, contone: Ringkes dadi utas telung kiriman cendhak.",
   "options_style_name": "Jeneng",
   "options_style_instruction": "Instruksi kanggo ringkesan",
-  "options_style_add": "Tambah gaya"
+  "options_style_add": "Tambah gaya",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

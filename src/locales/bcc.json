@@ -83,5 +83,8 @@
   "options_styles_help": "اسلوب کۆتاھیں نبشتانکا یک ھدایتے گیش کنت، پہ درور: اشیا سئے کۆتاھیں پۆستانی رشتگے ڈولا کۆتاہ کن.",
   "options_style_name": "نام",
   "options_style_instruction": "کۆتاھیں نبشتانکئے ھدایت",
-  "options_style_add": "اسلوبے گیش کن"
+  "options_style_add": "اسلوبے گیش کن",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

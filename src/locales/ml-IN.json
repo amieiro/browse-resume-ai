@@ -83,5 +83,8 @@
   "options_styles_help": "ശൈലി സംഗ്രഹത്തിലേക്ക് ഒരു നിർദ്ദേശം ചേർക്കുന്നു, ഉദാഹരണത്തിന്: മൂന്ന് ചെറിയ പോസ്റ്റുകളുടെ ഒരു ത്രെഡായി ഇത് സംഗ്രഹിക്കുക.",
   "options_style_name": "പേര്",
   "options_style_instruction": "സംഗ്രഹത്തിനുള്ള നിർദ്ദേശം",
-  "options_style_add": "ശൈലി ചേർക്കുക"
+  "options_style_add": "ശൈലി ചേർക്കുക",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

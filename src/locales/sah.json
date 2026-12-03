@@ -83,5 +83,8 @@
   "options_styles_help": "Истиил кылгас ис хоһооҥҥо ыйыыны эбэр, холобур: Үс кылгас суруктан турар салаа быһыытынан кылгат.",
   "options_style_name": "Аата",
   "options_style_instruction": "Кылгас ис хоһооҥҥо ыйыы",
-  "options_style_add": "Истиил эбии"
+  "options_style_add": "Истиил эбии",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "ቅዲ ናብ ጽማቝ መምርሒ ይውስኽ፣ ንኣብነት፦ ከም ተኸታታሊ ሰለስተ ሓጸርቲ መልእኽትታት ጽመቖ።",
   "options_style_name": "ስም",
   "options_style_instruction": "መምርሒ ንጽማቝ",
-  "options_style_add": "ቅዲ ወስኽ"
+  "options_style_add": "ቅዲ ወስኽ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

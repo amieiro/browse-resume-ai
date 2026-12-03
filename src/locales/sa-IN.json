@@ -83,5 +83,8 @@
   "options_styles_help": "शैली सारांशे एकं निर्देशं योजयति, यथा: त्रयाणां लघुसन्देशानां सूत्ररूपेण सारांशं कुरु।",
   "options_style_name": "नाम",
   "options_style_instruction": "सारांशाय निर्देशः",
-  "options_style_add": "शैलीं योजय"
+  "options_style_add": "शैलीं योजय",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

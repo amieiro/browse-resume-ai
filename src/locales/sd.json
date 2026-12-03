@@ -83,5 +83,8 @@
   "options_styles_help": "انداز خلاصي ۾ هڪ هدايت شامل ڪري ٿو، مثال طور: ان جو خلاصو ٽن مختصر پوسٽن جي ٿريڊ طور ٺاهيو.",
   "options_style_name": "نالو",
   "options_style_instruction": "خلاصي لاءِ هدايت",
-  "options_style_add": "انداز شامل ڪريو"
+  "options_style_add": "انداز شامل ڪريو",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

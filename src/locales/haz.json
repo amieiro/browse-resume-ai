@@ -83,5 +83,8 @@
   "options_styles_help": "یک سبک یک رهنمود ره د خلاصه اضافه مونه، مثلاً: اینه رقم یک رشتهٔ سه پست کوتاه خلاصه کو.",
   "options_style_name": "نام",
   "options_style_instruction": "رهنمود بلدی خلاصه",
-  "options_style_add": "یک سبک اضافه کو"
+  "options_style_add": "یک سبک اضافه کو",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

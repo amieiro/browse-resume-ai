@@ -83,5 +83,8 @@
   "options_styles_help": "Un stil el giunta un'istruzion al riassunt, per esempi: Riassumel 'me un fil de trii post curt.",
   "options_style_name": "Nom",
   "options_style_instruction": "Istruzion per el riassunt",
-  "options_style_add": "Giunta un stil"
+  "options_style_add": "Giunta un stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

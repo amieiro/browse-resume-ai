@@ -83,5 +83,8 @@
   "options_styles_help": "Um estilo adiciona uma instrução ao resumo, por exemplo: Resuma como uma thread de três posts curtos.",
   "options_style_name": "Nome",
   "options_style_instruction": "Instrução para o resumo",
-  "options_style_add": "Adicionar estilo"
+  "options_style_add": "Adicionar estilo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

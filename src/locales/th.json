@@ -83,5 +83,8 @@
   "options_styles_help": "รูปแบบจะเพิ่มคำสั่งให้กับการสรุป เช่น สรุปเป็นเธรดของโพสต์สั้น ๆ สามโพสต์",
   "options_style_name": "ชื่อ",
   "options_style_instruction": "คำสั่งสำหรับการสรุป",
-  "options_style_add": "เพิ่มรูปแบบ"
+  "options_style_add": "เพิ่มรูปแบบ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

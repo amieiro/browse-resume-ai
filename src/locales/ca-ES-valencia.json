@@ -83,5 +83,8 @@
   "options_styles_help": "Un estil afig una instrucció al resum, per exemple: Resumiu-lo com un fil de tres publicacions curtes.",
   "options_style_name": "Nom",
   "options_style_instruction": "Instrucció per al resum",
-  "options_style_add": "Afig un estil"
+  "options_style_add": "Afig un estil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

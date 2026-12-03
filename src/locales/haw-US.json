@@ -83,5 +83,8 @@
   "options_styles_help": "Hoʻohui ke kaila i kekahi kuhikuhi i ka hōʻuluʻulu, e laʻa: E hōʻuluʻulu ma ke ʻano he kaula o ʻekolu mau pou pōkole.",
   "options_style_name": "Inoa",
   "options_style_instruction": "Kuhikuhi no ka hōʻuluʻulu",
-  "options_style_add": "Hoʻohui i kaila"
+  "options_style_add": "Hoʻohui i kaila",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

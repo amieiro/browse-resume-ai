@@ -83,5 +83,8 @@
   "options_styles_help": "शैली सारांशमे एकटा निर्देश जोड़ैत अछि, उदाहरणक लेल: एकरा तीन टा छोट पोस्टक थ्रेडक रूपमे सारांशित करू।",
   "options_style_name": "नाम",
   "options_style_instruction": "सारांशक लेल निर्देश",
-  "options_style_add": "शैली जोड़ू"
+  "options_style_add": "शैली जोड़ू",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

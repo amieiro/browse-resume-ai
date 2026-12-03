@@ -83,5 +83,8 @@
   "options_styles_help": "Услуб ба хулоса дастур илова мекунад, масалан: Онро ҳамчун риштаи се паёми кӯтоҳ хулоса кунед.",
   "options_style_name": "Ном",
   "options_style_instruction": "Дастур барои хулоса",
-  "options_style_add": "Илова кардани услуб"
+  "options_style_add": "Илова кардани услуб",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

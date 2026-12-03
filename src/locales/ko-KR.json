@@ -83,5 +83,8 @@
   "options_styles_help": "스타일은 요약에 지시를 추가합니다. 예: 짧은 게시물 세 개로 이루어진 스레드로 요약하세요.",
   "options_style_name": "이름",
   "options_style_instruction": "요약 지시",
-  "options_style_add": "스타일 추가"
+  "options_style_add": "스타일 추가",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

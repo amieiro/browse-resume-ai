@@ -83,5 +83,8 @@
   "options_styles_help": "Un estilo ta agregá un instrukshon na e resúmen, por ehempel: Resumí esaki komo un hilo di tres post kòrtiku.",
   "options_style_name": "Nòmber",
   "options_style_instruction": "Instrukshon pa e resúmen",
-  "options_style_add": "Agregá un estilo"
+  "options_style_add": "Agregá un estilo",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Un estilu amiesta una instrucción al resume, por exemplu: Resumilo como un filu de tres publicaciones curties.",
   "options_style_name": "Nome",
   "options_style_instruction": "Instrucción pal resume",
-  "options_style_add": "Amestar un estilu"
+  "options_style_add": "Amestar un estilu",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

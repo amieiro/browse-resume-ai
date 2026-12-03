@@ -83,5 +83,8 @@
   "options_styles_help": "Enn stil azout enn instriksion dan rezime-la, par egzanp: Rezime li kouma enn fil trwa ti post.",
   "options_style_name": "Non",
   "options_style_instruction": "Instriksion pou rezime-la",
-  "options_style_add": "Azout enn stil"
+  "options_style_add": "Azout enn stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Estilo batek argibide bat gehitzen dio laburpenari, adibidez: Laburtu hiru argitalpen laburreko hari gisa.",
   "options_style_name": "Izena",
   "options_style_instruction": "Laburpenerako argibidea",
-  "options_style_add": "Gehitu estilo bat"
+  "options_style_add": "Gehitu estilo bat",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

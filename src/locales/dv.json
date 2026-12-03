@@ -83,5 +83,8 @@
   "options_styles_help": "ސްޓައިލަކުން ޚުލާޞާއަށް އިރުޝާދެއް އިތުރުކުރެއެވެ، މިސާލަކަށް: މިއީ ކުރު ތިން ޕޯސްޓުގެ ތްރެޑެއްގެ ގޮތުގައި ޚުލާޞާކުރައްވާ.",
   "options_style_name": "ނަން",
   "options_style_instruction": "ޚުލާޞާއަށް އިރުޝާދު",
-  "options_style_add": "ސްޓައިލެއް އިތުރުކުރޭ"
+  "options_style_add": "ސްޓައިލެއް އިތުރުކުރޭ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

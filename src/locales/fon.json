@@ -83,5 +83,8 @@
   "options_styles_help": "Ali ɖé nɔ yídó gbè ɖé kpé xókpɛ́n ɔ wu, ɖí kpɔ́ndéwú: Kpɛ́n xó ɔ ɖó wǔ wɛn kpɛví atɔn ɖé.",
   "options_style_name": "Nyikɔ",
   "options_style_instruction": "Gbè e è na nyí dó xókpɛ́n ɔ wu é",
-  "options_style_add": "Yídó ali ɖé kpé"
+  "options_style_add": "Yídó ali ɖé kpé",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

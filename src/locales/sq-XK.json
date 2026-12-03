@@ -83,5 +83,8 @@
   "options_styles_help": "Një stil i shton përmbledhjes një udhëzim, për shembull: Përmblidhe si një fill me tri postime të shkurtra.",
   "options_style_name": "Emri",
   "options_style_instruction": "Udhëzim për përmbledhjen",
-  "options_style_add": "Shto një stil"
+  "options_style_add": "Shto një stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

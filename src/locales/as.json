@@ -83,5 +83,8 @@
   "options_styles_help": "শৈলীয়ে সাৰাংশত এটা নিৰ্দেশনা যোগ কৰে, উদাহৰণস্বৰূপে: ইয়াক তিনিটা চুটি পোষ্টৰ এটা থ্ৰেড হিচাপে সাৰাংশ কৰক।",
   "options_style_name": "নাম",
   "options_style_instruction": "সাৰাংশৰ বাবে নিৰ্দেশনা",
-  "options_style_add": "এটা শৈলী যোগ কৰক"
+  "options_style_add": "এটা শৈলী যোগ কৰক",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Dhóng ekkan sóti hotha ot ekkan hukum zuri dee, zeén: Ibare tin ggwá súñço fust or thread óilla sóti gor.",
   "options_style_name": "Nam",
   "options_style_instruction": "Sóti hotha lla hukum",
-  "options_style_add": "Dhóng zur"
+  "options_style_add": "Dhóng zur",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

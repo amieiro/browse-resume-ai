@@ -83,5 +83,8 @@
   "options_styles_help": "ܐܣܟܡܐ ܡܘܣܦ ܦܘܩܕܢܐ ܠܦܣܝܩܬܐ، ܠܡܬܠ: ܦܣܘܩ ܐܝܟ ܚܘܛܐ ܕܬܠܬ ܡܫܕܪܢܘܬܐ ܟܪܝܬܐ.",
   "options_style_name": "ܫܡܐ",
   "options_style_instruction": "ܦܘܩܕܢܐ ܠܦܣܝܩܬܐ",
-  "options_style_add": "ܐܘܣܦ ܐܣܟܡܐ"
+  "options_style_add": "ܐܘܣܦ ܐܣܟܡܐ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

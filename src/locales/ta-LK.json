@@ -83,5 +83,8 @@
   "options_styles_help": "ஒரு நடை சுருக்கத்தில் ஓர் அறிவுறுத்தலைச் சேர்க்கிறது, எடுத்துக்காட்டாக: இதை மூன்று சிறிய பதிவுகள் கொண்ட தொடராகச் சுருக்கு.",
   "options_style_name": "பெயர்",
   "options_style_instruction": "சுருக்கத்திற்கான அறிவுறுத்தல்",
-  "options_style_add": "நடையைச் சேர்"
+  "options_style_add": "நடையைச் சேர்",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

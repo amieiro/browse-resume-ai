@@ -83,5 +83,8 @@
   "options_styles_help": "Стиль добавляет к пересказу указание, например: Перескажите это как ветку из трёх коротких постов.",
   "options_style_name": "Название",
   "options_style_instruction": "Указание для пересказа",
-  "options_style_add": "Добавить стиль"
+  "options_style_add": "Добавить стиль",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

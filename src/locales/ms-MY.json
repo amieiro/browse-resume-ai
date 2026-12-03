@@ -83,5 +83,8 @@
   "options_styles_help": "Gaya menambah arahan pada ringkasan, contohnya: Ringkaskan sebagai bebenang tiga hantaran pendek.",
   "options_style_name": "Nama",
   "options_style_instruction": "Arahan untuk ringkasan",
-  "options_style_add": "Tambah gaya"
+  "options_style_add": "Tambah gaya",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

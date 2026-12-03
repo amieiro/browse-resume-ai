@@ -3,7 +3,14 @@ import { matchLanguage, type LanguageCode } from './languages';
 import { getCatalog, type ModelCatalog } from './model-catalog';
 import { isKnownStyle, STANDARD_STYLE, type CustomStyle } from './styles';
 
-export type ProviderId = 'claude' | 'codex' | 'ollama';
+export type ProviderId = 'claude' | 'codex' | 'ollama' | 'anthropic' | 'openai' | 'compatible';
+/** Providers called straight from the extension with the user's API key (no local component). */
+export const API_PROVIDERS = ['anthropic', 'openai', 'compatible'] as const;
+export type ApiProviderId = (typeof API_PROVIDERS)[number];
+
+export function isApiProvider(id: string): id is ApiProviderId {
+  return (API_PROVIDERS as readonly string[]).includes(id);
+}
 export type SummaryLength = 'short' | 'medium' | 'long';
 export type DisplayMode = 'sidepanel' | 'popup';
 
@@ -42,14 +49,18 @@ export function defaultSettings(uiLanguage: string): Settings {
     length: 'medium',
     language: matchLanguage(uiLanguage) ?? 'en-US',
     uiLanguage: 'auto',
-    models: { claude: 'sonnet', codex: 'gpt-6.2-sol', ollama: '' },
+    models: { claude: 'sonnet', codex: 'gpt-6.2-sol', ollama: '', anthropic: 'claude-sonnet-5-5', openai: 'gpt-6.2-sol', compatible: '' },
     modelLists: {
       claude: ['sonnet', 'opus', 'haiku', 'fable'],
       codex: ['gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-luna'],
       // Ollama has only the models downloaded on this computer: none until they are detected.
       ollama: [],
+      anthropic: ['claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5'],
+      openai: ['gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-luna'],
+      // A compatible server has only the models it lists or the user types.
+      compatible: [],
     },
-    extraModels: { claude: [], codex: [], ollama: [] },
+    extraModels: { claude: [], codex: [], ollama: [], anthropic: [], openai: [], compatible: [] },
     keepHistory: true,
     style: STANDARD_STYLE,
     customStyles: [],
@@ -74,13 +85,13 @@ function merge(defaults: Settings, stored: Partial<Settings> | undefined): Setti
   return merged;
 }
 
-const PROVIDER_IDS: ProviderId[] = ['claude', 'codex', 'ollama'];
+export const PROVIDER_IDS: ProviderId[] = ['claude', 'codex', 'ollama', ...API_PROVIDERS];
 
 /** The detected models of a provider, or the stored fallback list when none were detected. */
 export function baseModels(stored: Settings, catalog: ModelCatalog | null, id: ProviderId): string[] {
   const detected = catalog?.models[id];
   // A fallback list makes no sense for Ollama (and older versions stored one): only what was seen.
-  if (id === 'ollama') return detected ?? [];
+  if (id === 'ollama' || id === 'compatible') return detected ?? [];
   return detected?.length ? detected : stored.modelLists[id];
 }
 
@@ -94,9 +105,25 @@ export function applyCatalog(stored: Settings, catalog: ModelCatalog | null): Se
   for (const id of PROVIDER_IDS) {
     const list = [...new Set([...baseModels(stored, catalog, id), ...stored.extraModels[id]])];
     modelLists[id] = list;
-    if (!list.includes(models[id])) models[id] = list[0] ?? '';
+    models[id] = pickModel(list, models[id], id);
   }
   return { ...stored, modelLists, models, modelLabels: catalog?.labels ?? {} };
+}
+
+/**
+ * The model to select from a list: the selected one if listed, else the default (API users pay per
+ * use, so a cheaper default beats whatever the provider lists first), else for Anthropic the first
+ * Sonnet, else the first.
+ */
+export function pickModel(list: string[], current: string, id: ProviderId): string {
+  if (list.includes(current)) return current;
+  const fallback = defaultSettings('en').models[id];
+  if (fallback && list.includes(fallback)) return fallback;
+  if (id === 'anthropic') {
+    const sonnet = list.find((m) => m.includes('sonnet'));
+    if (sonnet) return sonnet;
+  }
+  return list[0] ?? '';
 }
 
 /** The settings as stored, without the detected models. */

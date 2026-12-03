@@ -83,5 +83,8 @@
   "options_styles_help": "Stil sažetku dodaje uputu, na primjer: Sažmite to kao niz od tri kratke objave.",
   "options_style_name": "Naziv",
   "options_style_instruction": "Uputa za sažetak",
-  "options_style_add": "Dodaj stil"
+  "options_style_add": "Dodaj stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "Şêwazek talîmatekê li kurtasiyê zêde dike, wek nimûne: Wê wekî rêzeke ji sê postên kurt kurt bike.",
   "options_style_name": "Nav",
   "options_style_instruction": "Talîmata kurtasiyê",
-  "options_style_add": "Şêwazekê zêde bike"
+  "options_style_add": "Şêwazekê zêde bike",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

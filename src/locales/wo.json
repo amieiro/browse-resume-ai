@@ -83,5 +83,8 @@
   "options_styles_help": "Anam dafay yokk benn ndigal ci tënk bi, misaal: Tënk ko ni ab tàkk bu am ñetti bataaxal yu gàtt.",
   "options_style_name": "Tur",
   "options_style_instruction": "Ndigal ngir tënk bi",
-  "options_style_add": "Yokk ab anam"
+  "options_style_add": "Yokk ab anam",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

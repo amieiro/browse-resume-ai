@@ -83,5 +83,8 @@
   "options_styles_help": "བཟོ་ལྟས་སྙིང་བསྡུས་ལ་ལམ་སྟོན་ཞིག་སྣོན་གྱི་ཡོད། དཔེར་ན། འདི་ཡིག་ཆུང་ཐུང་ངུ་གསུམ་གྱི་རིམ་པར་སྙིང་བསྡུས་རོགས།",
   "options_style_name": "མིང་།",
   "options_style_instruction": "སྙིང་བསྡུས་ཀྱི་ལམ་སྟོན།",
-  "options_style_add": "བཟོ་ལྟ་ཞིག་སྣོན།"
+  "options_style_add": "བཟོ་ལྟ་ཞིག་སྣོན།",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

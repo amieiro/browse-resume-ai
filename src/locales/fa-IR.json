@@ -83,5 +83,8 @@
   "options_styles_help": "هر سبک یک دستورالعمل به خلاصه اضافه می‌کند، برای مثال: آن را به‌صورت رشته‌ای از سه پست کوتاه خلاصه کنید.",
   "options_style_name": "نام",
   "options_style_instruction": "دستورالعمل برای خلاصه",
-  "options_style_add": "افزودن سبک"
+  "options_style_add": "افزودن سبک",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

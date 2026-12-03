@@ -83,5 +83,8 @@
   "options_styles_help": "Ŋɔŋlɔmɔ tsɔa mɔfiame aɖe kpena ɖe nyakpɔkpɔ la ŋu, le kpɔɖeŋu me: Ƒo eƒe nya ta abe nyatakaka kpui etɔ̃ ƒe ka ene.",
   "options_style_name": "Ŋkɔ",
   "options_style_instruction": "Mɔfiame na nyakpɔkpɔ la",
-  "options_style_add": "Tsɔ ŋɔŋlɔmɔ kpee"
+  "options_style_add": "Tsɔ ŋɔŋlɔmɔ kpee",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

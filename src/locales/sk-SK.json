@@ -83,5 +83,8 @@
   "options_styles_help": "Štýl pridá do zhrnutia pokyn, napríklad: Zhrň to ako vlákno troch krátkych príspevkov.",
   "options_style_name": "Názov",
   "options_style_instruction": "Pokyn pre zhrnutie",
-  "options_style_add": "Pridať štýl"
+  "options_style_add": "Pridať štýl",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

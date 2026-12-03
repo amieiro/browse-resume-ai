@@ -83,5 +83,8 @@
   "options_styles_help": "In stil agiunta ina instrucziun a la resumaziun, per exempel: Resumescha quai sco fil da trais curts posts.",
   "options_style_name": "Num",
   "options_style_instruction": "Instrucziun per la resumaziun",
-  "options_style_add": "Agiuntar in stil"
+  "options_style_add": "Agiuntar in stil",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

@@ -83,5 +83,8 @@
   "options_styles_help": "ಶೈಲಿಯು ಸಾರಾಂಶಕ್ಕೆ ಒಂದು ಸೂಚನೆಯನ್ನು ಸೇರಿಸುತ್ತದೆ, ಉದಾಹರಣೆಗೆ: ಇದನ್ನು ಮೂರು ಚಿಕ್ಕ ಪೋಸ್ಟ್‌ಗಳ ಥ್ರೆಡ್ ಆಗಿ ಸಾರಾಂಶಿಸಿ.",
   "options_style_name": "ಹೆಸರು",
   "options_style_instruction": "ಸಾರಾಂಶಕ್ಕಾಗಿ ಸೂಚನೆ",
-  "options_style_add": "ಶೈಲಿ ಸೇರಿಸಿ"
+  "options_style_add": "ಶೈಲಿ ಸೇರಿಸಿ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

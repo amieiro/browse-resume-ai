@@ -83,5 +83,8 @@
   "options_styles_help": "n Stiel vuugt n instructie an de samenvatting too, bv.: Vat t samen as n droad van dree korte berichten.",
   "options_style_name": "Naam",
   "options_style_instruction": "Instructie veur de samenvatting",
-  "options_style_add": "Stiel toevoegen"
+  "options_style_add": "Stiel toevoegen",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

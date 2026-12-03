@@ -83,5 +83,8 @@
   "options_styles_help": "Ka tāpiri te kāhua i tētahi tohutohu ki te whakarāpopototanga, hei tauira: Whakarāpopotohia hei miro o ngā pou poto e toru.",
   "options_style_name": "Ingoa",
   "options_style_instruction": "Tohutohu mō te whakarāpopototanga",
-  "options_style_add": "Tāpiri kāhua"
+  "options_style_add": "Tāpiri kāhua",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

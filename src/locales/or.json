@@ -83,5 +83,8 @@
   "options_styles_help": "ଶୈଳୀ ସାରାଂଶରେ ଏକ ନିର୍ଦ୍ଦେଶ ଯୋଡ଼େ, ଉଦାହରଣ ସ୍ୱରୂପ: ଏହାକୁ ତିନୋଟି ଛୋଟ ପୋଷ୍ଟର ଏକ ଥ୍ରେଡ୍ ଭାବେ ସାରାଂଶ କରନ୍ତୁ।",
   "options_style_name": "ନାମ",
   "options_style_instruction": "ସାରାଂଶ ପାଇଁ ନିର୍ଦ୍ଦେଶ",
-  "options_style_add": "ଶୈଳୀ ଯୋଡ଼ନ୍ତୁ"
+  "options_style_add": "ଶୈଳୀ ଯୋଡ଼ନ୍ତୁ",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }

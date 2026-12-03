@@ -83,5 +83,8 @@
   "options_styles_help": "النمط يزيد تعليمة للملخّص، مثلاً: لخّصو في سلسلة من ثلاث منشورات قصار.",
   "options_style_name": "الاسم",
   "options_style_instruction": "تعليمة للملخّص",
-  "options_style_add": "زيد نمط"
+  "options_style_add": "زيد نمط",
+  "options_provider_anthropic": "Anthropic API (API key)",
+  "options_provider_openai": "OpenAI API (API key)",
+  "options_provider_compatible": "OpenAI-compatible API (API key)"
 }
