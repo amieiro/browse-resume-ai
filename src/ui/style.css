@@ -125,3 +125,7 @@ form.ask input {
 .setup-fields input[hidden] { display: none; }
 .setup-error { background: var(--error-bg); color: var(--error-fg); padding: 6px 10px; border-radius: 6px; }
 .setup-note { color: var(--muted); }
+.setup-reason { background: var(--error-bg); color: var(--error-fg); padding: 6px 10px; border-radius: 6px; }
+.setup-chrome { border-top: none; padding-top: 0; margin-top: 0; }
+.setup-chrome progress { width: 100%; margin-top: 8px; }
+.setup-chrome-status { margin-top: 4px; color: var(--muted); }

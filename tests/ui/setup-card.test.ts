@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { setMessages, setWindows } from '@/lib/i18n';
 import { createSetupCard } from '@/ui/setup-card';
 
-let deps: { onUse: ReturnType<typeof vi.fn>; onSaveKey: ReturnType<typeof vi.fn>; onOpenGuide: ReturnType<typeof vi.fn> };
+let deps: { onUse: ReturnType<typeof vi.fn>; onSaveKey: ReturnType<typeof vi.fn>; onOpenGuide: ReturnType<typeof vi.fn>; onDownloadChrome: ReturnType<typeof vi.fn> };
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
 function make() {
@@ -14,7 +14,7 @@ const q = <T extends HTMLElement>(name: string) => document.querySelector<T>(`[n
 
 beforeEach(() => {
   setMessages(new Proxy({}, { get: (_t, key) => `[${String(key)}]` }));
-  deps = { onUse: vi.fn(), onSaveKey: vi.fn(async () => ({ ok: true })), onOpenGuide: vi.fn() };
+  deps = { onUse: vi.fn(), onSaveKey: vi.fn(async () => ({ ok: true })), onOpenGuide: vi.fn(), onDownloadChrome: vi.fn(async () => true) };
 });
 
 describe('setup card', () => {
@@ -96,5 +96,69 @@ describe('setup card', () => {
   it('keeps the key hidden', () => {
     make();
     expect(q<HTMLInputElement>('setup-key').type).toBe('password');
+  });
+});
+
+describe("setup card, Chrome's model", () => {
+  it('offers the download first when the model can be downloaded', () => {
+    make().setReady([], 'downloadable');
+    const button = q<HTMLButtonElement>('setup-chrome-download');
+    expect(button.textContent).toBe('[setup_chrome_download]');
+    expect(document.querySelector('.setup-chrome')!.compareDocumentPosition(document.querySelector('.setup-way:not(.setup-chrome)')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('shows the same button while Chrome is already downloading', () => {
+    make().setReady([], 'downloading');
+    expect(q('setup-chrome-download')).not.toBeNull();
+  });
+
+  it('has no Chrome section otherwise', () => {
+    make().setReady(['claude']);
+    expect(document.querySelector<HTMLElement>('.setup-chrome')!.hidden).toBe(true);
+  });
+
+  it('downloads from inside the click, shows the progress, then uses Chrome', async () => {
+    let report: (f: number) => void = () => {};
+    let finish: (ok: boolean) => void = () => {};
+    deps.onDownloadChrome.mockImplementation((onProgress: (f: number) => void) => {
+      report = onProgress;
+      return new Promise<boolean>((resolve) => (finish = resolve));
+    });
+    make().setReady([], 'downloadable');
+    q<HTMLButtonElement>('setup-chrome-download').click();
+    expect(deps.onDownloadChrome).toHaveBeenCalledTimes(1);
+    expect(q<HTMLButtonElement>('setup-chrome-download').disabled).toBe(true);
+    report(0.42);
+    const bar = document.querySelector<HTMLProgressElement>('.setup-chrome progress')!;
+    expect(bar.hidden).toBe(false);
+    expect(bar.value).toBeCloseTo(0.42);
+    expect(document.querySelector('.setup-chrome')!.textContent).toContain('[setup_chrome_downloading]');
+    finish(true);
+    await flush();
+    expect(deps.onUse).toHaveBeenCalledWith('chrome');
+  });
+
+  it('says when the download did not finish, and lets the user try again', async () => {
+    deps.onDownloadChrome.mockResolvedValue(false);
+    make().setReady([], 'downloadable');
+    q<HTMLButtonElement>('setup-chrome-download').click();
+    await flush();
+    expect(document.body.textContent).toContain('[setup_chrome_failed]');
+    expect(q<HTMLButtonElement>('setup-chrome-download').disabled).toBe(false);
+    expect(deps.onUse).not.toHaveBeenCalled();
+  });
+
+  it('offers a downloaded model in one click', () => {
+    setMessages({ setup_use: 'Use {provider}' });
+    make().setReady(['chrome']);
+    expect(q('use-chrome').textContent).toBe('Use Chrome (on this device)');
+  });
+
+  it('says why Chrome cannot be used', () => {
+    const card = make();
+    card.setReason('Cannot write Galician');
+    expect(document.querySelector('.setup-reason')!.textContent).toBe('Cannot write Galician');
+    card.setReason(null);
+    expect(document.querySelector<HTMLElement>('.setup-reason')!.hidden).toBe(true);
   });
 });

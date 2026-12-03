@@ -365,7 +365,7 @@ describe('setup card in the summary view', () => {
   const card = () => root.querySelector<HTMLElement>('.setup')!;
   const flush = () => new Promise((r) => setTimeout(r, 0));
 
-  it.each(['host_missing', 'api_key_missing'] as const)('replaces the %s error', async (code) => {
+  it.each(['host_missing', 'api_key_missing', 'chrome_download', 'chrome_unsupported', 'chrome_language'] as const)('replaces the %s error', async (code) => {
     withSetup().setState({ status: 'error', code, title: '', text: '', truncated: false });
     expect(card().hidden).toBe(false);
     expect(root.querySelector<HTMLElement>('.error')!.hidden).toBe(true);
@@ -375,6 +375,25 @@ describe('setup card in the summary view', () => {
     withSetup().setState({ status: 'error', code, title: '', text: '', truncated: false });
     expect(card().hidden).toBe(true);
     expect(root.textContent).toContain(`[error_${code}]`);
+  });
+
+  it("says why Chrome's model cannot be used, and nothing for a missing component", () => {
+    const view = withSetup();
+    view.setState({ status: 'error', code: 'chrome_language', title: '', text: '', truncated: false });
+    expect(root.querySelector('.setup-reason')!.textContent).toBe('[error_chrome_language]');
+    view.setState({ status: 'running', title: '', text: '', truncated: false });
+    view.setState({ status: 'error', code: 'host_missing', title: '', text: '', truncated: false });
+    expect(root.querySelector<HTMLElement>('.setup-reason')!.hidden).toBe(true);
+  });
+
+  it('offers the download of the model and passes the summary language', async () => {
+    handlers.onDownloadChrome = vi.fn(async () => true);
+    const view = withSetup([]);
+    handlers.setupInfo = vi.fn(async () => ({ ready: [], chrome: 'downloadable' }));
+    view.setState({ status: 'error', code: 'chrome_download', title: '', text: '', truncated: false });
+    await flush();
+    root.querySelector<HTMLButtonElement>('[name="setup-chrome-download"]')!.click();
+    expect(handlers.onDownloadChrome).toHaveBeenCalledWith('en-US', expect.any(Function));
   });
 
   it('hides again once a summary runs', () => {

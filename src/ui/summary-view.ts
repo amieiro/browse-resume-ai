@@ -27,14 +27,18 @@ export interface SummaryViewHandlers {
    * With these, an error saying the chosen way is not set up at all (host_missing,
    * api_key_missing) shows the setup card instead: what already works, then the ways to set up.
    */
-  setupInfo?(): Promise<{ ready: ProviderId[] }>;
+  setupInfo?(): Promise<{ ready: ProviderId[]; chrome?: 'downloadable' | 'downloading' }>;
+  /** Downloads Chrome's model for the summary language; called inside the click. */
+  onDownloadChrome?(language: string, onProgress: (fraction: number) => void): Promise<boolean>;
   onUseProvider?(id: ProviderId): void;
   onSaveKey?: SetupCardDeps['onSaveKey'];
   onOpenGuide?(): void;
 }
 
 /** Errors that mean nothing is set up for the chosen provider. */
-const NOT_SET_UP = new Set(['host_missing', 'api_key_missing']);
+const NOT_SET_UP = new Set(['host_missing', 'api_key_missing', 'chrome_download', 'chrome_unsupported', 'chrome_language']);
+/** Of those, the ones that say why Chrome's model cannot be used, shown at the top of the card. */
+const WITH_REASON = new Set(['chrome_unsupported', 'chrome_language']);
 
 const LENGTHS: SummaryLength[] = ['short', 'medium', 'long'];
 
@@ -92,7 +96,12 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
   error.append(errorText, errorDetail, allowSite);
   const setupEnabled = Boolean(handlers.setupInfo && handlers.onUseProvider && handlers.onSaveKey && handlers.onOpenGuide);
   const setup = setupEnabled
-    ? createSetupCard({ onUse: (id) => handlers.onUseProvider!(id), onSaveKey: (id, input) => handlers.onSaveKey!(id, input), onOpenGuide: () => handlers.onOpenGuide!() })
+    ? createSetupCard({
+        onUse: (id) => handlers.onUseProvider!(id),
+        onSaveKey: (id, input) => handlers.onSaveKey!(id, input),
+        onOpenGuide: () => handlers.onOpenGuide!(),
+        ...(handlers.onDownloadChrome ? { onDownloadChrome: (onProgress: (f: number) => void) => handlers.onDownloadChrome!(settings.language, onProgress) } : {}),
+      })
     : null;
   const setupElement = setup?.element ?? el('section', { className: 'setup' });
   setupElement.hidden = true;
@@ -152,11 +161,12 @@ export function mountSummaryView(root: HTMLElement, initial: Settings, handlers:
     progress.hidden = !(s.status === 'running' && !s.text);
     const showSetup = Boolean(setup) && s.status === 'error' && NOT_SET_UP.has(s.code);
     error.hidden = s.status !== 'error' || showSetup;
+    if (showSetup) setup!.setReason(WITH_REASON.has(s.code) ? t(`error_${s.code}`) : null);
     if (showSetup && setupElement.hidden) {
       setup!.setReady([]);
       const check = ++setupCheck;
       void handlers.setupInfo!().then(
-        (info) => check === setupCheck && setup!.setReady(info.ready.filter((id) => id !== settings.provider)),
+        (info) => check === setupCheck && setup!.setReady(info.ready.filter((id) => id !== settings.provider), info.chrome),
         () => {},
       );
     }

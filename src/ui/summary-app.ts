@@ -8,6 +8,9 @@ import { API_PROVIDERS, loadSettings, saveSettings, type ProviderId } from '@/li
 import { getApiAccess } from '@/lib/api-access';
 import { requestApiAccess, type ApiSetupResult } from '@/lib/api-setup';
 import { pingHost } from '@/providers/native';
+import { chromeState } from '@/providers/chrome';
+import { downloadChromeModel } from '@/lib/chrome-model';
+import { isFirefoxBuild } from '@/lib/browser-kind';
 import { siteHost, sitePattern } from '@/lib/site-access';
 import type { SummaryState } from '@/lib/summarizer';
 import { bootPage } from './boot';
@@ -23,15 +26,24 @@ interface Options {
 
 const INSTALL_GUIDE = 'https://github.com/amieiro/browse-resume-ai#install';
 
-/** The providers that work now: the API ones with a saved key, and those the local component found. */
-async function readyProviders(): Promise<ProviderId[]> {
-  const [access, pong] = await Promise.all([getApiAccess().catch(() => ({})), pingHost({ ollama: true })]);
+/**
+ * The providers that work now (Chrome's model when downloaded, the API ones with a saved key, those
+ * the local component found), and whether Chrome's model can be downloaded for the summary language.
+ */
+async function setupInfo(): Promise<{ ready: ProviderId[]; chrome?: 'downloadable' | 'downloading' }> {
+  const settings = await loadSettings();
+  const [access, pong, chrome] = await Promise.all([
+    getApiAccess().catch(() => ({})),
+    pingHost({ ollama: true }),
+    isFirefoxBuild() ? Promise.resolve('unavailable' as const) : chromeState(settings.language).catch(() => 'unavailable' as const),
+  ]);
   const ready: ProviderId[] = [];
   if (pong?.claudeFound === true) ready.push('claude');
   if (pong?.codexFound === true) ready.push('codex');
   if (pong?.ollamaFound === true && !(Array.isArray(pong.ollamaModels) && pong.ollamaModels.length === 0)) ready.push('ollama');
+  if (chrome === 'available') ready.push('chrome');
   for (const id of API_PROVIDERS) if (id in access) ready.push(id);
-  return ready;
+  return { ready, ...(chrome === 'downloadable' || chrome === 'downloading' ? { chrome } : {}) };
 }
 
 async function activeTabId(): Promise<number | undefined> {
@@ -64,7 +76,8 @@ export async function startSummaryApp(root: HTMLElement, options: Options): Prom
     onOpenOptions: () => void browser.runtime.openOptionsPage(),
     onAsk: (question) => client.send({ type: 'ask', question }),
     onOpenHistory: () => void browser.tabs.create({ url: browser.runtime.getURL('/summary-history.html') }),
-    setupInfo: async () => ({ ready: await readyProviders() }),
+    setupInfo,
+    ...(isFirefoxBuild() ? {} : { onDownloadChrome: (language: string, onProgress: (f: number) => void) => downloadChromeModel(language, onProgress) }),
     onUseProvider: (id) => {
       void saveSettings({ provider: id }).then(() => client.send({ type: 'start', force: true }));
     },

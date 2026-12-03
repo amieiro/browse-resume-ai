@@ -8,6 +8,8 @@ export interface SetupCardDeps {
   /** Called inside the Save click, so it can ask the browser for the API's address at once. */
   onSaveKey(id: ApiProviderId, input: { key: string; baseUrl?: string; model?: string }): Promise<{ ok: true } | { ok: false; code: string }>;
   onOpenGuide(): void;
+  /** Downloads Chrome's model; called inside the click. Resolves to whether it is ready. */
+  onDownloadChrome?(onProgress: (fraction: number) => void): Promise<boolean>;
 }
 
 const SERVICES: ApiProviderId[] = ['anthropic', 'openai', 'compatible'];
@@ -25,6 +27,48 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string,
  */
 export function createSetupCard(deps: SetupCardDeps) {
   const ready = el('div', { className: 'setup-ready' });
+  const reason = el('p', { className: 'setup-reason' });
+  reason.hidden = true;
+
+  // Chrome's built-in model, when it can be downloaded: free and on this computer, so it comes first.
+  const chromeButton = el('button', { type: 'button', name: 'setup-chrome-download', className: 'primary', textContent: t('setup_chrome_download') });
+  const chromeBar = el('progress', { max: 1, value: 0 });
+  chromeBar.hidden = true;
+  const chromeStatus = el('p', { className: 'setup-chrome-status' });
+  chromeStatus.hidden = true;
+  const chrome = el(
+    'div',
+    { className: 'setup-chrome setup-way' },
+    el('h3', { textContent: t('setup_chrome') }),
+    el('p', { textContent: t('setup_chrome_help') }),
+    chromeButton,
+    chromeBar,
+    chromeStatus,
+  );
+  chrome.hidden = true;
+  const showProgress = (fraction: number) => {
+    chromeBar.hidden = false;
+    chromeBar.value = fraction;
+    chromeStatus.hidden = false;
+    chromeStatus.textContent = t('setup_chrome_downloading').replace('{percent}', `${Math.round(fraction * 100)} %`);
+  };
+  chromeButton.addEventListener('click', () => {
+    if (!deps.onDownloadChrome) return;
+    chromeButton.disabled = true;
+    // Called at once: Chrome starts the download only inside the click.
+    void deps
+      .onDownloadChrome(showProgress)
+      .then((done) => {
+        if (done) return deps.onUse('chrome');
+        chromeBar.hidden = true;
+        chromeStatus.hidden = false;
+        chromeStatus.textContent = t('setup_chrome_failed');
+      }, () => {
+        chromeStatus.hidden = false;
+        chromeStatus.textContent = t('setup_chrome_failed');
+      })
+      .finally(() => (chromeButton.disabled = false));
+  });
 
   const guide = el('button', { type: 'button', name: 'setup-guide', textContent: t('setup_guide') });
   guide.addEventListener('click', () => deps.onOpenGuide());
@@ -79,7 +123,9 @@ export function createSetupCard(deps: SetupCardDeps) {
     'section',
     { className: 'setup' },
     el('h2', { textContent: t('setup_title') }),
+    reason,
     ready,
+    chrome,
     el('div', { className: 'setup-way' }, el('h3', { textContent: t('setup_subscription') }), el('p', { textContent: t('setup_subscription_help') }), guide),
     el(
       'div',
@@ -93,8 +139,17 @@ export function createSetupCard(deps: SetupCardDeps) {
 
   return {
     element,
-    /** The providers that already work (the current one left out by the caller). */
-    setReady(ids: ProviderId[]) {
+    /** Why the chosen way cannot be used (Chrome's model), or null. */
+    setReason(text: string | null) {
+      reason.textContent = text ?? '';
+      reason.hidden = !text;
+    },
+    /**
+     * The providers that already work (the current one left out by the caller), and whether
+     * Chrome's model can be downloaded.
+     */
+    setReady(ids: ProviderId[], chromeState?: 'downloadable' | 'downloading') {
+      chrome.hidden = !chromeState || !deps.onDownloadChrome;
       ready.replaceChildren(
         ...ids.map((id) => {
           const text = isApiProvider(id) ? t('setup_use_key').replace('{provider}', providerLabel(id)) : t('setup_use').replace('{provider}', localProviderLabel(id));
