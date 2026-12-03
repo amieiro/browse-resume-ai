@@ -17,6 +17,12 @@ export type SummaryErrorCode =
   | 'ollama_missing'
   | 'ollama_model_missing'
   | 'usage_limit'
+  | 'api_key_missing'
+  | 'api_key_invalid'
+  | 'api_permission'
+  | 'api_model_missing'
+  | 'api_rate_limited'
+  | 'api_unreachable'
   | 'provider_failed';
 
 export class SummaryError extends Error {

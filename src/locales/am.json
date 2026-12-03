@@ -86,5 +86,11 @@
   "options_style_add": "ስልት ያክሉ",
   "options_provider_anthropic": "Anthropic API (API key)",
   "options_provider_openai": "OpenAI API (API key)",
-  "options_provider_compatible": "OpenAI-compatible API (API key)"
+  "options_provider_compatible": "OpenAI-compatible API (API key)",
+  "error_api_key_missing": "No API key is saved for this provider. Add one below or in the settings.",
+  "error_api_key_invalid": "The provider rejected the API key. Check it in the settings.",
+  "error_api_permission": "The extension needs access to the provider's address to use this key. Save the key again in the settings.",
+  "error_api_model_missing": "The provider doesn't offer this model. Choose another one.",
+  "error_api_rate_limited": "The provider is limiting requests or your credit ran out. Try again later or check your account.",
+  "error_api_unreachable": "The provider can't be reached. Check the connection and the address."
 }
