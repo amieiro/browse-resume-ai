@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "در حال دانلود… {percent}",
   "setup_chrome_failed": "دانلود کامل نشد. دوباره کوشش کنید.",
   "options_chrome_download": "دانلود مدل",
-  "options_api_grant": "اجازهٔ دسترسی به {host}"
+  "options_api_grant": "اجازهٔ دسترسی به {host}",
+  "options_close_panel": "بستن پنل کناری وقتی زبانه به صفحهٔ دیگری می‌رود"
 }

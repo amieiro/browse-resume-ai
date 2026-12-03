@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Baixando… {percent}",
   "setup_chrome_failed": "O download não terminou. Tente novamente.",
   "options_chrome_download": "Baixar modelo",
-  "options_api_grant": "Permitir acesso a {host}"
+  "options_api_grant": "Permitir acesso a {host}",
+  "options_close_panel": "Fechar o painel lateral quando a aba for para outra página"
 }

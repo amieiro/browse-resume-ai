@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Laster ned… {percent}",
   "setup_chrome_failed": "Nedlastingen ble ikke fullført. Prøv igjen.",
   "options_chrome_download": "Last ned modell",
-  "options_api_grant": "Tillat tilgang til {host}"
+  "options_api_grant": "Tillat tilgang til {host}",
+  "options_close_panel": "Lukk sidepanelet når fanen går til en annen side"
 }

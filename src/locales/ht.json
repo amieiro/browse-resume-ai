@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ap telechaje… {percent}",
   "setup_chrome_failed": "Telechajman an pa fini. Eseye ankò.",
   "options_chrome_download": "Telechaje modèl la",
-  "options_api_grant": "Pèmèt aksè nan {host}"
+  "options_api_grant": "Pèmèt aksè nan {host}",
+  "options_close_panel": "Fèmen panno bò kote a lè onglè a ale sou yon lòt paj"
 }

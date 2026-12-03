@@ -179,6 +179,10 @@ describe("Chrome's built-in model", () => {
     setFirefoxBuild(false);
   });
 
+  it('closes the side panel on another page by default', () => {
+    expect(defaultSettings('en').closePanelOnNavigate).toBe(true);
+  });
+
   it('is the default provider in Chrome, with its one model', () => {
     const d = defaultSettings('en');
     expect(d.provider).toBe('chrome');

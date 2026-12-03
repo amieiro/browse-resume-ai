@@ -161,6 +161,10 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
     styleList.querySelector<HTMLInputElement>(`input[name="style-name-${settings.customStyles.length - 1}"]`)?.focus();
   });
 
+  // Chrome only (Firefox's sidebar is one for the whole window, which it does not let close by itself).
+  const closePanel = el('input', { type: 'checkbox', name: 'closePanelOnNavigate', id: 'closePanelOnNavigate', checked: settings.closePanelOnNavigate });
+  closePanel.addEventListener('change', () => deps.onSave({ closePanelOnNavigate: closePanel.checked }));
+
   const keepHistory = el('input', { type: 'checkbox', name: 'keepHistory', id: 'keepHistory', checked: settings.keepHistory });
   keepHistory.addEventListener('change', () => deps.onSave({ keepHistory: keepHistory.checked }));
   const historyControls = el('div', { className: 'history-option' }, keepHistory);
@@ -263,6 +267,7 @@ export function mountOptionsView(root: HTMLElement, initial: Settings, deps: Opt
       el('legend', { textContent: t('options_defaults') }),
       row(t('options_ui_language'), uiLanguage),
       row(t('options_display_mode'), displayMode),
+      ...(deps.chromeState !== undefined ? [row(t('options_close_panel'), closePanel)] : []),
       row(t('ui_provider'), provider),
       row(t('ui_length'), length),
       row(t('ui_language'), language),

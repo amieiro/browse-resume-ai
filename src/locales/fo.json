@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Tekur niður… {percent}",
   "setup_chrome_failed": "Niðurtøkan bleiv ikki liðug. Royn aftur.",
   "options_chrome_download": "Tak myndilin niður",
-  "options_api_grant": "Loyv atgongd til {host}"
+  "options_api_grant": "Loyv atgongd til {host}",
+  "options_close_panel": "Lat síðuteigin aftur, tá ið fanin fer til eina aðra síðu"
 }

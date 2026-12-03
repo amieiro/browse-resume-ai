@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Owth iskarga… {percent}",
   "setup_chrome_failed": "Ny worfennas an iskargans. Assayewgh arta.",
   "options_chrome_download": "Iskarga model",
-  "options_api_grant": "Gasa hedhas dhe {host}"
+  "options_api_grant": "Gasa hedhas dhe {host}",
+  "options_close_panel": "Degea an panel tenewan pan a'n tab dhe folen arall"
 }

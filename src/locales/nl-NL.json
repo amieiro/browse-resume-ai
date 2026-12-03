@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Downloaden… {percent}",
   "setup_chrome_failed": "De download is niet voltooid. Probeer het opnieuw.",
   "options_chrome_download": "Model downloaden",
-  "options_api_grant": "Toegang tot {host} toestaan"
+  "options_api_grant": "Toegang tot {host} toestaan",
+  "options_close_panel": "Zijpaneel sluiten wanneer het tabblad naar een andere pagina gaat"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "دادەگیرێت… {percent}",
   "setup_chrome_failed": "داگرتنەکە تەواو نەبوو. دووبارە هەوڵ بدەرەوە.",
   "options_chrome_download": "داگرتنی مۆدێل",
-  "options_api_grant": "ڕێگەدان بە دەستگەیشتن بە {host}"
+  "options_api_grant": "ڕێگەدان بە دەستگەیشتن بە {host}",
+  "options_close_panel": "داخستنی پانێڵی لاتەنیشت کاتێک تابەکە دەچێتە پەڕەیەکی تر"
 }

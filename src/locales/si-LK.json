@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "බාගත වෙමින්… {percent}",
   "setup_chrome_failed": "බාගැනීම අවසන් නොවීය. නැවත උත්සාහ කරන්න.",
   "options_chrome_download": "ආකෘතිය බාගත කරන්න",
-  "options_api_grant": "{host} වෙත ප්‍රවේශයට ඉඩ දෙන්න"
+  "options_api_grant": "{host} වෙත ප්‍රවේශයට ඉඩ දෙන්න",
+  "options_close_panel": "ටැබය වෙනත් පිටුවකට ගිය විට පැති පුවරුව වසන්න"
 }

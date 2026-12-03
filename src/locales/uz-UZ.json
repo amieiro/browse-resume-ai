@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Yuklab olinmoqda… {percent}",
   "setup_chrome_failed": "Yuklab olish tugamadi. Qayta urinib ko‘ring.",
   "options_chrome_download": "Modelni yuklab olish",
-  "options_api_grant": "{host} ga kirishga ruxsat berish"
+  "options_api_grant": "{host} ga kirishga ruxsat berish",
+  "options_close_panel": "Varaq boshqa sahifaga o‘tganda yon panelni yopish"
 }

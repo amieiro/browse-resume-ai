@@ -33,6 +33,8 @@ export interface Settings {
   extraModels: Record<ProviderId, string[]>;
   /** Keep finished summaries in the history (on this computer only). */
   keepHistory: boolean;
+  /** Chrome: close the tab's side panel when the tab goes to another page. */
+  closePanelOnNavigate: boolean;
   /** The summary style: a built-in id or the id of a custom style. */
   style: string;
   /** Styles the user created: a name and an instruction for the model. */
@@ -65,6 +67,7 @@ export function defaultSettings(uiLanguage: string): Settings {
     },
     extraModels: { claude: [], codex: [], ollama: [], chrome: [], anthropic: [], openai: [], compatible: [] },
     keepHistory: true,
+    closePanelOnNavigate: true,
     style: STANDARD_STYLE,
     customStyles: [],
   };

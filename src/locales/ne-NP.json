@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "डाउनलोड हुँदैछ… {percent}",
   "setup_chrome_failed": "डाउनलोड पूरा भएन। फेरि प्रयास गर्नुहोस्।",
   "options_chrome_download": "मोडेल डाउनलोड गर्नुहोस्",
-  "options_api_grant": "{host} मा पहुँच अनुमति दिनुहोस्"
+  "options_api_grant": "{host} मा पहुँच अनुमति दिनुहोस्",
+  "options_close_panel": "ट्याब अर्को पेजमा जाँदा साइड प्यानल बन्द गर्नुहोस्"
 }

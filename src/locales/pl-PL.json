@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Pobieranie… {percent}",
   "setup_chrome_failed": "Pobieranie nie zostało ukończone. Spróbuj ponownie.",
   "options_chrome_download": "Pobierz model",
-  "options_api_grant": "Zezwól na dostęp do {host}"
+  "options_api_grant": "Zezwól na dostęp do {host}",
+  "options_close_panel": "Zamykaj panel boczny, gdy karta przejdzie na inną stronę"
 }

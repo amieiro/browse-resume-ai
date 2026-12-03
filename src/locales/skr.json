@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ڈاؤن لوڈ تھیندا پئے… {percent}",
   "setup_chrome_failed": "ڈاؤن لوڈ پورا نئیں تھیا۔ ول ولا کوشش کرو۔",
   "options_chrome_download": "ماڈل ڈاؤن لوڈ کرو",
-  "options_api_grant": "{host} تئیں رسائی دی اجازت ݙیو"
+  "options_api_grant": "{host} تئیں رسائی دی اجازت ݙیو",
+  "options_close_panel": "جڈاں ٹیب کہیں ٻئے صفحے تے ونڄے تاں سائیڈ پینل بند کرو"
 }

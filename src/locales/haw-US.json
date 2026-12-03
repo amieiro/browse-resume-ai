@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ke hoʻoiho nei… {percent}",
   "setup_chrome_failed": "ʻAʻole i pau ka hoʻoiho. E hoʻāʻo hou.",
   "options_chrome_download": "Hoʻoiho i ke kumu hoʻohālike",
-  "options_api_grant": "Ae i ke komo ʻana iā {host}"
+  "options_api_grant": "Ae i ke komo ʻana iā {host}",
+  "options_close_panel": "E pani i ka papa ʻaoʻao ke hele ka ʻaoʻao kāwele i kekahi ʻaoʻao ʻē aʻe"
 }

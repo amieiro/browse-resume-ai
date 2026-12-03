@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Notiek lejupielāde… {percent}",
   "setup_chrome_failed": "Lejupielāde netika pabeigta. Mēģiniet vēlreiz.",
   "options_chrome_download": "Lejupielādēt modeli",
-  "options_api_grant": "Atļaut piekļuvi {host}"
+  "options_api_grant": "Atļaut piekļuvi {host}",
+  "options_close_panel": "Aizvērt sānu paneli, kad cilne pāriet uz citu lapu"
 }

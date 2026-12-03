@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Preuzimanje… {percent}",
   "setup_chrome_failed": "Preuzimanje nije dovršeno. Pokušajte ponovno.",
   "options_chrome_download": "Preuzmi model",
-  "options_api_grant": "Dopusti pristup adresi {host}"
+  "options_api_grant": "Dopusti pristup adresi {host}",
+  "options_close_panel": "Zatvori bočnu ploču kada kartica prijeđe na drugu stranicu"
 }

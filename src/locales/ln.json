@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ezali kokitisa… {percent}",
   "setup_chrome_failed": "Bokitisi esílí té. Meká lisúsu.",
   "options_chrome_download": "Kitisa modɛ́lɛ",
-  "options_api_grant": "Pesá nzela ya kokóta na {host}"
+  "options_api_grant": "Pesá nzela ya kokóta na {host}",
+  "options_close_panel": "Kanga etando ya mopanzi ntango onglet ekei na lokasa mosusu"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Aaneqarpoq… {percent}",
   "setup_chrome_failed": "Aaneqarnera naammassinngilaq. Misileqqiguk.",
   "options_chrome_download": "Model aaguk",
-  "options_api_grant": "{host} atorneqarsinnaatinneqarli"
+  "options_api_grant": "{host} atorneqarsinnaatinneqarli",
+  "options_close_panel": "Sinaani paneli matuguk iginnermi quppernermut allamut ingerlaguni"
 }

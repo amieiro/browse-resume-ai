@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "डाउनलोड हो रहा है… {percent}",
   "setup_chrome_failed": "डाउनलोड पूरा नहीं हुआ। फिर से कोशिश करें।",
   "options_chrome_download": "मॉडल डाउनलोड करें",
-  "options_api_grant": "{host} तक पहुँच की अनुमति दें"
+  "options_api_grant": "{host} तक पहुँच की अनुमति दें",
+  "options_close_panel": "टैब के किसी दूसरे पेज पर जाने पर साइड पैनल बंद करें"
 }

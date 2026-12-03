@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "다운로드 중… {percent}",
   "setup_chrome_failed": "다운로드가 완료되지 않았습니다. 다시 시도하세요.",
   "options_chrome_download": "모델 다운로드",
-  "options_api_grant": "{host} 접근 허용"
+  "options_api_grant": "{host} 접근 허용",
+  "options_close_panel": "탭이 다른 페이지로 이동하면 측면 패널 닫기"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Deschargante… {percent}",
   "setup_chrome_failed": "La deschargo ne finis. Probez itere.",
   "options_chrome_download": "Deschargar modelo",
-  "options_api_grant": "Permisar aceso a {host}"
+  "options_api_grant": "Permisar aceso a {host}",
+  "options_close_panel": "Klozar la latera panelo kande la tabo iras a altra pagino"
 }

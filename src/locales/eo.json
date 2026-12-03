@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Elŝutante… {percent}",
   "setup_chrome_failed": "La elŝuto ne finiĝis. Provu denove.",
   "options_chrome_download": "Elŝuti modelon",
-  "options_api_grant": "Permesi aliron al {host}"
+  "options_api_grant": "Permesi aliron al {host}",
+  "options_close_panel": "Fermi la flankan panelon kiam la langeto iras al alia paĝo"
 }

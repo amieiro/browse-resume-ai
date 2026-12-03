@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import { catalogDeps } from '@/lib/catalog-deps';
 import { applyDisplayMode, openTabPanel } from '@/lib/display-mode';
+import { forgetPanelPage, panelAfterLoad, panelPageOf, rememberPanelPage } from '@/lib/panel-pages';
 import { addToHistory, updateHistoryQuestions } from '@/lib/history';
 import { extractFromTab, selectionFromTab } from '@/lib/injection';
 import { menuTitles } from '@/lib/menu-strings';
@@ -69,17 +70,19 @@ export default defineBackground(() => {
   void syncSettings();
 
   /** Opens the side panel (Chrome) or the sidebar (Firefox); only inside a user gesture. */
-  const openSidePanel = (tabId: number) => {
+  const openSidePanel = (tabId: number, url?: string) => {
     if (import.meta.env.FIREFOX) {
       (browser as unknown as { sidebarAction: { open(): Promise<void> } }).sidebarAction.open().catch(() => {});
     } else {
       openTabPanel(browser.sidePanel, tabId);
+      // The page it belongs to: it closes when the tab goes to another one (lib/panel-pages.ts).
+      void rememberPanelPage(tabId, url);
     }
   };
   /** Opens the summary view for a tab; must run inside the user gesture, before any await. */
-  const openView = (tabId: number) => {
+  const openView = (tabId: number, url?: string) => {
     if (displayMode === 'popup') browser.action.openPopup().catch(() => {});
-    else openSidePanel(tabId);
+    else openSidePanel(tabId, url);
   };
   const announce = (tabId: number) => {
     const started: SummaryStartedBroadcast = { type: 'summary-started', tabId };
@@ -89,14 +92,14 @@ export default defineBackground(() => {
   // Fires only in side panel mode (no popup set): a click on the icon or the keyboard shortcut.
   browser.action.onClicked.addListener((tab) => {
     if (tab.id === undefined) return;
-    openSidePanel(tab.id);
+    openSidePanel(tab.id, tab.url);
     void summarizer.start(tab.id, { force: false });
     announce(tab.id);
   });
 
   browser.contextMenus.onClicked.addListener((info, tab) => {
     if (tab?.id === undefined) return;
-    openView(tab.id);
+    openView(tab.id, info.pageUrl ?? tab.url);
     if (info.menuItemId === MENU_SELECTION) {
       void summarizer.startSelection(tab.id, {
         url: info.pageUrl ?? tab.url ?? '',
@@ -124,7 +127,29 @@ export default defineBackground(() => {
     port.onDisconnect.addListener(unsubscribe);
   });
 
-  browser.tabs.onRemoved.addListener((tabId) => summarizer.forget(tabId));
+  browser.tabs.onRemoved.addListener((tabId) => {
+    summarizer.forget(tabId);
+    void forgetPanelPage(tabId);
+  });
+
+  // Chrome: a tab's side panel belongs to its page; when the tab ends on another page, it closes.
+  if (!import.meta.env.FIREFOX) {
+    browser.tabs.onUpdated.addListener((tabId, info) => {
+      if (info.status !== 'complete') return;
+      void panelAfterLoad(tabId, {
+        enabled: async () => displayMode === 'sidepanel' && (await loadSettings()).closePanelOnNavigate !== false,
+        pageOf: panelPageOf,
+        readUrl: async (id) => {
+          const [result] = await browser.scripting.executeScript({ target: { tabId: id }, func: () => location.href }).catch(() => []);
+          return typeof result?.result === 'string' ? result.result : null;
+        },
+        close: async (id) => {
+          await browser.sidePanel.setOptions({ tabId: id, enabled: false }).catch(() => {});
+          await forgetPanelPage(id);
+        },
+      });
+    });
+  }
 
   // An API key saved from the summary view: finished here, so a popup closed by the permission
   // prompt does not lose it; then the tab is summarized with it.

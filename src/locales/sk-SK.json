@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Sťahuje sa… {percent}",
   "setup_chrome_failed": "Sťahovanie sa nedokončilo. Skúste to znova.",
   "options_chrome_download": "Stiahnuť model",
-  "options_api_grant": "Povoliť prístup k {host}"
+  "options_api_grant": "Povoliť prístup k {host}",
+  "options_close_panel": "Zatvoriť bočný panel, keď karta prejde na inú stránku"
 }

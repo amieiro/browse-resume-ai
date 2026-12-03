@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Telecargament… {percent}",
   "setup_chrome_failed": "Lo telecargament s'es pas acabat. Ensajatz tornarmai.",
   "options_chrome_download": "Telecargar lo modèl",
-  "options_api_grant": "Permetre l'accès a {host}"
+  "options_api_grant": "Permetre l'accès a {host}",
+  "options_close_panel": "Tampar lo panèl lateral quand l'onglet va a una autra pagina"
 }

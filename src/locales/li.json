@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Downloade… {percent}",
   "setup_chrome_failed": "De download is neet aafgeraak. Perbeer 't opnuuj.",
   "options_chrome_download": "Model downloade",
-  "options_api_grant": "Touwgaank tot {host} touwstaon"
+  "options_api_grant": "Touwgaank tot {host} touwstaon",
+  "options_close_panel": "Zijpaneel sluite es 't tabblaad nao 'n anger pagina geit"
 }

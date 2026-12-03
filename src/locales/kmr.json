@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Tê daxistin… {percent}",
   "setup_chrome_failed": "Daxistin neqediya. Dîsa biceribîne.",
   "options_chrome_download": "Modelê daxîne",
-  "options_api_grant": "Destûrê bide gihîştina {host}"
+  "options_api_grant": "Destûrê bide gihîştina {host}",
+  "options_close_panel": "Dema ku tab diçe rûpeleke din, panela kêlekê bigire"
 }

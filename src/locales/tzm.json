@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ⴰⵔ ⵉⵜⵜⵓⵙⵙⴰⴳⵎ… {percent}",
   "setup_chrome_failed": "ⵓⵔ ⵉⴽⵎⵉⵍ ⵓⵙⵙⴰⴳⵎ. ⴰⵍⵙ ⴰⵔⵎ.",
   "options_chrome_download": "ⴰⴳⵎ ⴰⵎⵓⴷⵉⵍ",
-  "options_api_grant": "ⴰⵊⵊ ⴰⴷ ⵢⵉⵍⵉ ⵓⴽⵛⵛⵎ ⵖⵔ {host}"
+  "options_api_grant": "ⴰⵊⵊ ⴰⴷ ⵢⵉⵍⵉ ⵓⴽⵛⵛⵎ ⵖⵔ {host}",
+  "options_close_panel": "ⵇⵇⵏ ⵜⴰⴼⵍⵡⵉⵜ ⵜⴰⵎⴷⴷⴰⴷⵜ ⵎⵍⵎⵉ ⵜⵔⴰⵃ ⵜⵙⴽⴽⵉⵔⵜ ⵙ ⵜⴰⵙⵏⴰ ⵢⴰⴹⵏ"
 }

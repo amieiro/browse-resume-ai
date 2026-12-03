@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Laddar ned… {percent}",
   "setup_chrome_failed": "Nedladdningen slutfördes inte. Försök igen.",
   "options_chrome_download": "Ladda ned modellen",
-  "options_api_grant": "Tillåt åtkomst till {host}"
+  "options_api_grant": "Tillåt åtkomst till {host}",
+  "options_close_panel": "Stäng sidopanelen när fliken går till en annan sida"
 }

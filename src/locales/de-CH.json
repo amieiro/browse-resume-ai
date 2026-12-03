@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Wird heruntergeladen… {percent}",
   "setup_chrome_failed": "Der Download wurde nicht abgeschlossen. Versuche es erneut.",
   "options_chrome_download": "Modell herunterladen",
-  "options_api_grant": "Zugriff auf {host} erlauben"
+  "options_api_grant": "Zugriff auf {host} erlauben",
+  "options_close_panel": "Seitenleiste schliessen, wenn der Tab zu einer anderen Seite wechselt"
 }

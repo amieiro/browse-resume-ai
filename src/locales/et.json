@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Allalaadimine… {percent}",
   "setup_chrome_failed": "Allalaadimine ei lõppenud. Proovi uuesti.",
   "options_chrome_download": "Laadi mudel alla",
-  "options_api_grant": "Luba juurdepääs aadressile {host}"
+  "options_api_grant": "Luba juurdepääs aadressile {host}",
+  "options_close_panel": "Sulge külgpaneel, kui vaheleht läheb teisele lehele"
 }

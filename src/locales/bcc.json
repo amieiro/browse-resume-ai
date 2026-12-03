@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ڈاؤنلوڈ بوگ ءَ اِنت… {percent}",
   "setup_chrome_failed": "ڈاؤنلوڈ سرجم نہ بوت. پدا کوشست کن.",
   "options_chrome_download": "ماڈلءَ ڈاؤنلوڈ کن",
-  "options_api_grant": "{host} ءَ رسگ ءِ اجازت بدئے"
+  "options_api_grant": "{host} ءَ رسگ ءِ اجازت بدئے",
+  "options_close_panel": "وہدے کہ ٹیب دگہ تاکدیمیا رئوت، کشی پینلا بند کن"
 }

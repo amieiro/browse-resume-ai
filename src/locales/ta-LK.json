@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "பதிவிறக்குகிறது… {percent}",
   "setup_chrome_failed": "பதிவிறக்கம் முடியவில்லை. மீண்டும் முயலவும்.",
   "options_chrome_download": "மாதிரியைப் பதிவிறக்கு",
-  "options_api_grant": "{host} ஐ அணுக அனுமதி"
+  "options_api_grant": "{host} ஐ அணுக அனுமதி",
+  "options_close_panel": "தாவல் வேறு பக்கத்துக்குச் செல்லும்போது பக்கப் பேனலை மூடு"
 }

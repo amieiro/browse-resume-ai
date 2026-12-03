@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ଡାଉନଲୋଡ ହେଉଛି… {percent}",
   "setup_chrome_failed": "ଡାଉନଲୋଡ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "options_chrome_download": "ମଡେଲ ଡାଉନଲୋଡ କରନ୍ତୁ",
-  "options_api_grant": "{host} କୁ ପ୍ରବେଶ ଅନୁମତି ଦିଅନ୍ତୁ"
+  "options_api_grant": "{host} କୁ ପ୍ରବେଶ ଅନୁମତି ଦିଅନ୍ତୁ",
+  "options_close_panel": "ଟ୍ୟାବ ଅନ୍ୟ ପୃଷ୍ଠାକୁ ଗଲେ ପାର୍ଶ୍ୱ ପ୍ୟାନେଲ ବନ୍ଦ କରନ୍ତୁ"
 }

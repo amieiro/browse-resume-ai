@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… {percent}",
   "setup_chrome_failed": "ಡೌನ್‌ಲೋಡ್ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "options_chrome_download": "ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-  "options_api_grant": "{host} ಗೆ ಪ್ರವೇಶ ಅನುಮತಿಸಿ"
+  "options_api_grant": "{host} ಗೆ ಪ್ರವೇಶ ಅನುಮತಿಸಿ",
+  "options_close_panel": "ಟ್ಯಾಬ್ ಬೇರೆ ಪುಟಕ್ಕೆ ಹೋದಾಗ ಸೈಡ್ ಪ್ಯಾನಲ್ ಮುಚ್ಚಿ"
 }

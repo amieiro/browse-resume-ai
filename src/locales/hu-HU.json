@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Letöltés… {percent}",
   "setup_chrome_failed": "A letöltés nem fejeződött be. Próbáld újra.",
   "options_chrome_download": "Modell letöltése",
-  "options_api_grant": "Hozzáférés engedélyezése ehhez: {host}"
+  "options_api_grant": "Hozzáférés engedélyezése ehhez: {host}",
+  "options_close_panel": "Oldalsó panel bezárása, amikor a lap egy másik oldalra lép"
 }

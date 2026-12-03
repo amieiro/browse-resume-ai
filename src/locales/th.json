@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "กำลังดาวน์โหลด… {percent}",
   "setup_chrome_failed": "ดาวน์โหลดไม่เสร็จ โปรดลองอีกครั้ง",
   "options_chrome_download": "ดาวน์โหลดโมเดล",
-  "options_api_grant": "อนุญาตให้เข้าถึง {host}"
+  "options_api_grant": "อนุญาตให้เข้าถึง {host}",
+  "options_close_panel": "ปิดแผงด้านข้างเมื่อแท็บไปยังหน้าอื่น"
 }

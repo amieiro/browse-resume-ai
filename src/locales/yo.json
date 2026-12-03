@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ó ń ṣe ìgbàsílẹ̀… {percent}",
   "setup_chrome_failed": "Ìgbàsílẹ̀ náà kò parí. Gbìyànjú lẹ́ẹ̀kan sí i.",
   "options_chrome_download": "Ṣe ìgbàsílẹ̀ àwòṣe",
-  "options_api_grant": "Gbà láàyè láti wọlé sí {host}"
+  "options_api_grant": "Gbà láàyè láti wọlé sí {host}",
+  "options_close_panel": "Pa pánẹ́ẹ̀lì ẹ̀gbẹ́ nígbà tí táàbù bá lọ sí ojú-ìwé mìíràn"
 }

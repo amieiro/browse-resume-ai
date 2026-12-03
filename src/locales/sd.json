@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ڊائونلوڊ ٿي رهيو آهي… {percent}",
   "setup_chrome_failed": "ڊائونلوڊ مڪمل نه ٿيو. ٻيهر ڪوشش ڪريو.",
   "options_chrome_download": "ماڊل ڊائونلوڊ ڪريو",
-  "options_api_grant": "{host} تائين رسائي جي اجازت ڏيو"
+  "options_api_grant": "{host} تائين رسائي جي اجازت ڏيو",
+  "options_close_panel": "جڏهن ٽيب ٻئي صفحي ڏانهن وڃي ته سائيڊ پينل بند ڪريو"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ائندیریلیر… {percent}",
   "setup_chrome_failed": "ائندیرمه قورتارمادی. یئنیدن چالیشین.",
   "options_chrome_download": "مودلی ائندیر",
-  "options_api_grant": "{host} آدرسینه گیریشه ایجازه وئرین"
+  "options_api_grant": "{host} آدرسینه گیریشه ایجازه وئرین",
+  "options_close_panel": "سکمه باشقا صفحه‌یه گئدنده یان پانلی باغلا"
 }

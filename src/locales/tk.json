@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ýüklenýär… {percent}",
   "setup_chrome_failed": "Ýüklemek tamamlanmady. Gaýtadan synanyşyň.",
   "options_chrome_download": "Modeli ýükläp al",
-  "options_api_grant": "{host} adresine girmäge rugsat beriň"
+  "options_api_grant": "{host} adresine girmäge rugsat beriň",
+  "options_close_panel": "Goýmuk başga sahypa geçende gapdal paneli ýap"
 }

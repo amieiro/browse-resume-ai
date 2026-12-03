@@ -345,4 +345,18 @@ describe("Chrome's built-in model in the settings", () => {
     await mount(defaultSettings('en'), { chromeState: 'language' });
     expect(root.querySelector('[name="download-chrome"]')).toBeNull();
   });
+
+  it('has the setting to close the side panel on another page, in Chrome only', async () => {
+    await mount(defaultSettings('en'), { chromeState: 'available' });
+    const box = field<HTMLInputElement>('closePanelOnNavigate');
+    expect(box.checked).toBe(true);
+    box.checked = false;
+    box.dispatchEvent(new Event('change'));
+    expect(onSave).toHaveBeenCalledWith({ closePanelOnNavigate: false });
+  });
+
+  it('leaves that setting out in Firefox', async () => {
+    await mount();
+    expect(root.querySelector('[name="closePanelOnNavigate"]')).toBeNull();
+  });
 });

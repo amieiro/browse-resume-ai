@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Татаж байна… {percent}",
   "setup_chrome_failed": "Татаж дууссангүй. Дахин оролдоно уу.",
   "options_chrome_download": "Загвар татах",
-  "options_api_grant": "{host}-д хандахыг зөвшөөрөх"
+  "options_api_grant": "{host}-д хандахыг зөвшөөрөх",
+  "options_close_panel": "Таб өөр хуудас руу шилжихэд хажуугийн самбарыг хаах"
 }

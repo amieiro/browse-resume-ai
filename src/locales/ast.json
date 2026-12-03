@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Baxando… {percent}",
   "setup_chrome_failed": "La descarga nun acabó. Vuelvi tentalo.",
   "options_chrome_download": "Baxar el modelu",
-  "options_api_grant": "Permitir l'accesu a {host}"
+  "options_api_grant": "Permitir l'accesu a {host}",
+  "options_close_panel": "Zarrar el panel llateral cuando la llingüeta vaya a otra páxina"
 }

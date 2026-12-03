@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "’Ga luchdadh a-nuas… {percent}",
   "setup_chrome_failed": "Cha deach an luchdadh a-nuas a choileanadh. Feuch ris a-rithist.",
   "options_chrome_download": "Luchdaich a-nuas am modail",
-  "options_api_grant": "Ceadaich inntrigeadh gu {host}"
+  "options_api_grant": "Ceadaich inntrigeadh gu {host}",
+  "options_close_panel": "Dùin am panail-taoibh nuair a thèid an taba gu duilleag eile"
 }

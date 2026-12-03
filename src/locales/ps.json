@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ښکته کېږي… {percent}",
   "setup_chrome_failed": "ښکته کول بشپړ نه شول. بیا هڅه وکړئ.",
   "options_chrome_download": "ماډل ښکته کړئ",
-  "options_api_grant": "{host} ته د لاسرسي اجازه ورکړئ"
+  "options_api_grant": "{host} ته د لاسرسي اجازه ورکړئ",
+  "options_close_panel": "کله چې ټب بلې پاڼې ته ولاړ شي، اړخیزه تخته وتړئ"
 }

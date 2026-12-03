@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Се презема… {percent}",
   "setup_chrome_failed": "Преземањето не заврши. Обидете се повторно.",
   "options_chrome_download": "Преземи модел",
-  "options_api_grant": "Дозволи пристап до {host}"
+  "options_api_grant": "Дозволи пристап до {host}",
+  "options_close_panel": "Затвори го страничниот панел кога картичката ќе премине на друга страница"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ściōngowanie… {percent}",
   "setup_chrome_failed": "Ściōngowanie sie niy skōńczyło. Sprōbuj zaś.",
   "options_chrome_download": "Ściōng model",
-  "options_api_grant": "Zezwōl na dostymp do {host}"
+  "options_api_grant": "Zezwōl na dostymp do {host}",
+  "options_close_panel": "Zawiyrej boczny panel, kej karta przejdzie na inkszo strōna"
 }

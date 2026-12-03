@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Memuat turun… {percent}",
   "setup_chrome_failed": "Muat turun tidak selesai. Cuba lagi.",
   "options_chrome_download": "Muat turun model",
-  "options_api_grant": "Benarkan akses ke {host}"
+  "options_api_grant": "Benarkan akses ke {host}",
+  "options_close_panel": "Tutup panel sisi apabila tab pergi ke halaman lain"
 }

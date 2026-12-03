@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Downloading… {percent}",
   "setup_chrome_failed": "The download didn't finish. Try again.",
   "options_chrome_download": "Download model",
-  "options_api_grant": "Allow access to {host}"
+  "options_api_grant": "Allow access to {host}",
+  "options_close_panel": "Close the side panel when the tab goes to another page"
 }

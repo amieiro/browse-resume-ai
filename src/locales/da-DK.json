@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Downloader… {percent}",
   "setup_chrome_failed": "Downloadet blev ikke færdigt. Prøv igen.",
   "options_chrome_download": "Download model",
-  "options_api_grant": "Tillad adgang til {host}"
+  "options_api_grant": "Tillad adgang til {host}",
+  "options_close_panel": "Luk sidepanelet, når fanen går til en anden side"
 }

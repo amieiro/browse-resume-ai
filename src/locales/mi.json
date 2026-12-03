@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Kei te tikiake… {percent}",
   "setup_chrome_failed": "Kāore i oti te tikiake. Ngana anō.",
   "options_chrome_download": "Tikiake te tauira",
-  "options_api_grant": "Tukua kia uru ki {host}"
+  "options_api_grant": "Tukua kia uru ki {host}",
+  "options_close_panel": "Katia te paewhiri taha ina neke te ripa ki tētahi atu whārangi"
 }

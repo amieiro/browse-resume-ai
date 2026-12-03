@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Iscarrighende… {percent}",
   "setup_chrome_failed": "S'iscarrigamentu no est acabbadu. Torra a proare.",
   "options_chrome_download": "Iscàrriga su modellu",
-  "options_api_grant": "Permite s'atzessu a {host}"
+  "options_api_grant": "Permite s'atzessu a {host}",
+  "options_close_panel": "Serra su pannellu laterale cando s'ischeda andat a un'àtera pàgina"
 }

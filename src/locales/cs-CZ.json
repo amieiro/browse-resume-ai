@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Stahování… {percent}",
   "setup_chrome_failed": "Stahování se nedokončilo. Zkuste to znovu.",
   "options_chrome_download": "Stáhnout model",
-  "options_api_grant": "Povolit přístup k {host}"
+  "options_api_grant": "Povolit přístup k {host}",
+  "options_close_panel": "Zavřít postranní panel, když karta přejde na jinou stránku"
 }

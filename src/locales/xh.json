@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Iyakhuphela… {percent}",
   "setup_chrome_failed": "Ukukhuphela akugqitywanga. Zama kwakhona.",
   "options_chrome_download": "Khuphela imodeli",
-  "options_api_grant": "Vumela ukufikelela ku-{host}"
+  "options_api_grant": "Vumela ukufikelela ku-{host}",
+  "options_close_panel": "Vala iphaneli esecaleni xa ithebhu isiya kwelinye iphepha"
 }

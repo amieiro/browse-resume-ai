@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "İndiriliyor… {percent}",
   "setup_chrome_failed": "İndirme tamamlanmadı. Tekrar deneyin.",
   "options_chrome_download": "Modeli indir",
-  "options_api_grant": "{host} erişimine izin ver"
+  "options_api_grant": "{host} erişimine izin ver",
+  "options_close_panel": "Sekme başka bir sayfaya geçtiğinde yan paneli kapat"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "በማውረድ ላይ… {percent}",
   "setup_chrome_failed": "ማውረዱ አልተጠናቀቀም። እንደገና ይሞክሩ።",
   "options_chrome_download": "ሞዴሉን አውርድ",
-  "options_api_grant": "የ{host} መዳረሻ ፍቀድ"
+  "options_api_grant": "የ{host} መዳረሻ ፍቀድ",
+  "options_close_panel": "ትሩ ወደ ሌላ ገጽ ሲሄድ የጎን ፓነሉን ዝጋ"
 }

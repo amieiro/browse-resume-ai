@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Боргирӣ… {percent}",
   "setup_chrome_failed": "Боргирӣ анҷом наёфт. Аз нав кӯшиш кунед.",
   "options_chrome_download": "Боргирии модел",
-  "options_api_grant": "Иҷозат додан ба дастрасӣ ба {host}"
+  "options_api_grant": "Иҷозат додан ба дастрасӣ ба {host}",
+  "options_close_panel": "Ҳангоми гузаштани варақа ба саҳифаи дигар лавҳаи паҳлӯиро пӯшидан"
 }

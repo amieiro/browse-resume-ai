@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ডাউনল'ড হৈ আছে… {percent}",
   "setup_chrome_failed": "ডাউনল'ড সম্পূৰ্ণ নহ'ল। পুনৰ চেষ্টা কৰক।",
   "options_chrome_download": "মডেল ডাউনল'ড কৰক",
-  "options_api_grant": "{host} লৈ প্ৰৱেশৰ অনুমতি দিয়ক"
+  "options_api_grant": "{host} লৈ প্ৰৱেশৰ অনুমতি দিয়ক",
+  "options_close_panel": "টেবখন আন পৃষ্ঠালৈ গ'লে পাৰ্শ্ব পেনেল বন্ধ কৰক"
 }

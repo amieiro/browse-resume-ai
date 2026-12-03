@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Жүктөлүүдө… {percent}",
   "setup_chrome_failed": "Жүктөө аягына чыккан жок. Кайра аракет кылыңыз.",
   "options_chrome_download": "Моделди жүктөп алуу",
-  "options_api_grant": "{host} дарегине кирүүгө уруксат берүү"
+  "options_api_grant": "{host} дарегине кирүүгө уруксат берүү",
+  "options_close_panel": "Өтмөк башка бетке өткөндө капталдагы панелди жабуу"
 }

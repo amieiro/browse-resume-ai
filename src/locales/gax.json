@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Buufamaa jira… {percent}",
   "setup_chrome_failed": "Buufachuun hin xumuramne. Irra deebi'ii yaali.",
   "options_chrome_download": "Moodeela buusi",
-  "options_api_grant": "{host} seenuu hayyami"
+  "options_api_grant": "{host} seenuu hayyami",
+  "options_close_panel": "Yeroo tabiin gara fuula biraa deemu paanela cinaa cufi"
 }

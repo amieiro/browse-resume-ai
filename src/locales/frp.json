@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Tèlèchargement… {percent}",
   "setup_chrome_failed": "Lo tèlèchargement at pas chavonâ. Tornâd èprovar.",
   "options_chrome_download": "Tèlèchargiér lo modèlo",
-  "options_api_grant": "Pèrmetre l'accès a {host}"
+  "options_api_grant": "Pèrmetre l'accès a {host}",
+  "options_close_panel": "Cllôre lo panél de flanc quand l'ongllèt passe a una ôtra pâge"
 }

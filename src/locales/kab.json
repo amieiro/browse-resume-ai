@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Asader… {percent}",
   "setup_chrome_failed": "Asader ur yemmid ara. Ɛreḍ tikkelt-nniḍen.",
   "options_chrome_download": "Sader tamudemt",
-  "options_api_grant": "Sireg anekcum ɣer {host}"
+  "options_api_grant": "Sireg anekcum ɣer {host}",
+  "options_close_panel": "Mdel agalis adisan mi ara yeddu yiccer ɣer usebter-nniḍen"
 }

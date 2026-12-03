@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "正在下载… {percent}",
   "setup_chrome_failed": "下载未完成。请重试。",
   "options_chrome_download": "下载模型",
-  "options_api_grant": "允许访问 {host}"
+  "options_api_grant": "允许访问 {host}",
+  "options_close_panel": "标签页跳转到其他页面时关闭侧边栏"
 }

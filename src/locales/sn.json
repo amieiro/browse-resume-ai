@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Kudhawunirodha… {percent}",
   "setup_chrome_failed": "Kudhawunirodha hakuna kupera. Edza zvakare.",
   "options_chrome_download": "Dhawunirodha modhi",
-  "options_api_grant": "Bvumira kuwana {host}"
+  "options_api_grant": "Bvumira kuwana {host}",
+  "options_close_panel": "Vhara paneru yeparutivi kana tebhu ikaenda kune rimwe peji"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ześěgujo se… {percent}",
   "setup_chrome_failed": "Ześěgnjenje njejo se dokóńcyło. Wopytajśo hyšći raz.",
   "options_chrome_download": "Model ześěgnuś",
-  "options_api_grant": "Pśistup k {host} dowóliś"
+  "options_api_grant": "Pśistup k {host} dowóliś",
+  "options_close_panel": "Bocny panel zacyniś, gaž rejtarik k drugemu bokoju źo"
 }

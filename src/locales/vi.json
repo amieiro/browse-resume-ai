@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Đang tải xuống… {percent}",
   "setup_chrome_failed": "Quá trình tải xuống chưa hoàn tất. Hãy thử lại.",
   "options_chrome_download": "Tải mô hình xuống",
-  "options_api_grant": "Cho phép truy cập {host}"
+  "options_api_grant": "Cho phép truy cập {host}",
+  "options_close_panel": "Đóng bảng điều khiển bên khi thẻ chuyển sang trang khác"
 }

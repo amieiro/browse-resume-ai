@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Po shkarkohet… {percent}",
   "setup_chrome_failed": "Shkarkimi s'përfundoi. Riprovoni.",
   "options_chrome_download": "Shkarko modelin",
-  "options_api_grant": "Lejo hyrjen në {host}"
+  "options_api_grant": "Lejo hyrjen në {host}",
+  "options_close_panel": "Mbyll panelin anësor kur skeda kalon në një faqe tjetër"
 }

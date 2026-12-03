@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Iyadawuniloda… {percent}",
   "setup_chrome_failed": "Kudawuniloda akuphelanga. Zama futsi.",
   "options_chrome_download": "Dawuniloda imodeli",
-  "options_api_grant": "Vumela kungena ku-{host}"
+  "options_api_grant": "Vumela kungena ku-{host}",
+  "options_close_panel": "Vala liphaneli lelisemaceleni nangabe ithebhu iya kulelinye likhasi"
 }

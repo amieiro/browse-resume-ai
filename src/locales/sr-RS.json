@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Преузимање… {percent}",
   "setup_chrome_failed": "Преузимање није завршено. Покушајте поново.",
   "options_chrome_download": "Преузми модел",
-  "options_api_grant": "Дозволи приступ {host}"
+  "options_api_grant": "Дозволи приступ {host}",
+  "options_close_panel": "Затвори бочну таблу када језичак пређе на другу страницу"
 }

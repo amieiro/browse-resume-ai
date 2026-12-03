@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Изтегляне… {percent}",
   "setup_chrome_failed": "Изтеглянето не завърши. Опитайте отново.",
   "options_chrome_download": "Изтегляне на модела",
-  "options_api_grant": "Разрешаване на достъп до {host}"
+  "options_api_grant": "Разрешаване на достъп до {host}",
+  "options_close_panel": "Затваряне на страничното меню, когато разделът премине към друга страница"
 }

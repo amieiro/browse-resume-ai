@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Nag-download… {percent}",
   "setup_chrome_failed": "Wala nahuman ang pag-download. Sulayi pag-usab.",
   "options_chrome_download": "I-download ang model",
-  "options_api_grant": "Tugoti ang pag-access sa {host}"
+  "options_api_grant": "Tugoti ang pag-access sa {host}",
+  "options_close_panel": "Isira ang side panel kon moadto ang tab sa laing panid"
 }

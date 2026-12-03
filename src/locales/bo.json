@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ཕབ་ལེན་བྱེད་བཞིན་པ… {percent}",
   "setup_chrome_failed": "ཕབ་ལེན་མཇུག་མ་རྫོགས། ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས།",
   "options_chrome_download": "དཔེ་དབྱིབས་ཕབ་ལེན།",
-  "options_api_grant": "{host} ལ་འཛུལ་སྤྱོད་ཀྱི་ཆོག་མཆན་སྤྲོད།"
+  "options_api_grant": "{host} ལ་འཛུལ་སྤྱོད་ཀྱི་ཆོག་མཆན་སྤྲོད།",
+  "options_close_panel": "ཤོག་བྱང་ཤོག་ངོས་གཞན་ཞིག་ལ་སོང་དུས་ཟུར་གྱི་ལྡེབ་ངོས་ཁ་རྒྱག"
 }

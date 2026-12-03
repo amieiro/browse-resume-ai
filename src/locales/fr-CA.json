@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Téléchargement… {percent}",
   "setup_chrome_failed": "Le téléchargement n'a pas abouti. Réessayez.",
   "options_chrome_download": "Télécharger le modèle",
-  "options_api_grant": "Autoriser l'accès à {host}"
+  "options_api_grant": "Autoriser l'accès à {host}",
+  "options_close_panel": "Fermer le panneau latéral quand l'onglet passe à une autre page"
 }

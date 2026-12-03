@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Drio descargar… {percent}",
   "setup_chrome_failed": "El descargamento no 'l xe finìo. Prova danovo.",
   "options_chrome_download": "Descarga el modelo",
-  "options_api_grant": "Parmeti l'aceso a {host}"
+  "options_api_grant": "Parmeti l'aceso a {host}",
+  "options_close_panel": "Sara el panel laterale co la scheda la va so n'antra pagina"
 }

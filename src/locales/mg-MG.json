@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Misintona… {percent}",
   "setup_chrome_failed": "Tsy vita ny fisintonana. Andramo indray.",
   "options_chrome_download": "Sintomy ny modely",
-  "options_api_grant": "Avelao hiditra amin'ny {host}"
+  "options_api_grant": "Avelao hiditra amin'ny {host}",
+  "options_close_panel": "Akatona ny takelaka amin'ny sisiny rehefa mankany amin'ny pejy hafa ny tabilao"
 }

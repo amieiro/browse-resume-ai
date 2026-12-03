@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Atsisiunčiama… {percent}",
   "setup_chrome_failed": "Atsisiuntimas nebaigtas. Bandykite dar kartą.",
   "options_chrome_download": "Atsisiųsti modelį",
-  "options_api_grant": "Leisti prieigą prie {host}"
+  "options_api_grant": "Leisti prieigą prie {host}",
+  "options_close_panel": "Uždaryti šoninį skydelį, kai skirtukas pereina į kitą puslapį"
 }

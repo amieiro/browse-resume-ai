@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ралгъæд кæны… {percent}",
   "setup_chrome_failed": "Ралгъæд нæ фæци. Ногæй бафæлвар.",
   "options_chrome_download": "Модель ралгъæд кæнын",
-  "options_api_grant": "{host}-мæ бацæуыны бар радтын"
+  "options_api_grant": "{host}-мæ бацæуыны бар радтын",
+  "options_close_panel": "Фæрсаг панел сæхгæнын, вкладкæ æндæр фарсмæ куы ацæуа"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Спампоўванне… {percent}",
   "setup_chrome_failed": "Спампоўванне не завяршылася. Паспрабуйце зноў.",
   "options_chrome_download": "Спампаваць мадэль",
-  "options_api_grant": "Дазволіць доступ да {host}"
+  "options_api_grant": "Дазволіць доступ да {host}",
+  "options_close_panel": "Закрываць бакавую панэль, калі ўкладка пераходзіць на іншую старонку"
 }

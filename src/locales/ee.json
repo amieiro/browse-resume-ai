@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ele eɖem ɖi… {percent}",
   "setup_chrome_failed": "Eɖeɖe ɖi la mewu enu o. Gadze agbagba.",
   "options_chrome_download": "Ɖe model la ɖi",
-  "options_api_grant": "Ɖe mɔ be woage ɖe {host} me"
+  "options_api_grant": "Ɖe mɔ be woage ɖe {host} me",
+  "options_close_panel": "Tu axadzi ƒe akpa ne tab la yi axa bubu dzi"
 }

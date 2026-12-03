@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "چۈشۈرۈۋاتىدۇ… {percent}",
   "setup_chrome_failed": "چۈشۈرۈش تاماملانمىدى. قايتا سىناڭ.",
   "options_chrome_download": "مودېلنى چۈشۈرۈش",
-  "options_api_grant": "{host} نى زىيارەت قىلىشقا رۇخسەت قىلىش"
+  "options_api_grant": "{host} نى زىيارەت قىلىشقا رۇخسەت قىلىش",
+  "options_close_panel": "بەتكۈچ باشقا بەتكە ئۆتكەندە يان تاختىنى تاقاش"
 }

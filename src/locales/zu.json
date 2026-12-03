@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Iyadawuniloda… {percent}",
   "setup_chrome_failed": "Ukudawuniloda akuqedanga. Zama futhi.",
   "options_chrome_download": "Dawuniloda imodeli",
-  "options_api_grant": "Vumela ukufinyelela ku-{host}"
+  "options_api_grant": "Vumela ukufinyelela ku-{host}",
+  "options_close_panel": "Vala iphaneli eseceleni uma ithebhu iya kwelinye ikhasi"
 }

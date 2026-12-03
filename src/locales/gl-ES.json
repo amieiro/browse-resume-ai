@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Descargando… {percent}",
   "setup_chrome_failed": "A descarga non rematou. Téntao de novo.",
   "options_chrome_download": "Descargar o modelo",
-  "options_api_grant": "Permitir o acceso a {host}"
+  "options_api_grant": "Permitir o acceso a {host}",
+  "options_close_panel": "Pechar o panel lateral cando a lapela vaia a outra páxina"
 }

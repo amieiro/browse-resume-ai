@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Descaregamento… {percent}",
   "setup_chrome_failed": "O descaregamento o no l'é finio. Preuva torna.",
   "options_chrome_download": "Descarega o modello",
-  "options_api_grant": "Permetti l'accesso a {host}"
+  "options_api_grant": "Permetti l'accesso a {host}",
+  "options_close_panel": "Særa o panello laterale quande a scheda a va a 'n'atra pagina"
 }

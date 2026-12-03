@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Prenašanje… {percent}",
   "setup_chrome_failed": "Prenos se ni končal. Poskusite znova.",
   "options_chrome_download": "Prenesi model",
-  "options_api_grant": "Dovoli dostop do {host}"
+  "options_api_grant": "Dovoli dostop do {host}",
+  "options_close_panel": "Zapri stransko ploščo, ko zavihek preide na drugo stran"
 }

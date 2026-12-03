@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Хачайданар… {percent}",
   "setup_chrome_failed": "Хачайдааһын бүппэтэ. Хаттаан холон.",
   "options_chrome_download": "Модели хачайдаа",
-  "options_api_grant": "{host} киирэргэ көҥүллээ"
+  "options_api_grant": "{host} киирэргэ көҥүллээ",
+  "options_close_panel": "Вкладка атын сирэйгэ көстөҕүнэ ойоҕос панели сап"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "A transferir… {percent}",
   "setup_chrome_failed": "A transferência não terminou. Tente novamente.",
   "options_chrome_download": "Transferir modelo",
-  "options_api_grant": "Permitir acesso a {host}"
+  "options_api_grant": "Permitir acesso a {host}",
+  "options_close_panel": "Fechar o painel lateral quando o separador muda para outra página"
 }

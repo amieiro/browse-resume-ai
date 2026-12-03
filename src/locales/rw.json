@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Kumanura… {percent}",
   "setup_chrome_failed": "Kumanura ntibyarangiye. Ongera ugerageze.",
   "options_chrome_download": "Manura moderi",
-  "options_api_grant": "Emera kugera kuri {host}"
+  "options_api_grant": "Emera kugera kuri {host}",
+  "options_close_panel": "Funga akanama ko ku ruhande igihe tabu ijya ku yindi paji"
 }

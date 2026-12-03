@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Waa la soo dejinayaa… {percent}",
   "setup_chrome_failed": "Soo dejintu ma dhammaan. Isku day mar kale.",
   "options_chrome_download": "Soo deji model-ka",
-  "options_api_grant": "Oggolow gelitaanka {host}"
+  "options_api_grant": "Oggolow gelitaanka {host}",
+  "options_close_panel": "Xir guddiga dhinaca marka tab-ku u guuro bog kale"
 }

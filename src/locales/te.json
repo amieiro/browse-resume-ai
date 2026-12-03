@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "డౌన్‌లోడ్ అవుతోంది… {percent}",
   "setup_chrome_failed": "డౌన్‌లోడ్ పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి.",
   "options_chrome_download": "మోడల్‌ను డౌన్‌లోడ్ చేయండి",
-  "options_api_grant": "{host} యాక్సెస్‌ను అనుమతించండి"
+  "options_api_grant": "{host} యాక్సెస్‌ను అనుమతించండి",
+  "options_close_panel": "ట్యాబ్ వేరే పేజీకి వెళ్ళినప్పుడు సైడ్ ప్యానెల్‌ను మూసివేయండి"
 }

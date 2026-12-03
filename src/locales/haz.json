@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "دانلود موشه… {percent}",
   "setup_chrome_failed": "دانلود تمام نشد. دوباره کوشش کو.",
   "options_chrome_download": "دانلود مدل",
-  "options_api_grant": "اجازه دسترسی به {host} ره بیدی"
+  "options_api_grant": "اجازه دسترسی به {host} ره بیدی",
+  "options_close_panel": "پنل کنار ره بسته کو وختی که زبانه د صفحهٔ دیگه موره"
 }

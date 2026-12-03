@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Ðò télécharger wɛ… {percent}",
   "setup_chrome_failed": "Téléchargement ɔ ma vɔ ǎ. Tɛ́n kpɔ́n ɖò vɔ.",
   "options_chrome_download": "Télécharger modɛ́li ɔ",
-  "options_api_grant": "Na gbè bo na byɔ {host} mɛ"
+  "options_api_grant": "Na gbè bo na byɔ {host} mɛ",
+  "options_close_panel": "Sú akpá sín panneau ɔ hwenu e onglet ɔ yì wema ɖevo jí é"
 }

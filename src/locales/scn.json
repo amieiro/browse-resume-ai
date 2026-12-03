@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Scaricamentu… {percent}",
   "setup_chrome_failed": "Lu scaricamentu nun finìu. Prova n'àutra vota.",
   "options_chrome_download": "Scarica lu mudellu",
-  "options_api_grant": "Pirmetti l'accessu a {host}"
+  "options_api_grant": "Pirmetti l'accessu a {host}",
+  "options_close_panel": "Chiui u pannellu lattrali quannu a scheda va a n'àutra pàggina"
 }

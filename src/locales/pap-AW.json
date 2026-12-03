@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Descargando… {percent}",
   "setup_chrome_failed": "E descarga no a terminá. Purba atrobe.",
   "options_chrome_download": "Descarga modelo",
-  "options_api_grant": "Permiti acceso na {host}"
+  "options_api_grant": "Permiti acceso na {host}",
+  "options_close_panel": "Cera e panel lateral ora e tab bai na otro pagina"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "डाउनल'ड जागासिनो दं… {percent}",
   "setup_chrome_failed": "डाउनल'डआ जोबाखै। फिन नाजा।",
   "options_chrome_download": "मडेल डाउनल'ड खालाम",
-  "options_api_grant": "{host} आव सोनो गनायथि हो"
+  "options_api_grant": "{host} आव सोनो गनायथि हो",
+  "options_close_panel": "टेबआ गुबुन बिलाइखोंआव थांब्ला आगान पेनेलखौ बन्द खालाम"
 }

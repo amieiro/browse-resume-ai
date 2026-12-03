@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Descarga in cors… {percent}",
   "setup_chrome_failed": "La descarga l'è minga finida. Proeuva anmò.",
   "options_chrome_download": "Descarga el model",
-  "options_api_grant": "Permett l'access a {host}"
+  "options_api_grant": "Permett l'access a {host}",
+  "options_close_panel": "Sara sù el panell lateral quand che la scheda la va a un'altra pagina"
 }

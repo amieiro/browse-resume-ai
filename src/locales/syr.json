@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "ܡܬܚܬ… {percent}",
   "setup_chrome_failed": "ܐܚܬܬܐ ܠܐ ܫܠܡܬ. ܢܣܝ ܡܢ ܕܪܝܫ.",
   "options_chrome_download": "ܐܚܬ ܕܘܡܝܐ",
-  "options_api_grant": "ܐܦܣ ܡܛܝܬܐ ܠ{host}"
+  "options_api_grant": "ܐܦܣ ܡܛܝܬܐ ܠ{host}",
+  "options_close_panel": "ܣܟܘܪ ܦܢܝܬܐ ܓܒܝܬܐ ܐܡܬܝ ܕܛܒܐ ܐܙܠ ܠܦܐܬܐ ܐܚܪܬܐ"
 }

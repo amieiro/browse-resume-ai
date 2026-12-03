@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Depromitur… {percent}",
   "setup_chrome_failed": "Depromptio non perfecta est. Iterum conare.",
   "options_chrome_download": "Deprome exemplar",
-  "options_api_grant": "Permitte accessum ad {host}"
+  "options_api_grant": "Permitte accessum ad {host}",
+  "options_close_panel": "Tabulam lateralem claude cum scheda ad aliam paginam transit"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Júklep alınbaqta… {percent}",
   "setup_chrome_failed": "Júklep alıw tamamlanbadı. Qaytadan urınıp kóriń.",
   "options_chrome_download": "Modeldi júklep alıw",
-  "options_api_grant": "{host} mánzilge kiriwge ruqsat beriń"
+  "options_api_grant": "{host} mánzilge kiriwge ruqsat beriń",
+  "options_close_panel": "Bet basqa betke ótkende qaptal paneldi jabıw"
 }

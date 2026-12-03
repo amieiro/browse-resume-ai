@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "E dey download… {percent}",
   "setup_chrome_failed": "Di download no finish. Try again.",
   "options_chrome_download": "Download model",
-  "options_api_grant": "Allow make e reach {host}"
+  "options_api_grant": "Allow make e reach {host}",
+  "options_close_panel": "Close di side panel wen di tab go anoda page"
 }

@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Жүктеп алынуда… {percent}",
   "setup_chrome_failed": "Жүктеп алу аяқталмады. Қайталап көріңіз.",
   "options_chrome_download": "Модельді жүктеп алу",
-  "options_api_grant": "{host} мекенжайына қол жеткізуге рұқсат беру"
+  "options_api_grant": "{host} мекенжайына қол жеткізуге рұқсат беру",
+  "options_close_panel": "Қойынды басқа бетке өткенде бүйірлік панельді жабу"
 }

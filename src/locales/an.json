@@ -120,5 +120,6 @@
   "setup_chrome_downloading": "Descargando… {percent}",
   "setup_chrome_failed": "A descarga no ha rematau. Torna a intentar-lo.",
   "options_chrome_download": "Descargar o modelo",
-  "options_api_grant": "Permitir l'acceso a {host}"
+  "options_api_grant": "Permitir l'acceso a {host}",
+  "options_close_panel": "Zarrar o panel lateral quan a pestanya vaiga ta unatra pachina"
 }
