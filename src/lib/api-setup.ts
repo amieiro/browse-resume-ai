@@ -103,3 +103,33 @@ export async function removeApiKey(id: ApiProviderId): Promise<void> {
   if (others.some(([other, entry]) => addressFor(other, entry.baseUrl) && originPattern(addressFor(other, entry.baseUrl)!) === origin)) return;
   await browser.permissions.remove({ origins: [origin] }).catch(() => false);
 }
+
+/**
+ * The same setup run by the background, for the popup: in Firefox the permission prompt closes a
+ * popup, which would lose the save. The view asks for the permission inside the click and sends the
+ * key here at once; this checks whether the address was allowed before (the prompt is still open),
+ * waits for the user's answer, then saves as completeApiSetup does.
+ */
+export async function setupInBackground(
+  id: ApiProviderId,
+  input: { key: string; baseUrl?: string; model?: string },
+  deps: {
+    contains?: (origin: string) => Promise<boolean>;
+    listModels?: (id: ApiProviderId, entry: ApiEntry) => Promise<ApiModels>;
+    intervalMs?: number;
+    timeoutMs?: number;
+  } = {},
+): Promise<ApiSetupResult> {
+  const address = addressFor(id, input.baseUrl);
+  if (!address) return { ok: false, code: 'api_base_url' };
+  const origin = originPattern(address);
+  const contains = deps.contains ?? ((o: string) => browser.permissions.contains({ origins: [o] }).catch(() => false));
+  const already = await contains(origin);
+  let granted = already;
+  const deadline = Date.now() + (deps.timeoutMs ?? 120_000);
+  while (!granted && Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, deps.intervalMs ?? 500));
+    granted = await contains(origin);
+  }
+  return completeApiSetup(id, input, { granted, already }, { listModels: deps.listModels });
+}

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import { completeApiSetup, removeApiKey, requestApiAccess } from '@/lib/api-setup';
+import { completeApiSetup, removeApiKey, requestApiAccess, setupInBackground } from '@/lib/api-setup';
 import { getApiAccess, setApiEntry } from '@/lib/api-access';
 import { CATALOG_KEY, getCatalog } from '@/lib/model-catalog';
 import { loadStoredSettings } from '@/lib/settings';
@@ -123,5 +123,35 @@ describe('removeApiKey', () => {
     await setApiEntry('compatible', { key: 'k', baseUrl: 'https://api.openai.com/v1', requestedOrigin: true });
     await removeApiKey('compatible');
     expect(remove).not.toHaveBeenCalled();
+  });
+});
+
+describe('setupInBackground', () => {
+  const ok = lister({ status: 'ok', models: ['claude-sonnet-5-5'] });
+
+  it('waits for the permission the view asked for, then saves', async () => {
+    let allowed = false;
+    const contains = vi.fn(async () => allowed);
+    setTimeout(() => (allowed = true), 20);
+    const result = await setupInBackground('anthropic', { key: KEY }, { contains, listModels: ok, intervalMs: 5, timeoutMs: 1000 });
+    expect(result).toEqual({ ok: true, model: 'claude-sonnet-5-5' });
+    expect(await getApiAccess()).toEqual({ anthropic: { key: KEY, requestedOrigin: true } });
+  });
+
+  it('knows when the address was allowed before', async () => {
+    await setupInBackground('openai', { key: 'sk-openai-1234' }, { contains: async () => true, listModels: ok, intervalMs: 5, timeoutMs: 100 });
+    expect((await getApiAccess()).openai).toEqual({ key: 'sk-openai-1234', requestedOrigin: false });
+  });
+
+  it('gives up when the permission never comes', async () => {
+    const result = await setupInBackground('anthropic', { key: KEY }, { contains: async () => false, listModels: ok, intervalMs: 5, timeoutMs: 30 });
+    expect(result).toEqual({ ok: false, code: 'api_permission' });
+    expect(await getApiAccess()).toEqual({});
+  });
+
+  it('refuses an address that cannot be used without asking', async () => {
+    const contains = vi.fn(async () => true);
+    expect(await setupInBackground('compatible', { key: '', baseUrl: 'ftp://x' }, { contains, listModels: ok })).toEqual({ ok: false, code: 'api_base_url' });
+    expect(contains).not.toHaveBeenCalled();
   });
 });

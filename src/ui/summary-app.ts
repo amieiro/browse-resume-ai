@@ -1,12 +1,12 @@
 import { browser } from 'wxt/browser';
-import type { SummaryStartedBroadcast } from '@/lib/messages';
+import type { ApiSetupRequest, SummaryStartedBroadcast } from '@/lib/messages';
 import { catalogDeps } from '@/lib/catalog-deps';
 import { CATALOG_KEY, ensureFreshCatalog } from '@/lib/model-catalog';
 import { priceDeps } from '@/lib/price-deps';
 import { ensureFreshPrices } from '@/lib/prices';
 import { API_PROVIDERS, loadSettings, saveSettings, type ProviderId } from '@/lib/settings';
 import { getApiAccess } from '@/lib/api-access';
-import { completeApiSetup, requestApiAccess } from '@/lib/api-setup';
+import { requestApiAccess, type ApiSetupResult } from '@/lib/api-setup';
 import { pingHost } from '@/providers/native';
 import { siteHost, sitePattern } from '@/lib/site-access';
 import type { SummaryState } from '@/lib/summarizer';
@@ -71,12 +71,13 @@ export async function startSummaryApp(root: HTMLElement, options: Options): Prom
     onSaveKey: (id, input) => {
       // First thing in the click: the browser shows its permission prompt only inside a gesture.
       const asked = requestApiAccess(id, input);
-      return asked.granted
-        .then((access) => completeApiSetup(id, input, access))
-        .then((result) => {
-          if (result.ok) client.send({ type: 'start', force: true });
-          return result;
-        });
+      if (!asked.origin) return Promise.resolve({ ok: false as const, code: 'api_base_url' });
+      // The background saves the key and summarizes the tab, even if the prompt closes this popup.
+      const tabId = client.tabId();
+      const request: ApiSetupRequest = { type: 'api-setup', id, input, ...(typeof tabId === 'number' ? { tabId } : {}) };
+      const saved = browser.runtime.sendMessage(request) as Promise<ApiSetupResult>;
+      const refused: ApiSetupResult = { ok: false, code: 'api_permission' };
+      return asked.granted.then((access) => (access.granted ? saved : refused));
     },
     onOpenGuide: () => void browser.tabs.create({ url: INSTALL_GUIDE }),
     onAllowSite: () => {

@@ -7,7 +7,8 @@ import { menuTitles } from '@/lib/menu-strings';
 import { ensureFreshCatalog, refreshCatalog } from '@/lib/model-catalog';
 import { priceDeps } from '@/lib/price-deps';
 import { ensureFreshPrices, getPrices } from '@/lib/prices';
-import { parsePortName, type BackgroundToUi, type SummaryStartedBroadcast, type UiToBackground } from '@/lib/messages';
+import { isApiSetupRequest, parsePortName, type BackgroundToUi, type SummaryStartedBroadcast, type UiToBackground } from '@/lib/messages';
+import { setupInBackground } from '@/lib/api-setup';
 import { loadSettings, type DisplayMode } from '@/lib/settings';
 import { Summarizer } from '@/lib/summarizer';
 import { getProvider } from '@/providers';
@@ -122,4 +123,19 @@ export default defineBackground(() => {
   });
 
   browser.tabs.onRemoved.addListener((tabId) => summarizer.forget(tabId));
+
+  // An API key saved from the summary view: finished here, so a popup closed by the permission
+  // prompt does not lose it; then the tab is summarized with it.
+  // sendResponse and `return true`, which both browsers support (Chrome ignores a returned promise
+  // in older versions).
+  browser.runtime.onMessage.addListener((msg: unknown, sender, sendResponse: (answer: unknown) => void) => {
+    if (!isApiSetupRequest(msg) || sender.id !== browser.runtime.id) return undefined;
+    void setupInBackground(msg.id, msg.input)
+      .catch(() => ({ ok: false as const, code: 'api_permission' as const }))
+      .then((result) => {
+        if (result.ok && msg.tabId !== undefined) void summarizer.start(msg.tabId, { force: true });
+        sendResponse(result);
+      });
+    return true;
+  });
 });
