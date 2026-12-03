@@ -3,9 +3,9 @@
     "browse-resume-ai@amieiro.github.io": {
       "updates": [
         {
-          "version": "0.21.2",
-          "update_link": "https://github.com/amieiro/browse-resume-ai/releases/download/v0.21.2/browse-resume-ai-firefox.xpi",
-          "update_hash": "sha256:9d56e99aeb0d0e6ce44d62eaafd2c9a4bc2fcfc0f5d5cd3a76083a3d1e470bac"
+          "version": "0.22.0",
+          "update_link": "https://github.com/amieiro/browse-resume-ai/releases/download/v0.22.0/browse-resume-ai-firefox.xpi",
+          "update_hash": "sha256:f87ad23f692f6099ad424236a07ceb20743c8d1d16e10b2f4eb5791248c3b436"
         }
       ]
     }
