@@ -43,8 +43,10 @@ Or, without installing anything else:
 Status: personal project. Works on macOS, Linux and Windows with Google Chrome (and Chromium on
 Linux and Windows) and Firefox 140 or later. Chrome on macOS and Linux and Firefox on macOS are
 tested end to end; Windows is tested only through its installer scripts, not on a Windows machine
-yet. The Firefox add-on is published on addons.mozilla.org, which also updates it when it is
-installed from the release file (see [Firefox](#firefox)).
+yet. The Chrome extension is published on the
+[Chrome Web Store](https://chromewebstore.google.com/detail/bpdfmocgenfimgomfeepjaofnnailnbc), and
+the Firefox add-on on addons.mozilla.org, which also updates it when it is installed from the
+release file (see [Firefox](#firefox)).
 
 <!-- toc -->
 
@@ -178,7 +180,12 @@ _A GrapheneOS thread on Mastodon: long summary in Arabic, right to left, in the 
 
 ## Install
 
-There are two ways to get it, and neither needs a build; you only need Node.js for the local
+The simplest way in Chrome is the
+[Chrome Web Store](https://chromewebstore.google.com/detail/bpdfmocgenfimgomfeepjaofnnailnbc): it
+works at once with Chrome's built-in model or an API key, and updates by itself. To use Claude
+Code, Codex or Ollama, install the local component too ([step 1](#1-get-the-code-and-install-the-local-component)).
+
+There are two other ways to get it, and neither needs a build; you only need Node.js for the local
 component:
 
 - **From a release** (no git): the files described in
