@@ -1,7 +1,7 @@
 {
   "name": "browse-resume-ai",
   "description": "Summarize the current web page with one click, using your Claude or ChatGPT subscription.",
-  "version": "0.24.3",
+  "version": "0.25.0",
   "private": true,
   "license": "GPL-2.0-or-later",
   "type": "module",
@@ -21,7 +21,8 @@
     "test:firefox": "BRA_E2E=1 wxt build -b firefox && node test/firefox/e2e.mjs",
     "sign:firefox": "wxt zip -b firefox && node --env-file-if-exists=.env scripts/sign-firefox.mjs",
     "store-assets": "wxt build && node scripts/store-assets.mjs",
-    "release-assets": "wxt zip && wxt zip -b firefox && node scripts/release-assets.mjs"
+    "release-assets": "wxt zip && wxt zip -b firefox && node scripts/release-assets.mjs",
+    "store-locales": "node scripts/store-locales.mjs"
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",

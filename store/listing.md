@@ -14,38 +14,28 @@ store version cannot reach it.
 
 **Name** (from the manifest): Browse Resume AI
 
-**Summary** (up to 132 characters, from the manifest's description):
-see `extDescription` in `public/_locales/en/messages.json` (now 89 characters).
+**Summary** (up to 132 characters): the manifest's description, `extDescription` in
+`public/_locales/<locale>/messages.json`, generated from `summary` in `store/listing/<locale>.json`.
 
 **Category:** Productivity → Tools
 
-**Language:** English (the extension itself is in 201 languages)
+**Language:** English, the default. The dashboard offers every language the package has in
+`_locales`; for each one, paste `description` from `store/listing/<locale>.json` (the name and
+summary come from the package).
 
-**Description:**
+**Description:** `description` in [`listing/en.json`](listing/en.json).
 
-```text
-Summarize the article, PDF or YouTube video in the current tab with one click, using the AI subscription you already pay for: Claude (through Claude Code), ChatGPT (through Codex) or a local model with Ollama. No API keys and no extra cost per summary.
+### Translations
 
-What it does
-• Summaries in three lengths, in your language or any of 201 languages, in styles such as simple, formal, critical or figures and data, or your own.
-• Ask questions about the page under the summary.
-• Summarize only the text you select, from the right-click menu.
-• Reads PDFs, YouTube transcripts and discussion threads (Hacker News, Reddit, Lobsters, Discourse) with their comments.
-• A history of your summaries, searchable, kept only on your computer.
-• Shows the tokens each summary used and what it would cost at API prices.
-• Export to Markdown, a .md file or Obsidian.
-• Side panel or popup, light and dark themes.
+`store/listing/en.json` is the source. Each other `store/listing/<locale>.json` (the 51 Chrome Web
+Store languages and Galician) records the hash of the English text it was translated from.
 
-Ways to summarize
-• Free, on your computer: Chrome's built-in model (Gemini Nano), downloaded once by Chrome. Nothing to install and nothing leaves your computer. For summaries in English, Spanish, Japanese, German and French.
-• With your subscription: the extension talks to your Claude Code or Codex installation (or Ollama) through a small local component installed on your computer with one command (macOS, Linux and Windows). It is needed because Claude and ChatGPT subscriptions can only be used through their own command-line tools. Setup: https://github.com/amieiro/browse-resume-ai#install
-• With an API key: paste a key from Anthropic or OpenAI, or the address of any OpenAI-compatible API (OpenRouter, Gemini, Mistral, Groq, LM Studio), and summarize right away, paying the provider per use. Nothing else to install.
-
-Privacy
-The page text goes only to the provider you choose (through the local component, or straight to the API with your key), under your own account. API keys stay on your computer and go only to their provider. No server, no analytics, no tracking. The history stays on your computer, and private windows are never recorded.
-
-Open source (GPL-2.0-or-later): https://github.com/amieiro/browse-resume-ai
-```
+1. Change the English summary or description in `store/listing/en.json`.
+2. `npm run store-locales` lists the translations now out of date (the tests fail until they are
+   updated).
+3. Translate those, then `node scripts/store-locales.mjs --stamp <locale…>` marks them and writes
+   the manifest strings in `public/_locales`.
+4. In the dashboard, paste the new description in each of those languages.
 
 **Graphic assets:** `icon-128.png` (store icon), `screenshot-1.png` … `screenshot-5.png`
 (1280×800), `promo-small.png` (small promo tile, 440×280).

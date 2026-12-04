@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Browse Resume AI"
+  },
+  "extDescription": {
+    "message": "สรุปหน้าเว็บ PDF หรือวิดีโอ YouTube ด้วย AI: บนคอมพิวเตอร์ของคุณ ผ่านแพ็กเกจ Claude หรือ ChatGPT ที่สมัครไว้ หรือด้วยคีย์ API"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Browse Resume AI"
+  },
+  "extDescription": {
+    "message": "用 AI 总结标签页中的网页、PDF 或 YouTube 视频：可在你的电脑上运行，也可使用你的 Claude 或 ChatGPT 订阅，或 API 密钥。"
+  }
+}

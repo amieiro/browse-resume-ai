@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Browse Resume AI"
+  },
+  "extDescription": {
+    "message": "Résumez par IA la page, le PDF ou la vidéo YouTube de l'onglet : en local, avec votre abonnement Claude ou ChatGPT, ou une clé API."
+  }
+}

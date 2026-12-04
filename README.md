@@ -4,6 +4,8 @@ A Chrome and Firefox extension that summarizes the article, PDF or YouTube video
 subscription you already pay for: Claude (through Claude Code) or ChatGPT (through Codex), or with
 a model running on your own computer through Ollama. No API keys, no pay-per-use billing.
 
+Website: [jesusamieiro.com/browse-resume-ai](https://www.jesusamieiro.com/browse-resume-ai/).
+
 Or, without installing anything else:
 
 - **In Chrome, with its built-in model** (Gemini Nano): free, and the page never leaves your

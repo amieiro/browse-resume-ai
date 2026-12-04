@@ -3,7 +3,7 @@
     "message": "Browse Resume AI"
   },
   "extDescription": {
-    "message": "Resume a páxina web actual cun clic, usando a túa subscrición de Claude ou ChatGPT."
+    "message": "Resume con IA a páxina, o PDF ou o vídeo de YouTube: no teu ordenador, coa túa subscrición a Claude ou ChatGPT ou cunha clave API."
   },
   "ui_provider": {
     "message": "Provedor"

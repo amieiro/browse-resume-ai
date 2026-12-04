@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "Browse Resume AI"
+  },
+  "extDescription": {
+    "message": "탭에 열린 페이지, PDF, YouTube 동영상을 AI로 요약하세요. 내 컴퓨터에서, Claude나 ChatGPT 구독으로, 또는 API 키로."
+  }
+}

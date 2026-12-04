@@ -3,7 +3,7 @@
     "message": "Browse Resume AI"
   },
   "extDescription": {
-    "message": "Summarize the current web page with one click, using your Claude or ChatGPT subscription."
+    "message": "Summarize the page, PDF or YouTube video in your tab with AI: on your computer, your Claude or ChatGPT subscription, or an API key."
   },
   "ui_provider": {
     "message": "Provider"
