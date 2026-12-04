@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 $HostName = 'com.browse_resume_ai.host'
 # Chrome extension IDs allowed to talk to the host: the build from the repository and the releases
 # (pinned by the manifest's key), then the Chrome Web Store one.
-$ExtensionIds = @('pdokiakaaeffjlabmofdppjakdhaimpi', 'bpdfmocgenfimgomfeepjaofnnailnbc')
+$ExtensionIds = @('pdokiakaaeffjlabmofdppjakdhaimpi', 'dmpibbjgnhfjabjcgfhlbancghjdhlpb')
 $FirefoxId = 'browse-resume-ai@amieiro.github.io'
 $RegistryKeys = @(
   "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$HostName",

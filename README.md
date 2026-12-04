@@ -44,7 +44,7 @@ Status: personal project. Works on macOS, Linux and Windows with Google Chrome (
 Linux and Windows) and Firefox 140 or later. Chrome on macOS and Linux and Firefox on macOS are
 tested end to end; Windows is tested only through its installer scripts, not on a Windows machine
 yet. The Chrome extension is published on the
-[Chrome Web Store](https://chromewebstore.google.com/detail/bpdfmocgenfimgomfeepjaofnnailnbc), and
+[Chrome Web Store](https://chromewebstore.google.com/detail/browse-resume-ai/dmpibbjgnhfjabjcgfhlbancghjdhlpb), and
 the Firefox add-on on addons.mozilla.org, which also updates it when it is installed from the
 release file (see [Firefox](#firefox)).
 
@@ -181,7 +181,7 @@ _A GrapheneOS thread on Mastodon: long summary in Arabic, right to left, in the 
 ## Install
 
 The simplest way in Chrome is the
-[Chrome Web Store](https://chromewebstore.google.com/detail/bpdfmocgenfimgomfeepjaofnnailnbc): it
+[Chrome Web Store](https://chromewebstore.google.com/detail/browse-resume-ai/dmpibbjgnhfjabjcgfhlbancghjdhlpb): it
 works at once with Chrome's built-in model or an API key, and updates by itself. To use Claude
 Code, Codex or Ollama, install the local component too ([step 1](#1-get-the-code-and-install-the-local-component)).
 
@@ -306,7 +306,7 @@ address or location bar (<kbd>Ctrl</kbd>+<kbd>L</kbd> on Linux).
 ### 4. Check the extension ID
 
 The card must show the ID `pdokiakaaeffjlabmofdppjakdhaimpi`. The local component only answers
-this ID and the Chrome Web Store one (`bpdfmocgenfimgomfeepjaofnnailnbc`), so if it differs you
+this ID and the Chrome Web Store one (`dmpibbjgnhfjabjcgfhlbancghjdhlpb`), so if it differs you
 loaded a different folder.
 
 <img src="media/install/3-installed.png" alt="The extension card with its ID and the reload button" width="800">
@@ -531,7 +531,7 @@ pdokiakaaeffjlabmofdppjakdhaimpi
 ```
 
 The Chrome Web Store does not take that key and gives its copy another ID,
-`bpdfmocgenfimgomfeepjaofnnailnbc`. The installers allow both, so the local component answers the
+`dmpibbjgnhfjabjcgfhlbancghjdhlpb`. The installers allow both, so the local component answers the
 store version too.
 
 ## Privacy

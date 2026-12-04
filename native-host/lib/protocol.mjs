@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 export const HOST_NAME = 'com.browse_resume_ai.host';
 /** Chrome extension IDs the installers allow: the repository and release build, then the Chrome Web Store one. */
-export const EXTENSION_IDS = ['pdokiakaaeffjlabmofdppjakdhaimpi', 'bpdfmocgenfimgomfeepjaofnnailnbc'];
+export const EXTENSION_IDS = ['pdokiakaaeffjlabmofdppjakdhaimpi', 'dmpibbjgnhfjabjcgfhlbancghjdhlpb'];
 /** The project version, from the repository's package.json (the host always runs from the repository). */
 export const VERSION = (() => {
   try {

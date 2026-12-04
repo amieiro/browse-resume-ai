@@ -29,7 +29,7 @@ Assert ($manifest.type -eq 'stdio') 'manifest type'
 Assert ($manifest.path -eq (Join-Path $data 'launcher.bat')) 'manifest path'
 Assert (@($manifest.allowed_origins).Count -eq 2) 'allowed_origins has the two Chrome IDs'
 Assert ($manifest.allowed_origins[0] -eq 'chrome-extension://pdokiakaaeffjlabmofdppjakdhaimpi/') 'allowed origin'
-Assert ($manifest.allowed_origins[1] -eq 'chrome-extension://bpdfmocgenfimgomfeepjaofnnailnbc/') 'Chrome Web Store origin'
+Assert ($manifest.allowed_origins[1] -eq 'chrome-extension://dmpibbjgnhfjabjcgfhlbancghjdhlpb/') 'Chrome Web Store origin'
 $firefox = Get-Content (Join-Path $data 'com.browse_resume_ai.host.firefox.json') -Raw | ConvertFrom-Json
 Assert ($firefox.path -eq (Join-Path $data 'launcher.bat')) 'Firefox manifest path'
 Assert (@($firefox.allowed_extensions).Count -eq 1) 'allowed_extensions is a one-item array'

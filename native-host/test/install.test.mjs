@@ -36,7 +36,7 @@ describe.skipIf(process.platform === 'win32')('install.sh', () => {
     const manifest = JSON.parse(readFileSync(join(manifestDir, 'com.browse_resume_ai.host.json'), 'utf8'));
     expect(manifest.path.startsWith(weird)).toBe(true);
     // The build from the repository and releases, then the Chrome Web Store one.
-    expect(manifest.allowed_origins).toEqual(['chrome-extension://pdokiakaaeffjlabmofdppjakdhaimpi/', 'chrome-extension://bpdfmocgenfimgomfeepjaofnnailnbc/']);
+    expect(manifest.allowed_origins).toEqual(['chrome-extension://pdokiakaaeffjlabmofdppjakdhaimpi/', 'chrome-extension://dmpibbjgnhfjabjcgfhlbancghjdhlpb/']);
 
     // Firefox gets its own manifest, naming the add-on ID, with the same launcher.
     const firefoxDir =

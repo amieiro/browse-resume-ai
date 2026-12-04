@@ -7,7 +7,7 @@ set -eu
 HOST_NAME="com.browse_resume_ai.host"
 # Chrome extension IDs allowed to talk to the host: the build from the repository and the releases
 # (pinned by the manifest's key), then the Chrome Web Store one. Separated by spaces.
-EXTENSION_IDS="pdokiakaaeffjlabmofdppjakdhaimpi bpdfmocgenfimgomfeepjaofnnailnbc"
+EXTENSION_IDS="pdokiakaaeffjlabmofdppjakdhaimpi dmpibbjgnhfjabjcgfhlbancghjdhlpb"
 FIREFOX_ID="browse-resume-ai@amieiro.github.io"
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)

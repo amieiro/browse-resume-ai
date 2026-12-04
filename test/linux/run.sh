@@ -12,7 +12,7 @@ step "Install the native host"
 for browser in google-chrome chromium; do
   manifest="$HOME/.config/$browser/NativeMessagingHosts/com.browse_resume_ai.host.json"
   test -f "$manifest" || { echo "missing $manifest"; exit 1; }
-  node -e "const m=require('$manifest'); if (!m.allowed_origins.includes('chrome-extension://pdokiakaaeffjlabmofdppjakdhaimpi/') || !m.allowed_origins.includes('chrome-extension://bpdfmocgenfimgomfeepjaofnnailnbc/')) process.exit(1)"
+  node -e "const m=require('$manifest'); if (!m.allowed_origins.includes('chrome-extension://pdokiakaaeffjlabmofdppjakdhaimpi/') || !m.allowed_origins.includes('chrome-extension://dmpibbjgnhfjabjcgfhlbancghjdhlpb/')) process.exit(1)"
 done
 test -x "$HOME/.local/share/browse-resume-ai/launcher.sh"
 
