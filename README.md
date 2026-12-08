@@ -6,6 +6,8 @@ a model running on your own computer through Ollama. No API keys, no pay-per-use
 
 Website: [jesusamieiro.com/browse-resume-ai](https://www.jesusamieiro.com/browse-resume-ai/).
 
+Get it: [Chrome Web Store](https://chromewebstore.google.com/detail/browse-resume-ai/dmpibbjgnhfjabjcgfhlbancghjdhlpb) · [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/browse-resume-ai/)
+
 Or, without installing anything else:
 
 - **In Chrome, with its built-in model** (Gemini Nano): free, and the page never leaves your
@@ -47,7 +49,7 @@ Linux and Windows) and Firefox 140 or later. Chrome on macOS and Linux and Firef
 tested end to end; Windows is tested only through its installer scripts, not on a Windows machine
 yet. The Chrome extension is published on the
 [Chrome Web Store](https://chromewebstore.google.com/detail/browse-resume-ai/dmpibbjgnhfjabjcgfhlbancghjdhlpb), and
-the Firefox add-on on addons.mozilla.org, which also updates it when it is installed from the
+the Firefox add-on on [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/browse-resume-ai/), which also updates it when it is installed from the
 release file (see [Firefox](#firefox)).
 
 <!-- toc -->
@@ -186,6 +188,7 @@ The simplest way in Chrome is the
 [Chrome Web Store](https://chromewebstore.google.com/detail/browse-resume-ai/dmpibbjgnhfjabjcgfhlbancghjdhlpb): it
 works at once with Chrome's built-in model or an API key, and updates by itself. To use Claude
 Code, Codex or Ollama, install the local component too ([step 1](#1-get-the-code-and-install-the-local-component)).
+In Firefox, install it from [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/browse-resume-ai/) and see [Firefox](#firefox).
 
 There are two other ways to get it, and neither needs a build; you only need Node.js for the local
 component:
@@ -407,7 +410,7 @@ The questions and answers stay with the summary until the tab closes or a new su
 
 ### Firefox
 
-The add-on is listed on addons.mozilla.org (from 0.24.0 on). Install it from there, or from the
+The add-on is listed on [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/browse-resume-ai/) (from 0.24.3 on). Install it from there, or from the
 release file, which is the same file signed by Mozilla: either way Firefox updates it from
 addons.mozilla.org. Copies from 0.21.0 to 0.23.x, which were installed from the releases, read
 [`updates.json`](updates.json) in this repository once more and move to addons.mozilla.org with
