@@ -35,7 +35,8 @@ Store languages and Galician) records the hash of the English text it was transl
    updated).
 3. Translate those, then `node scripts/store-locales.mjs --stamp <locale…>` marks them and writes
    the manifest strings in `public/_locales`.
-4. In the dashboard, paste the new description in each of those languages.
+4. In the dashboard, paste the new description in each of those languages: `npm run store-assets`
+   also writes `.output/store/descriptions.html`, with a copy button for each language.
 
 **Graphic assets:** `icon-128.png` (store icon), `screenshot-1.png` … `screenshot-5.png`
 (1280×800), `promo-small.png` (small promo tile, 440×280).
